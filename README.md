@@ -1,37 +1,36 @@
 # Escapa de los Muros
 
-Landing page satírica de cumpleaños: una falsa marca de transformación personal que mezcla estética de consultora premium, conspiraciones espaciales, Attack on Titan, el Incidente de Júpiter y el legendario ascenso de Mateo O Algo de minion a astronauta.
+Una experiencia web de ascensión minion: estética editorial de lujo, expedientes clasificados, conspiraciones de Júpiter, Mateo O Algo, un perro que ha conquistado el sofá, arbitrajes de baloncesto por cuatro céntimos y el protocolo definitivo para convertirse en astronauta.
 
-## Contenido de la web
+## Recorrido
 
-- Hero editorial y manifiesto de marca.
-- Diagnóstico humorístico de «minionización».
-- Expediente clasificado del Incidente de Júpiter y cronología.
-- Homenaje a Mateo O Algo como cofundador honorífico.
-- Estadísticas y testimonios deliberadamente absurdos.
-- Manual de humo que parodia tácticas típicas de esquemas piramidales: jerarquías, falsa urgencia, prueba social, credenciales inventadas y letra pequeña.
-- Gráfico de datos ficticios y planes comerciales imposibles.
-- FAQ, revelación final interactiva y cierre de cumpleaños.
+- Hero, manifiesto y diagnóstico de minionización.
+- Expediente Júpiter y cronología del incidente.
+- Mateo O Algo: cofundador honorífico y leyenda de la ascensión.
+- Manual de niveles, rangos, planes y estadísticas imposibles.
+- Vida de minion durante los fines de semana y el arbitraje de baloncesto.
+- Caso de estudio canino.
+- Protocolo astronauta: chamarra, polvos para el pelo y anime de romance.
+- El aviso legendario del Fitness Park.
+- Testimonios, FAQ y revelación final interactiva.
 
 ## Archivos
 
-- `index.html`: estructura, secciones y textos.
-- `styles.css`: diseño responsive, ilustraciones CSS, tarjetas y animaciones.
-- `script.js`: scroll suave, contadores y revelación final.
+- `index.html`: estructura y textos.
+- `styles.css`: diseño responsive, ilustraciones CSS y animaciones.
+- `script.js`: scroll suave, contadores, revelación y progreso de lectura.
 
-## Personalización rápida
+## Personalización
 
-1. Cambia las bromas y diálogos directamente en `index.html`.
-2. Sustituye el bloque visual del retrato de Mateo por una foto autorizada si quieres.
-3. En la sección de la propuesta definitiva, reemplaza el bloque `.gift-placeholder` por la foto, descripción o enlace del regalo real.
-4. Ajusta la historia del Incidente de Júpiter para que encaje con vuestras referencias internas.
+1. Edita textos y referencias internas en `index.html`.
+2. Sustituye el retrato de Mateo por una imagen autorizada si quieres.
+3. En la sección de la propuesta definitiva, reemplaza `.gift-placeholder` por la foto o descripción del regalo real.
+4. Ajusta el Incidente de Júpiter con las bromas que solo entiende vuestro grupo.
 
 ## Publicación
 
-Para publicar con GitHub Pages: abre **Settings → Pages → Build and deployment → Deploy from a branch**, selecciona `main` y la carpeta `/(root)`, y guarda.
+En GitHub: **Settings → Pages → Build and deployment → Deploy from a branch**. Selecciona `main` y `/(root)`.
 
-**Nota:** el repositorio está configurado como privado. En GitHub Free, Pages está disponible para repositorios públicos; para conservarlo privado y publicar Pages se necesita un plan compatible. No se ha cambiado la visibilidad del repositorio.
+La dirección esperada de GitHub Pages es:
 
-## Nota de ficción
-
-Toda la marca, el producto, los niveles, cifras, testimonios, certificaciones y tácticas comerciales de esta web son parodia. No se vende nada, no se aceptan pagos ni se recluta a nadie. No debe usarse como oferta comercial real.
+`https://sajonreal.github.io/Eskappah-de-los-muros/`
