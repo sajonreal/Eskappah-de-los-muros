@@ -6,6 +6,7 @@
  const kicker=n=>'<div class="section-no">'+n+'</div>';
  const section=(n,body)=>'<section class="screen" data-index="'+n+'">'+body+'</section>';
  const card=c=>'<article class="data-card"><span class="card-code">'+c[0]+'</span><h3>'+c[1]+'</h3><p>'+c[2]+'</p><div class="card-status">'+(c[3]||"")+'</div></article>';
+ const extraButtons = () => '<div class="button-chaos">'+T.botones.map((b,i)=>'<button class="chaos-button" type="button" data-burst="'+i+'">'+b+'</button>').join("")+'</div>';
  const quote=(label,body)=>'<div class="quote"><span class="card-code">'+label+'</span><p>'+body+'</p></div>';
  document.title=T.tituloPagina;
  $('meta[name="description"]').content=T.descripcionPagina;
@@ -21,10 +22,13 @@
  html+=section("01",kicker(T.intro.numero)+'<h2 class="section-title">'+T.intro.titulo+'</h2><p class="section-copy">'+T.intro.texto+'</p><p class="section-remate">'+T.intro.remate+'</p><div class="hack-gif-slot"><div class="gif-heading">'+T.gif.titulo+'</div><canvas id="gif-matrix" aria-label="Animación de caracteres verdes"></canvas><div class="gif-caption">'+T.gif.pie+'</div></div>');
  html+=section("02",'<div class="manifesto"><div class="section-no">'+T.manifiesto.numero+'</div><h2>'+T.manifiesto.titulo+'</h2><p>'+T.manifiesto.texto+'</p></div>');
  html+=section("03",kicker(T.sintomas.numero)+'<h2 class="section-title">'+T.sintomas.titulo+'</h2><p class="section-copy">'+T.sintomas.intro+'</p><div class="grid">'+T.sintomas.tarjetas.map(card).join("")+'</div>');
+ html+=extraButtons();
  html+=section("03A",'<div class="photo-question"><h2>'+T.foto.titulo+'</h2><div class="photo-frame"><div class="photo-placeholder"><span>'+T.foto.archivo+'</span><small>assets/tu-foto.jpg</small></div></div><h3>'+T.foto.pie+'</h3></div>');
  html+=section("04",kicker(T.libertad.numero)+'<h2 class="section-title">'+T.libertad.titulo+'</h2><p class="section-copy">'+T.libertad.texto+'</p><p class="section-remate">'+T.libertad.remate+'</p><div class="freedom-words">'+T.libertad.frases.map(x=>'<span>'+x+'</span>').join("")+'</div>');
+ html+=extraButtons();
  html+=section("05",'<div class="counter-panel"><div class="section-no">'+T.contador.titulo+'</div><div class="counter-number" id="minion-counter">'+T.contador.inicial+'</div><div class="counter-caption">UNIDADES DE MINION POR DESPROGRAMAR</div></div>');
  html+=section("06",kicker(T.ilustracion.numero)+'<h2 class="section-title">'+T.ilustracion.titulo+'</h2><p class="section-copy">'+T.ilustracion.texto+'</p><p class="section-remate">'+T.ilustracion.remate+'</p><div class="phase-list">'+T.jupiter.fases.map(x=>'<article class="phase"><span class="card-code">'+x[0]+'</span><b>'+x[1]+'</b><p>'+x[2]+'</p></article>').join("")+'</div>');
+ html+=extraButtons();
  html+=section("07",kicker(T.numeros.numero)+'<h2 class="section-title">'+T.numeros.titulo+'</h2><div class="stats">'+T.numeros.stats.map(x=>'<div class="stat"><strong>'+x[0]+'</strong><span>'+x[1]+'</span></div>').join("")+'</div>');
  html+=section("08",kicker(T.mateo.numero)+'<div class="profile"><div class="portrait"><span>'+T.retrato+'</span><strong>M.O.A.</strong></div><div><h2 class="section-title">'+T.mateo.titulo+'</h2><p class="section-copy">'+T.mateo.texto+'</p><p class="section-remate">'+T.mateo.remate+'</p><div class="hero-highlight">'+T.mateo.logro+'<br>'+T.mateo.pie+'</div></div></div>');
  html+=section("09",kicker(T.finsemana.numero)+'<h2 class="section-title">'+T.finsemana.titulo+'</h2><p class="section-copy">'+T.finsemana.texto+'</p><div class="pay-slip"><span class="card-code">'+T.finsemana.nomina+'</span><strong>'+T.finsemana.pago+'</strong><small>'+T.finsemana.concepto+'</small></div><div class="quote"><span class="card-code">'+T.codigoCanino+'</span><p>'+T.finsemana.perroTitulo+'</p><small>'+T.finsemana.perro+'</small></div>');
