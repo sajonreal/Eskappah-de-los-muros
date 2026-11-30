@@ -43,16 +43,16 @@ window.ESKAPPAH_TEXTOS = {
   },
   sintomas: {
     numero: "03 // ESCÁNER DE IDENTIDAD",
-    numero: "03 // SÍNTOMAS DE SER UN PRINGAO",
+    numero: "03 // DEJA DE SER UN PRINGAO",
     titulo: "SÍNTOMAS DE SER UN PRINGAO",
-    intro: "No es una enfermedad. Es una forma de vida. Si te reconoces en alguno de estos síntomas, todavía estás a tiempo de salir de los muros.",
+    intro: "No es una enfermedad. Es una forma de vida. Si te reconoces en alguno de estos síntomas, tus posibilidades de salir de los muros peligran.",
     tarjetas: [
-      ["01", "SÍNDROME DEL «YA SI ESO»", "Tus planes tienen una ambición extraordinaria y una fecha de ejecución que lleva tres años en revisión.", "ESTADO: PENDIENTE DE DESPEGUE"],
-      ["02", "DEPENDENCIA DEL APLAUSO", "Has conseguido algo y miras alrededor para comprobar si había cámaras.", "ESTADO: VALIDACIÓN EXTERNA"],
-      ["03", "PROTAGONISTA SIN PRESUPUESTO", "Tu historia tiene potencial cinematográfico. De momento, el departamento de vestuario sigue siendo tu armario.", "ESTADO: PERSONAJE PRINCIPAL"],
-      ["04", "ÁRBITRO DE FIN DE SEMANA", "Sábado y domingo en el pabellón. Silbato en mano. Cuatro céntimos en juego. El sistema todavía no ha reconocido tu talento.", "SALARIO: 0,04 €"],
-      ["05", "VIDA EN MODO ESPERA", "Tienes la sensación de que tu verdadera vida empieza después de terminar una tarea que nadie recuerda haberte asignado.", "ESTADO: EN COLA"],
-      ["06", "PRISIONERO DE TU PROPIA RUTINA", "Conoces cada baldosa del camino de siempre, pero todavía no has comprobado qué hay al otro lado.", "ESTADO: MURO DETECTADO"]
+      ["01", "SÍNDROME DEL «YA SI ESO»", "Tus planes tienen una ambición grosa y una fecha de ejecución que lleva tres años en revisión.", "ESTADO: PENDIENTE DE DESPEGUE"],
+      ["02", "NO TE RESPETAN NI EN TU CASA", "Tienes una longaniza en el sofá a la cual llamas perro y llevas 4 semanas sin dudar de su autoridad.", "ESTADO: EL PERRO VIVE MEJOR Q TÚ"],
+      ["03", "PROTAGONISTA SIN PRESUPUESTO", "Tu historia tiene potencial cinematográfico. De momento, solo eres un personaje secundario de tu vida.", "ESTADO: MAIN CHARACTER"],
+      ["04", "ÁRBITRO DE FIN DE SEMANA", "Sábado y domingo en el pabellón. Tarjeta roja en mano. 2 horas de viaje y otras 2 de sueño. Cuatro céntimos en juego. El sistema todavía no ha reconocido tu talento.", "SALARIO: 0,04 €"],
+      ["05", "VIDA EN MODO ESPERA", "Tienes la sensación de que tu verdadera vida empieza después de terminar una tarea que te han asignado las élites masónicas (por ejemplo).", "ESTADO: EN COLA"],
+      ["06", "PRISIONERO DE TU PROPIO MINDSET", "Conoces a la perfección el interior de estos muros, pero todavía no has comprobado qué hay al otro lado.", "ESTADO: QUE HAY MÁS ALLÁ?"]
     ]
   },
   jupiter: {
