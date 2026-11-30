@@ -4,6 +4,8 @@
 */
 window.ESKAPPAH_TEXTOS = {
   marca: "ESKAPPAH // DE LOS MUROS",
+  tituloPagina: "ESKAPPAH // DE LOS MUROS",
+  descripcionPagina: "La transmisión ha comenzado. El expediente está abierto.",
   aviso: "SEÑAL DETECTADA · PROTOCOLO DE DESPERTAR ACTIVADO · NODO JÚPITER EN LÍNEA",
   estado: "CONEXIÓN ESTABLE // REALIDAD INESTABLE",
   sistema: "SYS.ROOT // CONNECTED | PORT: 001-JUP",
