@@ -6,6 +6,12 @@ window.ESKAPPAH_TEXTOS = {
   marca: "ESKAPPAH // DE LOS MUROS",
   aviso: "SEÑAL DETECTADA · PROTOCOLO DE DESPERTAR ACTIVADO · NODO JÚPITER EN LÍNEA",
   estado: "CONEXIÓN ESTABLE // REALIDAD INESTABLE",
+  sistema: "SYS.ROOT // CONNECTED | PORT: 001-JUP",
+  codigoHero: "001-J",
+  retrato: "REGISTRO VISUAL",
+  codigoCanino: "ARCHIVO CANINO // CASO 008",
+  pieEstado: "CONEXIÓN CERRADA // 0x4D4F41",
+  pieCopyright: "© ARCHIVO CENTRAL",
   hero: {
     codigo: "ARCHIVO 001 // ACCESO CONCEDIDO",
     titulo: "NO NACISTE PARA SER UN MINION.",
