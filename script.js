@@ -46,7 +46,7 @@
   function frame(){ctx.fillStyle="rgba(0,5,2,"+(canvas.id==="matrix-bg"?"0.10":"0.16")+")";ctx.fillRect(0,0,w,h);ctx.font=(font*devicePixelRatio)+"px monospace";for(let i=0;i<drops.length;i++){const ch=chars[Math.floor(Math.random()*chars.length)];ctx.fillStyle=Math.random()>.94?"#ffffff":"#39ff14";ctx.globalAlpha=opacity*(Math.random()*.55+.35);ctx.fillText(ch,i*font*devicePixelRatio,drops[i]*font*devicePixelRatio);if(drops[i]*font*devicePixelRatio>h&&Math.random()>.975)drops[i]=0;drops[i]++;}ctx.globalAlpha=1;requestAnimationFrame(frame);}
   frame();
  }
- const bg=document.createElement("canvas");bg.id="matrix-bg";bg.setAttribute("aria-hidden","true");document.body.prepend(bg);rain(bg,.75);rain($("#gif-matrix"),1);
+ const bg=$("#matrix-bg");rain(bg,.75);rain($("#gif-matrix"),1);
  // Reverse minion counter
  let count=Number(T.contador.inicial);const counter=$("#minion-counter");
  setInterval(()=>{count=Math.max(0,count-Number(T.contador.velocidad||1));counter.textContent=count.toLocaleString("es-ES");},1000);
