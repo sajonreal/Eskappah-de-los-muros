@@ -23,10 +23,10 @@
  html+=section("02",'<div class="manifesto"><div class="section-no">'+T.manifiesto.numero+'</div><h2>'+T.manifiesto.titulo+'</h2><p>'+T.manifiesto.texto+'</p></div>');
  html+=section("03",kicker(T.sintomas.numero)+'<h2 class="section-title">'+T.sintomas.titulo+'</h2><p class="section-copy">'+T.sintomas.intro+'</p><div class="grid">'+T.sintomas.tarjetas.map(card).join("")+'</div>');
  html+=extraButtons();
- html+=section("03A",'<div class="photo-question"><h2>'+T.foto.titulo+'</h2><div class="photo-frame"><div class="photo-placeholder"><span>'+T.foto.archivo+'</span><small>assets/tu-foto.jpg</small></div></div><h3>'+T.foto.pie+'</h3></div>');
+ html+=section("03A",'<div class="photo-question"><h2>'+T.foto.titulo+'</h2><div class="photo-frame"><div class="photo-placeholder"><span>'+T.foto.archivo+'</span><small>'+T.foto.ayuda+'</small></div></div><h3>'+T.foto.pie+'</h3></div>');
  html+=section("04",kicker(T.libertad.numero)+'<h2 class="section-title">'+T.libertad.titulo+'</h2><p class="section-copy">'+T.libertad.texto+'</p><p class="section-remate">'+T.libertad.remate+'</p><div class="freedom-words">'+T.libertad.frases.map(x=>'<span>'+x+'</span>').join("")+'</div>');
  html+=extraButtons();
- html+=section("05",'<div class="counter-panel"><div class="section-no">'+T.contador.titulo+'</div><div class="counter-number" id="minion-counter">'+T.contador.inicial+'</div><div class="counter-caption">UNIDADES DE MINION POR DESPROGRAMAR</div></div>');
+ html+=section("05",'<div class="counter-panel"><div class="section-no">'+T.contador.titulo+'</div><div class="counter-number" id="minion-counter">'+T.contador.inicial+'</div><div class="counter-caption">'+T.contador.pie+'</div></div>');
  html+=section("06",kicker(T.ilustracion.numero)+'<h2 class="section-title">'+T.ilustracion.titulo+'</h2><p class="section-copy">'+T.ilustracion.texto+'</p><p class="section-remate">'+T.ilustracion.remate+'</p><div class="phase-list">'+T.jupiter.fases.map(x=>'<article class="phase"><span class="card-code">'+x[0]+'</span><b>'+x[1]+'</b><p>'+x[2]+'</p></article>').join("")+'</div>');
  html+=extraButtons();
  html+=section("07",kicker(T.numeros.numero)+'<h2 class="section-title">'+T.numeros.titulo+'</h2><div class="stats">'+T.numeros.stats.map(x=>'<div class="stat"><strong>'+x[0]+'</strong><span>'+x[1]+'</span></div>').join("")+'</div>');
