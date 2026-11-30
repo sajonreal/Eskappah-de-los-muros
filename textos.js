@@ -16,10 +16,10 @@ window.ESKAPPAH_TEXTOS = {
   pieCopyright: "© ARCHIVO CENTRAL",
   marquee: "ESKAPPAH DE LOS MUROS",
   gif: {src: "", titulo: "INTERFERENCIA EN EL SISTEMA", pie: "ESPACIO RESERVADO PARA TU GIF DE HACKEO · SUSTITUYE ESTE BLOQUE CUANDO TENGAS EL ARCHIVO"},
-  foto: {src: "", titulo: "¿QUÉ CREES QUE ESTOY MIRANDO?", pie: "SPOILER: MI SALARIO NO.", archivo: "AÑADE TU FOTO AQUÍ"},
+  foto: {src: "", titulo: "¿QUÉ CREES QUE ESTOY MIRANDO?", pie: "SPOILER: MI SALARIO NO.", archivo: "AÑADE TU FOTO AQUÍ", ayuda: "Sube tu foto a assets y escribe la ruta en textos.js"},
   libertad: {numero: "04 // MÁS ALLÁ DEL MURO", titulo: "¿Y SI TODO LO QUE CONOCES ES SOLO LO QUE TE HAN DEJADO VER?", texto: "Hay un horizonte que no cabe en ningún expediente. No es otra planta del edificio ni un ascenso en el organigrama: es salir. Cruzar el límite, notar el aire sin permiso y descubrir que el mundo no termina donde acaba el muro.", remate: "Y cuando por fin llegas al mar, entiendes que la pregunta nunca fue qué había al otro lado. La pregunta era cuánto tiempo llevabas sin atreverte a mirar.", frases: ["EL MAR NO TIENE MUROS.", "LA LIBERTAD NO SE SOLICITA.", "NO HAS NACIDO PARA VIVIR EN UN PASILLO.", "ESCAPA DEL MAPA QUE TE HAN DIBUJADO."]},
   alertas: ["ESCAPA YA.", "SIGUES DENTRO DE LOS MUROS.", "¿QUÉ HAY DETRÁS DEL MAR?", "EL SISTEMA TE QUIERE EN TU SITIO.", "NO MIRES EL CONTADOR.", "MINION DETECTADO.", "TU LIBERTAD ESTÁ FUERA DE COBERTURA.", "SE HA ABIERTO UNA GRIETA EN EL MURO."],
-  contador: {titulo: "CONTADOR DE MINION", inicial: 99999, velocidad: 1},
+  contador: {titulo: "CONTADOR DE MINION", inicial: 99999, velocidad: 1, pie: "UNIDADES DE MINION POR DESPROGRAMAR"},
   botones: ["INTENTAR ESCAPAR", "REVELAR ARCHIVO", "ROMPER EL MURO", "SOLICITAR LIBERTAD", "NO PULSAR", "¿ESTÁS SEGURO?"],
   ilustracion: {numero: "07 // ARCHIVO FUNDACIONAL", titulo: "LA ILUSTRACIÓN DE JÚPITER.", texto: "Aquí empezó todo. La Ilustración de Júpiter fue el punto en el que Mateo O Algo y yo dejamos de mirar el muro como si fuera el final del mundo y empezamos a construir algo juntos. No fue una anécdota más: fue el origen de Eskappah.", remate: "Dos cofundadores. Una idea que se negó a quedarse dentro de los límites. Y Júpiter como testigo."},
   hero: {
