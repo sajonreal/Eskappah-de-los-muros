@@ -31,7 +31,7 @@ window.ESKAPPAH_TEXTOS = {
   manifiesto: {
     numero: "02 // DECLARACIÓN CENTRAL",
     titulo: "NO VENDEMOS HUMO. LO EMBOTELLAMOS.",
-    texto: "Y cada botella lleva una etiqueta, un número de serie y una presentación de cuarenta y siete diapositivas. La excelencia exige una puesta en escena."
+    texto: "Y cada botella lleva una etiqueta, un número de serie y la calidad que se merece."
   },
   sintomas: {
     numero: "03 // ESCÁNER DE IDENTIDAD",
