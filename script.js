@@ -5,6 +5,8 @@
   const kicker = (n) => el("div","section-no",n);
   const section = (n, body, extra="") => '<section class="screen" data-index="' + n + '" ' + extra + '>' + body + '</section>';
   const card = (c) => '<article class="data-card"><span class="card-code">' + c[0] + '</span><h3>' + c[1] + '</h3><p>' + c[2] + '</p><div class="card-status">' + (c[3] || "") + '</div></article>';
+  document.title = T.tituloPagina;
+  document.querySelector('meta[name="description"]').setAttribute("content", T.descripcionPagina);
   document.getElementById("top-message").textContent = T.aviso;
   document.getElementById("top-status").textContent = T.estado;
   document.getElementById("brand").textContent = T.marca;
