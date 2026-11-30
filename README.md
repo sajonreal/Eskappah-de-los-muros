@@ -1,36 +1,32 @@
-# Escapa de los Muros
+# ESKAPPAH // DE LOS MUROS
 
-Una experiencia web de ascensión minion: estética editorial de lujo, expedientes clasificados, conspiraciones de Júpiter, Mateo O Algo, un perro que ha conquistado el sofá, arbitrajes de baloncesto por cuatro céntimos y el protocolo definitivo para convertirse en astronauta.
+Experiencia web de humor absurdo con estética de terminal intervenida, señales verdes, archivos restringidos y el expediente de Mateo O Algo.
 
-## Recorrido
+## Editar los textos
 
-- Hero, manifiesto y diagnóstico de minionización.
-- Expediente Júpiter y cronología del incidente.
-- Mateo O Algo: cofundador honorífico y leyenda de la ascensión.
-- Manual de niveles, rangos, planes y estadísticas imposibles.
-- Vida de minion durante los fines de semana y el arbitraje de baloncesto.
-- Caso de estudio canino.
-- Protocolo astronauta: chamarra, polvos para el pelo y anime de romance.
-- El aviso legendario del Fitness Park.
-- Testimonios, FAQ y revelación final interactiva.
+**Todo el texto visible de la página está centralizado en `textos.js`.** Ese es el único archivo que necesitas abrir para cambiar títulos, frases, etiquetas, estadísticas y descripciones.
 
-## Archivos
+- `textos.js`: todos los textos y bromas, agrupados por apartado.
+- `index.html`: estructura base y carga de archivos.
+- `styles.css`: paleta, tipografía, efectos visuales y diseño adaptable.
+- `script.js`: construye la página usando los textos de `textos.js`.
 
-- `index.html`: estructura y textos.
-- `styles.css`: diseño responsive, ilustraciones CSS y animaciones.
-- `script.js`: scroll suave, contadores, revelación y progreso de lectura.
+### Cómo cambiar una frase
 
-## Personalización
+1. Abre `textos.js` en GitHub.
+2. Pulsa el lápiz (**Edit this file**).
+3. Busca el apartado: `hero`, `jupiter`, `mateo`, `astronauta`, etc.
+4. Cambia únicamente el texto entre comillas. Conserva las comas, corchetes y comillas del código.
+5. Pulsa **Commit changes**.
 
-1. Edita textos y referencias internas en `index.html`.
-2. Sustituye el retrato de Mateo por una imagen autorizada si quieres.
-3. En la sección de la propuesta definitiva, reemplaza `.gift-placeholder` por la foto o descripción del regalo real.
-4. Ajusta el Incidente de Júpiter con las bromas que solo entiende vuestro grupo.
+Las tarjetas repetidas están en listas. Cada línea de una lista representa una tarjeta; puedes cambiar sus frases manteniendo el orden de los elementos.
+
+## Diseño
+
+La identidad visual usa negro profundo, verde Matrix/neón, tipografía monoespaciada, scanlines, paneles de terminal y una lectura vertical. No hay botones de navegación interna: el visitante recorre la página desplazándose manualmente.
 
 ## Publicación
 
-En GitHub: **Settings → Pages → Build and deployment → Deploy from a branch**. Selecciona `main` y `/(root)`.
+GitHub Pages: **Settings → Pages → Deploy from a branch → main → /(root)**.
 
-La dirección esperada de GitHub Pages es:
-
-`https://sajonreal.github.io/Eskappah-de-los-muros/`
+URL: https://sajonreal.github.io/Eskappah-de-los-muros/
