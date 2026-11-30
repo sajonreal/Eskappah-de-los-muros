@@ -39,3 +39,13 @@ URL: https://sajonreal.github.io/Eskappah-de-los-muros/
 4. En `textos.js`, cambia `foto.src: ""` por `foto.src: "assets/tu-foto.jpg"` y `gif.src: ""` por `gif.src: "assets/hackeo.gif"`.
 
 Mientras esos campos estén vacíos, se muestran los espacios reservados y la animación Matrix generada en la propia página.
+
+
+## Añadir tu foto y el GIF
+
+1. Crea una carpeta llamada `assets` en la raíz del repositorio.
+2. Sube tu fotografía como `assets/tu-foto.jpg`.
+3. Sube el GIF como `assets/hackeo.gif`.
+4. En `textos.js`, cambia `foto.src: ""` por `foto.src: "assets/tu-foto.jpg"` y `gif.src: ""` por `gif.src: "assets/hackeo.gif"`.
+
+Mientras esos campos estén vacíos, se muestran los espacios reservados y la animación Matrix generada en la propia página.
