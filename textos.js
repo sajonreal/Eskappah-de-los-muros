@@ -14,6 +14,14 @@ window.ESKAPPAH_TEXTOS = {
   codigoCanino: "ARCHIVO CANINO // CASO 008",
   pieEstado: "CONEXIÓN CERRADA // 0x4D4F41",
   pieCopyright: "© ARCHIVO CENTRAL",
+  marquee: "ESKAPPAH DE LOS MUROS",
+  gif: {titulo: "INTERFERENCIA EN EL SISTEMA", pie: "ESPACIO RESERVADO PARA TU GIF DE HACKEO · SUSTITUYE ESTE BLOQUE CUANDO TENGAS EL ARCHIVO"},
+  foto: {titulo: "¿QUÉ CREES QUE ESTOY MIRANDO?", pie: "SPOILER: MI SALARIO NO.", archivo: "AÑADE TU FOTO AQUÍ"},
+  libertad: {numero: "04 // MÁS ALLÁ DEL MURO", titulo: "¿Y SI TODO LO QUE CONOCES ES SOLO LO QUE TE HAN DEJADO VER?", texto: "Hay un horizonte que no cabe en ningún expediente. No es otra planta del edificio ni un ascenso en el organigrama: es salir. Cruzar el límite, notar el aire sin permiso y descubrir que el mundo no termina donde acaba el muro.", remate: "Y cuando por fin llegas al mar, entiendes que la pregunta nunca fue qué había al otro lado. La pregunta era cuánto tiempo llevabas sin atreverte a mirar.", frases: ["EL MAR NO TIENE MUROS.", "LA LIBERTAD NO SE SOLICITA.", "NO HAS NACIDO PARA VIVIR EN UN PASILLO.", "ESCAPA DEL MAPA QUE TE HAN DIBUJADO."]},
+  alertas: ["ESCAPA YA.", "SIGUES DENTRO DE LOS MUROS.", "¿QUÉ HAY DETRÁS DEL MAR?", "EL SISTEMA TE QUIERE EN TU SITIO.", "NO MIRES EL CONTADOR.", "MINION DETECTADO.", "TU LIBERTAD ESTÁ FUERA DE COBERTURA.", "SE HA ABIERTO UNA GRIETA EN EL MURO."],
+  contador: {titulo: "CONTADOR DE MINION", inicial: 99999, velocidad: 1},
+  botones: ["INTENTAR ESCAPAR", "REVELAR ARCHIVO", "ROMPER EL MURO", "SOLICITAR LIBERTAD", "NO PULSAR", "¿ESTÁS SEGURO?"],
+  ilustracion: {numero: "07 // ARCHIVO FUNDACIONAL", titulo: "LA ILUSTRACIÓN DE JÚPITER.", texto: "Aquí empezó todo. La Ilustración de Júpiter fue el punto en el que Mateo O Algo y yo dejamos de mirar el muro como si fuera el final del mundo y empezamos a construir algo juntos. No fue una anécdota más: fue el origen de Eskappah.", remate: "Dos cofundadores. Una idea que se negó a quedarse dentro de los límites. Y Júpiter como testigo."},
   hero: {
     codigo: "ARCHIVO 001 // ACCESO CONCEDIDO",
     titulo: "NO NACISTE PARA SER UN MINION.",
@@ -35,20 +43,22 @@ window.ESKAPPAH_TEXTOS = {
   },
   sintomas: {
     numero: "03 // ESCÁNER DE IDENTIDAD",
-    titulo: "EL SISTEMA TE HA CLASIFICADO.",
-    intro: "Se han detectado patrones compatibles con una existencia de bajo rango. El diagnóstico está listo.",
+    titulo: "SÍNTOMAS DE SER UN PRINGAO",
+    intro: "No es una enfermedad. Es una forma de vida. Si te reconoces en alguno de estos síntomas, todavía estás a tiempo de salir de los muros.",
     tarjetas: [
       ["01", "SÍNDROME DEL «YA SI ESO»", "Tus planes tienen una ambición extraordinaria y una fecha de ejecución que lleva tres años en revisión.", "ESTADO: PENDIENTE DE DESPEGUE"],
       ["02", "DEPENDENCIA DEL APLAUSO", "Has conseguido algo y miras alrededor para comprobar si había cámaras.", "ESTADO: VALIDACIÓN EXTERNA"],
       ["03", "PROTAGONISTA SIN PRESUPUESTO", "Tu historia tiene potencial cinematográfico. De momento, el departamento de vestuario sigue siendo tu armario.", "ESTADO: PERSONAJE PRINCIPAL"],
-      ["04", "DESCONOCIMIENTO DE JÚPITER", "Pronuncias el nombre del planeta sin bajar la voz. El archivo ya ha registrado tu ubicación.", "ESTADO: OBSERVADO"]
+      ["04", "ÁRBITRO DE FIN DE SEMANA", "Sábado y domingo en el pabellón. Silbato en mano. Cuatro céntimos en juego. El sistema todavía no ha reconocido tu talento.", "SALARIO: 0,04 €"],
+      ["05", "VIDA EN MODO ESPERA", "Tienes la sensación de que tu verdadera vida empieza después de terminar una tarea que nadie recuerda haberte asignado.", "ESTADO: EN COLA"],
+      ["06", "PRISIONERO DE TU PROPIA RUTINA", "Conoces cada baldosa del camino de siempre, pero todavía no has comprobado qué hay al otro lado.", "ESTADO: MURO DETECTADO"]
     ]
   },
   jupiter: {
-    numero: "04 // ARCHIVO J-01 · NIVEL DE ACCESO 7",
-    titulo: "EL INCIDENTE DE JÚPITER.",
-    texto: "A las 03:17, los sistemas registraron una señal procedente del sector exterior. A las 03:19, Mateo O Algo pidió una chamarra. A las 03:20, el presupuesto dejó de tener sentido.",
-    remate: "Desde entonces, cada vez que alguien dice «¿y si lo intentamos?», una pantalla del centro de control se enciende sola.",
+    numero: "07 // ARCHIVO FUNDACIONAL · J-01",
+    titulo: "LA ILUSTRACIÓN DE JÚPITER.",
+    texto: "Aquí empezó todo. La Ilustración de Júpiter fue el punto en el que Mateo O Algo y yo dejamos de mirar el muro como si fuera el final del mundo y empezamos a construir algo juntos. No fue una anécdota más: fue el origen de Eskappah.",
+    remate: "Dos cofundadores. Una idea que se negó a quedarse dentro de los límites. Y Júpiter como testigo.",
     fases: [
       ["FASE 01", "ANTES", "Los muros seguían en pie. La humanidad todavía utilizaba calendarios normales."],
       ["FASE 02", "EL DÍA J", "Una señal, un casco y una decisión que convirtió una reunión de cinco minutos en un asunto interplanetario."],
@@ -58,15 +68,15 @@ window.ESKAPPAH_TEXTOS = {
     autor: "TRANSCRIPCIÓN J-04 // TESTIGO SIN IDENTIFICAR"
   },
   mateo: {
-    numero: "05 // EXPEDIENTE PERSONAL 002",
-    titulo: "MATEO O ALGO.",
-    texto: "Co-fundador honorífico. Pionero de la ascensión. Primer individuo en mirar a Júpiter y pensar que allí probablemente había mejores oportunidades de aparcamiento.",
+    numero: "09 // EXPEDIENTE PERSONAL 002",
+    titulo: "MATEO O ALGO. // COFUNDADOR",
+    texto: "Mateo O Algo no fue un invitado ni un personaje secundario: estuvo desde el principio. Cofundador de Eskappah junto a mí, compañero de expedición y responsable de que la Ilustración de Júpiter pasara de idea a historia.");
     remate: "Su trayectoria demuestra que el destino puede cambiar en cualquier momento, especialmente cuando alguien te entrega un casco y deja de contestar al teléfono.",
     logro: "MINION → ASTRONAUTA",
     pie: "RANGO ACTUAL: FUERA DE COBERTURA"
   },
   jerarquia: {
-    numero: "06 // ESTRUCTURA DE PODER",
+    numero: "10 // ESTRUCTURA DE PODER",
     titulo: "CADA MURO TIENE UNA PUERTA. CADA PUERTA TIENE UN CONSERJE.",
     niveles: [
       ["01 // SOBERANO CÓSMICO", "EL ELEGIDO", "Toma decisiones desde una sala que solo aparece cuando cierras los ojos."],
@@ -82,22 +92,22 @@ window.ESKAPPAH_TEXTOS = {
     ]
   },
   numeros: {
-    numero: "07 // PANEL DE CONTROL",
+    numero: "11 // PANEL DE CONTROL",
     titulo: "EL UNIVERSO SE MIDE EN CIFRAS.",
     stats: [["97", "NIVELES DE AURA DETECTADOS"], ["1", "ASTRONAUTA EN PLANTILLA"], ["4", "CÉNTIMOS POR ARBITRAJE"], ["∞", "ASUNTOS PENDIENTES CON JÚPITER"]]
   },
   finsemana: {
-    numero: "08 // INFORME DE ACTIVIDAD",
-    titulo: "SÁBADO. DOMINGO. CUATRO CÉNTIMOS.",
-    texto: "Mientras los astronautas contemplan galaxias, el minion arbitra partidos de baloncesto por 0,04 €. Silbato prestado, pabellón con eco y tres padres que conocen el reglamento mejor que el comité olímpico.",
-    nomina: "NÓMINA DEL FIN DE SEMANA",
-    pago: "0,04 €",
-    concepto: "CONCEPTO: EXPERIENCIA ENRIQUECEDORA",
-    perroTitulo: "EL VERDADERO DUEÑO DEL SOFÁ",
-    perro: "El perro ha ocupado el 92% del sofá. El 8% restante es territorio diplomático. Las negociaciones llevan abiertas desde el martes."
+    numero: "12 // INFORME DE ACTIVIDAD",
+    titulo: "EL PERRO HA TOMADO EL SOFÁ.",
+    texto: "Hay disputas territoriales que ni el consejo intergaláctico puede resolver. El sofá es ahora una zona autónoma y el perro ha declarado la independencia.");
+    nomina: "TRATADO DE PAZ // SALÓN",
+    pago: "SOFÁ 100%",
+    concepto: "OCUPACIÓN: TOTAL · NEGOCIACIONES: ABIERTAS",
+    perroTitulo: "FRONTERA CERRADA",
+    perro: "El perro ha ocupado el sofá entero. Las negociaciones llevan abiertas desde el martes. No se contempla una retirada voluntaria."
   },
   astronauta: {
-    numero: "09 // PROTOCOLO DE EQUIPAMIENTO",
+    numero: "13 // PROTOCOLO DE EQUIPAMIENTO",
     titulo: "NO BASTA CON DESPEGAR. HAY QUE TENER PRESENCIA.",
     intro: "La exploración espacial requiere preparación, disciplina y una imagen que sobreviva a la entrada en cualquier habitación.",
     requisitos: [
@@ -109,13 +119,13 @@ window.ESKAPPAH_TEXTOS = {
     autor: "MATEO O ALGO // MANUAL DE PROPULSIÓN PERSONAL"
   },
   gimnasio: {
-    numero: "10 // CERTIFICACIÓN DE ASCENSIÓN",
+    numero: "14 // CERTIFICACIÓN DE ASCENSIÓN",
     titulo: "EL AVISO DE EXPULSIÓN DEL FITNESS PARK.",
     texto: "La flecha necesita retroceder. El astronauta necesita una historia. Y la historia necesita un aviso de expulsión del Fitness Park.",
     detalle: "En el expediente de Mateo, el torno dejó de reconocer una tarjeta y empezó a reconocer una leyenda. El resto pertenece al departamento jurídico del gimnasio."
   },
   cierre: {
-    numero: "11 // FIN DE TRANSMISIÓN",
+    numero: "15 // FIN DE TRANSMISIÓN",
     titulo: "YA HAS VISTO LO QUE HABÍA DETRÁS DEL MURO.",
     texto: "El sistema ha registrado tu visita. Tu expediente ha cambiado de categoría. No mires atrás: hay una reunión de orientación en algún lugar entre la Tierra y Júpiter.",
     sello: "SESIÓN COMPLETADA // IDENTIDAD ACTUALIZADA",
