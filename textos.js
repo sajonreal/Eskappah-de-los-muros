@@ -43,6 +43,7 @@ window.ESKAPPAH_TEXTOS = {
   },
   sintomas: {
     numero: "03 // ESCÁNER DE IDENTIDAD",
+    numero: "03 // SÍNTOMAS DE SER UN PRINGAO",
     titulo: "SÍNTOMAS DE SER UN PRINGAO",
     intro: "No es una enfermedad. Es una forma de vida. Si te reconoces en alguno de estos síntomas, todavía estás a tiempo de salir de los muros.",
     tarjetas: [
@@ -60,17 +61,17 @@ window.ESKAPPAH_TEXTOS = {
     texto: "Aquí empezó todo. La Ilustración de Júpiter fue el punto en el que Mateo O Algo y yo dejamos de mirar el muro como si fuera el final del mundo y empezamos a construir algo juntos. No fue una anécdota más: fue el origen de Eskappah.",
     remate: "Dos cofundadores. Una idea que se negó a quedarse dentro de los límites. Y Júpiter como testigo.",
     fases: [
-      ["FASE 01", "ANTES", "Los muros seguían en pie. La humanidad todavía utilizaba calendarios normales."],
-      ["FASE 02", "EL DÍA J", "Una señal, un casco y una decisión que convirtió una reunión de cinco minutos en un asunto interplanetario."],
-      ["FASE 03", "DESPUÉS", "Un asiento vacío, una órbita nueva y una partida presupuestaria llamada «cosas de Mateo»."]
+      ["FASE 01", "EL MURO", "Durante demasiado tiempo, el horizonte parecía terminar en piedra. La salida todavía no tenía nombre."],
+      ["FASE 02", "LA ILUSTRACIÓN", "Mateo O Algo y yo empezamos a imaginar algo que no cabía dentro de los muros. Júpiter se convirtió en el punto de partida."],
+      ["FASE 03", "EL PROYECTO", "Eskappah dejó de ser una idea suelta y pasó a ser algo que estábamos construyendo juntos."]
     ],
-    cita: "No era un minion. Era un proyecto de astronauta al que todavía no le habían actualizado el uniforme.",
+    cita: "No era cuestión de llegar más alto. Era cuestión de tener un horizonte que no terminara en un muro.",
     autor: "TRANSCRIPCIÓN J-04 // TESTIGO SIN IDENTIFICAR"
   },
   mateo: {
     numero: "09 // EXPEDIENTE PERSONAL 002",
     titulo: "MATEO O ALGO. // COFUNDADOR",
-    texto: "Mateo O Algo no fue un invitado ni un personaje secundario: estuvo desde el principio. Cofundador de Eskappah junto a mí, compañero de expedición y responsable de que la Ilustración de Júpiter pasara de idea a historia.");
+    texto: "Mateo O Algo no fue un invitado ni un personaje secundario: estuvo desde el principio. Cofundador de Eskappah junto a mí, compañero de expedición y responsable de que la Ilustración de Júpiter pasara de idea a historia.",
     remate: "Su trayectoria demuestra que el destino puede cambiar en cualquier momento, especialmente cuando alguien te entrega un casco y deja de contestar al teléfono.",
     logro: "MINION → ASTRONAUTA",
     pie: "RANGO ACTUAL: FUERA DE COBERTURA"
@@ -99,7 +100,7 @@ window.ESKAPPAH_TEXTOS = {
   finsemana: {
     numero: "12 // INFORME DE ACTIVIDAD",
     titulo: "EL PERRO HA TOMADO EL SOFÁ.",
-    texto: "Hay disputas territoriales que ni el consejo intergaláctico puede resolver. El sofá es ahora una zona autónoma y el perro ha declarado la independencia.");
+    texto: "Hay disputas territoriales que ni el consejo intergaláctico puede resolver. El sofá es ahora una zona autónoma y el perro ha declarado la independencia.",
     nomina: "TRATADO DE PAZ // SALÓN",
     pago: "SOFÁ 100%",
     concepto: "OCUPACIÓN: TOTAL · NEGOCIACIONES: ABIERTAS",
