@@ -13,7 +13,7 @@
  $(".system-readout").textContent=T.sistema;$("#footer-brand").textContent=T.cierre.pie;
  $(".site-footer span:nth-child(2)").textContent=T.pieEstado;$(".site-footer span:nth-child(3)").textContent=T.pieCopyright;
  const hero='<div class="hero-copy"><div class="eyebrow">'+T.hero.codigo+'</div><h1>'+T.hero.titulo.replace("MINION.","<em>MINION.</em>")+'</h1><p class="lead">'+T.hero.texto+'</p><div class="hero-highlight">'+T.hero.destacado+'</div></div><div class="hero-stamp">'+T.hero.sello+'<strong>'+T.codigoHero+'</strong></div><div class="micro">'+T.hero.pie+'</div>';
- let html=section("00",hero,"hero-screen");
+ let html=section("00",hero+imageSlot(1,"RETRATO DEL FUNDADOR // EL PRIMERO EN SALIR"),"hero-screen");
  // Freedom is the opening thesis: leave the walls before the system assigns your identity.
  html+=section("01",kicker(T.despertar.numero)+'<h2 class="section-title">'+T.despertar.titulo+'</h2><p class="section-copy">'+T.despertar.texto+'</p><p class="section-remate">'+T.despertar.remate+'</p><div class="freedom-words">'+T.despertar.frases.map(x=>'<span>'+x+'</span>').join("")+'</div>');
  html+=section("02",'<div class="manifesto"><div class="section-no">'+T.manifiesto.numero+'</div><h2>'+T.manifiesto.titulo+'</h2><p>'+T.manifiesto.texto+'</p></div>'+imageSlot(2,"EL MURO DESDE EL LADO QUE NO SALE EN LOS FOLLETOS"));
