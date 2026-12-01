@@ -15,7 +15,7 @@
  const hero='<div class="hero-copy"><div class="eyebrow">'+T.hero.codigo+'</div><h1>'+T.hero.titulo.replace("MINION.","<em>MINION.</em>")+'</h1><p class="lead">'+T.hero.texto+'</p><div class="hero-highlight">'+T.hero.destacado+'</div></div><div class="hero-stamp">'+T.hero.sello+'<strong>'+T.codigoHero+'</strong></div><div class="micro">'+T.hero.pie+'</div>';
  let html=section("00",hero,"hero-screen");
  // Freedom is the opening thesis: leave the walls before the system assigns your identity.
- html+=section("01",kicker(T.despertar.numero)+'<h2 class="section-title">'+T.despertar.titulo+'</h2><p class="section-copy">'+T.despertar.texto+'</p><p class="section-remate">'+T.despertar.remate+'</p><div class="freedom-words">'+T.despertar.frases.map(x=>'<span>'+x+'</span>').join("")+'</div>'+imageSlot(1,"EL HORIZONTE QUE EL SISTEMA NO QUIERE QUE VEAS"));
+ html+=section("01",kicker(T.despertar.numero)+'<h2 class="section-title">'+T.despertar.titulo+'</h2><p class="section-copy">'+T.despertar.texto+'</p><p class="section-remate">'+T.despertar.remate+'</p><div class="freedom-words">'+T.despertar.frases.map(x=>'<span>'+x+'</span>').join("")+'</div>');
  html+=section("02",'<div class="manifesto"><div class="section-no">'+T.manifiesto.numero+'</div><h2>'+T.manifiesto.titulo+'</h2><p>'+T.manifiesto.texto+'</p></div>'+imageSlot(2,"EL MURO DESDE EL LADO QUE NO SALE EN LOS FOLLETOS"));
  html+=section("03",kicker(T.intro.numero)+'<h2 class="section-title">'+T.intro.titulo+'</h2><p class="section-copy">'+T.intro.texto+'</p><p class="section-remate">'+T.intro.remate+'</p>'+imageSlot(3,"INTERFERENCIA VISUAL // SUSTITUIR POR TU IMAGEN"));
  html+=section("04",kicker(T.libertad.numero)+'<h2 class="section-title">'+T.libertad.titulo+'</h2><p class="section-copy">'+T.libertad.texto+'</p><p class="section-remate">'+T.libertad.remate+'</p><div class="freedom-words">'+T.libertad.frases.map(x=>'<span>'+x+'</span>').join("")+'</div>'+imageSlot(4,"EL MAR // DESTINO FINAL DEL QUE CONSIGUE SALIR"));
@@ -33,7 +33,7 @@
  html+=section("16",kicker(T.astronauta.numero)+'<h2 class="section-title">'+T.astronauta.titulo+'</h2><p class="section-copy">'+T.astronauta.intro+'</p><div class="ritual-grid">'+T.astronauta.requisitos.map(x=>'<article class="ritual-card"><span class="card-code">'+x[0]+'</span><h3>'+x[1]+'</h3><p>'+x[2]+'</p><div class="card-status">'+x[3]+'</div></article>').join("")+'</div>'+quote(T.astronauta.autor,'«'+T.astronauta.cita+'»')+imageSlot(15,"EQUIPAMIENTO OFICIAL DEL ASTRONAUTA"));
  html+=section("17",kicker(T.gimnasio.numero)+'<h2 class="section-title">'+T.gimnasio.titulo+'</h2><p class="section-copy">'+T.gimnasio.texto+'</p><p class="section-remate">'+T.gimnasio.detalle+'</p>'+imageSlot(16,"ARCHIVO FITNESS PARK"));
  html+=section("18",'<div class="closing"><div class="section-no">'+T.cierre.numero+'</div><h2>'+T.cierre.titulo+'</h2><p>'+T.cierre.texto+'</p><div class="section-remate">'+T.cierre.sello+'</div></div>'+imageSlot(17,"LOS CUATRO COFUNDADORES // CAMPAÑA DE LA CAMISETA"));
- page.innerHTML=html+buttons();
+ page.innerHTML=html;
  // Numbered image placeholders can be replaced simply by adding the corresponding assets later.
  // Main background rain: brighter phosphor green and deliberately slow falling columns.
  function rain(canvas,slow=false){const ctx=canvas.getContext("2d");let w,h,cols,drops;const font=15,chars="アイウエオカキクケコサシスセソタチツテトナニヌネノ012345789ABCDEFGHIJKLMNOPQRSTUVWXYZ#$%&";
@@ -49,7 +49,7 @@
  // Dense, irregular floating alerts throughout the whole page.
  const phrases=T.alertas.concat(["ESCAPA YA","ESTÁS DENTRO DE LOS MUROS","¿QUÉ HAY DETRÁS DEL MAR?","NO ERES UN NPC","EL HORIZONTE TE ESTÁ LLAMANDO","SAL DEL PASILLO","ANOMALÍA DETECTADA","TU EXPEDIENTE HA DESPERTADO"]);
  function spawnAlert(){const el=document.createElement("div");el.className="floating-alert";el.textContent=phrases[Math.floor(Math.random()*phrases.length)];el.style.left=(Math.random()*84+4)+"vw";el.style.top=(Math.random()*76+10)+"vh";el.style.setProperty("--tilt",(Math.random()*24-12)+"deg");document.body.append(el);setTimeout(()=>el.remove(),3600);}
- for(let i=0;i<8;i++)setTimeout(spawnAlert,i*350);setInterval(spawnAlert,850);
+ for(let i=0;i<8;i++)setTimeout(spawnAlert,i*350);setInterval(spawnAlert,520);
  // Periodic absurd swans and butterflies with fairy dust.
  function fairyFlyby(){const f=document.createElement("div");f.className="fairy-flyby";f.innerHTML='<span>🦢</span><span>🦋</span><span>✦ ✧ · ✧ ✦</span>';document.body.append(f);setTimeout(()=>f.remove(),9000);}
  setTimeout(()=>{fairyFlyby();setInterval(fairyFlyby,36000+Math.random()*12000);},18000);
