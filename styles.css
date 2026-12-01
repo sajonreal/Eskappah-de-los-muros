@@ -109,3 +109,12 @@ body{background:radial-gradient(ellipse at 50% 0%,#06220a 0,#020502 65%)}
 .chaos-button{max-width:100%;font-size:12px}
 @media(max-width:760px){.founder-grid{grid-template-columns:1fr;gap:24px}.founder-screen{min-height:unset}.founder-grid .image-slot{max-width:100%}.image-placeholder{min-height:250px}.floating-alert{font-size:9px;max-width:170px}}
 @media(prefers-reduced-motion:reduce){.floating-alert,.fairy-flyby,.founder-light i,.image-hacking{animation:none!important}}
+
+/* QUIETER EDGE POPUPS + RESTORED RIGHTWARD MARQUEE */
+.marquee-track{position:absolute;inset:0;overflow:hidden;display:flex;align-items:center;pointer-events:none}
+.marquee-runner{display:flex;align-items:center;white-space:nowrap;width:max-content;animation:marquee-right 25s linear infinite}
+.marquee-runner span{flex:none;font:clamp(24px,4vw,48px) var(--mono);font-weight:bold;letter-spacing:.08em;color:var(--green);text-shadow:0 0 7px var(--green),0 0 22px var(--green),0 0 42px #39ff14;padding:0 18px}
+@keyframes marquee-right{from{transform:translateX(-20%)}to{transform:translateX(0)}}
+.floating-alert{position:fixed;z-index:18;width:max-content;max-width:min(230px,34vw);padding:8px 12px;border:1px solid #39ff00;background:rgba(0,5,1,.96);color:#39ff00;font:11px var(--mono);letter-spacing:.08em;text-shadow:0 0 9px #39ff00;box-shadow:0 0 18px #39ff0088;pointer-events:none;animation:alert-drift 4.2s ease-out forwards}
+@keyframes alert-drift{0%{opacity:0;translate:0 8px}12%,78%{opacity:1}100%{opacity:0;translate:0 -16px}}
+.fairy-flyby{display:none!important}
