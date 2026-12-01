@@ -205,3 +205,7 @@ body{background:radial-gradient(ellipse at 50% 0%,#155b27 0%,#0b3519 34%,#052111
 .screen-burst:after{background:rgba(0,0,0,0)!important;animation:none!important}
 @media(max-width:850px){.matrix-pills{grid-template-columns:1fr;max-width:420px}.matrix-pill{min-height:510px;width:100%;border-radius:170px;padding:34px 36px}.pill-top{flex-direction:column}.ceremony-silhouette{width:62vw;height:52vh}}
 @media(prefers-reduced-motion:reduce){.ceiling-beams i{animation:none}.founder-ceremony,.ceremony-silhouette{transition:none}}
+
+
+/* Small parenthetical label beside the founder's large YO heading. */
+.founder-aside{display:inline-block;margin:-8px 0 18px 5px;color:var(--lime);font:clamp(12px,1.5vw,17px) var(--mono);letter-spacing:.04em;text-shadow:0 0 12px #39ff0088;vertical-align:middle}
