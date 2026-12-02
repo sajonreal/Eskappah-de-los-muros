@@ -215,3 +215,23 @@ body{background:radial-gradient(ellipse at 50% 0%,#155b27 0%,#0b3519 34%,#052111
 .founder-name-line{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .founder-name-line .section-title{margin:0}
 .founder-name-line .founder-aside{margin:0 0 0 2px;vertical-align:baseline;white-space:nowrap}
+
+/* SALARY PHOTO PLACEMENT + SYMMETRIC FOUNDER LIGHT SEQUENCE */
+.salary-image-block{margin:42px auto 68px;text-align:center}
+.salary-image-caption,.salary-image-spoiler{margin:0 auto 18px;color:var(--green);font:clamp(16px,2.4vw,25px) var(--mono);letter-spacing:.12em;text-transform:uppercase;text-shadow:0 0 14px #39ff0088}
+.salary-image-block .image-slot{margin:0 auto 18px;max-width:980px}
+.salary-image-spoiler{margin:18px auto 0;color:#fff;font-weight:bold}
+.ceiling-beams i{animation:none;opacity:0}
+.founder-ceremony.lights-sequence .ceiling-beams{opacity:1}
+.founder-ceremony.lights-sequence .ceiling-beams i{animation:founder-light-ignite .42s ease-out forwards}
+.founder-ceremony.lights-sequence .ceiling-beams i:nth-child(1),
+.founder-ceremony.lights-sequence .ceiling-beams i:nth-child(8){animation-delay:0s}
+.founder-ceremony.lights-sequence .ceiling-beams i:nth-child(2),
+.founder-ceremony.lights-sequence .ceiling-beams i:nth-child(7){animation-delay:.22s}
+.founder-ceremony.lights-sequence .ceiling-beams i:nth-child(3),
+.founder-ceremony.lights-sequence .ceiling-beams i:nth-child(6){animation-delay:.44s}
+.founder-ceremony.lights-sequence .ceiling-beams i:nth-child(4),
+.founder-ceremony.lights-sequence .ceiling-beams i:nth-child(5){animation-delay:.66s}
+@keyframes founder-light-ignite{0%{opacity:0;filter:brightness(.5)}55%{opacity:1;filter:brightness(2.4)}100%{opacity:.9;filter:blur(4px) drop-shadow(0 0 24px #39ff00)}}
+.founder-ceremony.beams-bright .ceiling-beams i{animation:ceiling-flicker .42s steps(2,end) infinite}
+@media(max-width:760px){.salary-image-block{margin:30px auto 48px}.salary-image-caption,.salary-image-spoiler{letter-spacing:.06em}}
