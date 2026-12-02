@@ -219,7 +219,7 @@ body{background:radial-gradient(ellipse at 50% 0%,#155b27 0%,#0b3519 34%,#052111
 /* SALARY PHOTO PLACEMENT + SYMMETRIC FOUNDER LIGHT SEQUENCE */
 .salary-image-block{margin:42px auto 68px;text-align:center}
 .salary-image-caption,.salary-image-spoiler{margin:0 auto 18px;color:var(--green);font:clamp(16px,2.4vw,25px) var(--mono);letter-spacing:.12em;text-transform:uppercase;text-shadow:0 0 14px #39ff0088}
-.salary-image-block .image-slot{margin:0 auto 18px;max-width:980px}
+.salary-image-block .image-slot{margin:0 auto 18px;max-width:880px}
 .salary-image-spoiler{margin:18px auto 0;color:#fff;font-weight:bold}
 .ceiling-beams i{animation:none;opacity:0}
 .founder-ceremony.lights-sequence .ceiling-beams{opacity:1}
