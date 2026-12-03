@@ -71,7 +71,7 @@
    dogAd.querySelector(".dog-ad-close").addEventListener("click",()=>showDogAd(true));
    dogAd.querySelectorAll("[data-donation]").forEach(button=>button.addEventListener("click",()=>{dogAd.querySelector(".dog-ad-status").textContent="APORTACIÓN SIMULADA DE "+button.dataset.donation+" € // NO SE HA REALIZADO NINGÚN COBRO."; }));
   }
-  dogAd.classList.remove("dog-ad-exit","dog-ad-floating");
+  dogAd.classList.remove("dog-ad-visible","dog-ad-exit","dog-ad-floating");
   if(randomPosition){
    const adWidth=Math.min(440,window.innerWidth-24),adHeight=Math.min(260,window.innerHeight-24);
    const maxLeft=Math.max(0,window.innerWidth-adWidth-24),maxTop=Math.max(0,window.innerHeight-adHeight-24);
