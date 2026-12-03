@@ -268,3 +268,15 @@ body{background:radial-gradient(ellipse at 50% 0%,#155b27 0%,#0b3519 34%,#052111
 .dog-ad-credit{margin-top:3px;color:#6d9273}
 .dog-ad-status{min-height:14px;margin-top:5px;color:#ff5367;font-size:10px}
 @media(max-width:600px){.dog-ad{padding:16px 12px 12px}.dog-ad-content{grid-template-columns:76px 1fr;gap:10px;padding-right:20px}.dog-ad-content img{width:76px;height:86px}.dog-ad-copy p{font-size:11px}.dog-ad-donations button{padding:6px 11px}.dog-ad-note,.dog-ad-credit{font-size:8px}}
+
+/* Final visual refinements */
+.gooner-heading .section-copy{text-align:center;margin-left:auto;margin-right:auto}
+.pill-gooner .pill-top b{color:#ff7895;text-shadow:0 0 7px #ff1744,0 0 18px #ff1744}
+.pill-price{padding:0 18px 10px;box-sizing:border-box}
+.pill-price small{display:block;flex-basis:100%;width:100%;max-width:92%;margin:7px auto 0;text-align:center;white-space:normal;overflow-wrap:anywhere;line-height:1.55;font-size:10px;letter-spacing:.07em}
+.dog-ad{width:min(900px,calc(100vw - 24px));left:12px;right:12px;box-sizing:border-box}
+.dog-ad.dog-ad-floating{width:min(900px,calc(100vw - 24px));max-width:900px}
+.dog-ad-upload{display:inline-flex;align-items:center;gap:8px;margin-top:8px;padding:6px 9px;border:1px dashed #39ff14;color:#b8ffbd;font:10px var(--mono);cursor:pointer}
+.dog-ad-file{max-width:165px;font:10px var(--mono);color:#c9e8cc}
+.dog-ad-note{max-width:100%;font-size:10px;line-height:1.5;color:#b8ffbd}
+.dog-ad-status{max-width:100%;font-size:10px;line-height:1.5}
