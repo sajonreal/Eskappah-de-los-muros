@@ -61,7 +61,7 @@
  // One-shot fictional dog-rescue advert: shown on section 03 until section 04.
  const introScreen=document.querySelector('.screen[data-index="03"]');
  const freedomScreen=document.querySelector('.screen[data-index="04"]');
- let dogAd=null,dogAdActive=false;
+ let dogAd=null,dogAdActive=false,dogAdShown=false;
  function showDogAd(randomPosition=false){
   if(!dogAdActive)return;
   if(!dogAd){
@@ -81,9 +81,11 @@
  }
  function removeDogAd(){if(!dogAdActive)return;dogAdActive=false;if(dogAd){dogAd.classList.remove("dog-ad-visible");dogAd.classList.add("dog-ad-exit");setTimeout(()=>{if(dogAd){dogAd.remove();dogAd=null;}},420);}}
  if(introScreen&&freedomScreen){
-  const adStartObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting&&!dogAdActive){dogAdActive=true;showDogAd(false);}}),{threshold:.28});
-  const adEndObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)removeDogAd();}),{threshold:.18});
-  adStartObserver.observe(introScreen);adEndObserver.observe(freedomScreen);
+  const adObserver=new IntersectionObserver(entries=>{
+   if(entries.some(entry=>entry.target===freedomScreen&&entry.isIntersecting)){removeDogAd();return;}
+   if(entries.some(entry=>entry.target===introScreen&&entry.isIntersecting)&&!dogAdActive&&!dogAdShown){dogAdShown=true;dogAdActive=true;showDogAd(false);}
+  },{threshold:.18});
+  adObserver.observe(introScreen);adObserver.observe(freedomScreen);
  }
 
  // Population estimate counter: an illustrative rise of about two people per second.
