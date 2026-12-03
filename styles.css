@@ -243,3 +243,28 @@ body{background:radial-gradient(ellipse at 50% 0%,#155b27 0%,#0b3519 34%,#052111
 .salary-image-caption{margin-bottom:22px}
 .salary-image-spoiler{margin-top:22px}
 .founder-name-line .founder-aside{font-size:clamp(14px,1.8vw,21px);font-weight:bold}
+
+
+/* GOONER CAPSULE + TEMPORARY DOG-RESCUE AD */
+.gooner-heading{max-width:900px;margin:58px auto 18px;text-align:center}
+.gooner-pills{grid-template-columns:1fr;max-width:360px;margin:20px auto 58px}
+.matrix-pill.pill-gooner{border-color:#ff426d;background:linear-gradient(165deg,#3b1020 0%,#1d0811 55%,#090205 100%);box-shadow:0 0 22px #ff426d44,inset 0 0 35px #ff426d22}
+.matrix-pill.pill-gooner:before{border-color:#ff426d70}
+.pill-gooner .pill-top b,.pill-gooner .pill-benefits li:before{color:#ff7895}
+.dog-ad{position:fixed;z-index:60;left:12px;right:12px;bottom:12px;max-width:900px;margin:0 auto;padding:18px 22px 14px;border:2px solid #39ff14;background:rgba(1,8,3,.98);color:#fff;box-shadow:0 0 28px #39ff1488,0 0 0 100vmax rgba(0,0,0,.25);font-family:var(--mono);opacity:0;transform:translateY(35px) scale(.97);pointer-events:none;transition:opacity .32s ease,transform .32s ease}
+.dog-ad.dog-ad-visible{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
+.dog-ad.dog-ad-exit{opacity:0;transform:translateY(28px) scale(.96);pointer-events:none}
+.dog-ad.dog-ad-floating{right:auto;bottom:auto;width:min(440px,calc(100vw - 24px));max-width:440px;margin:0;box-shadow:0 0 28px #39ff1488}
+.dog-ad-close{position:absolute;right:7px;top:5px;width:30px;height:30px;border:1px solid #ff394d;background:#250309;color:#ff5262;font:25px/1 var(--mono);cursor:pointer;z-index:2}
+.dog-ad-content{display:grid;grid-template-columns:112px 1fr;gap:18px;align-items:center;padding-right:24px}
+.dog-ad-content img{width:112px;height:112px;object-fit:cover;border:1px solid #39ff14;filter:saturate(.85)}
+.dog-ad-kicker{font-size:10px;letter-spacing:.12em;color:#39ff14}
+.dog-ad-copy h3{margin:5px 0;color:#fff;font-size:clamp(20px,3vw,30px);letter-spacing:.06em;text-shadow:0 0 12px #39ff14}
+.dog-ad-copy p{margin:4px 0 10px;font:12px/1.5 var(--sans);color:#d8f6dd}
+.dog-ad-donations{display:flex;gap:8px;flex-wrap:wrap}
+.dog-ad-donations button{padding:7px 15px;border:1px solid #39ff14;background:#08200d;color:#fff;font:14px var(--mono);cursor:pointer}
+.dog-ad-donations button:hover{background:#123d1c;box-shadow:0 0 12px #39ff14}
+.dog-ad-note,.dog-ad-credit{display:block;margin-top:8px;font-size:9px;line-height:1.4;color:#9bb99e}
+.dog-ad-credit{margin-top:3px;color:#6d9273}
+.dog-ad-status{min-height:14px;margin-top:5px;color:#ff5367;font-size:10px}
+@media(max-width:600px){.dog-ad{padding:16px 12px 12px}.dog-ad-content{grid-template-columns:76px 1fr;gap:10px;padding-right:20px}.dog-ad-content img{width:76px;height:86px}.dog-ad-copy p{font-size:11px}.dog-ad-donations button{padding:6px 11px}.dog-ad-note,.dog-ad-credit{font-size:8px}}
