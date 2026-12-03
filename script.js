@@ -61,8 +61,8 @@
  // Dog-rescue adverts: every close button creates another copy; all copies remain until section 04.
  const introScreen=document.querySelector('.screen[data-index="03"]');
  const freedomScreen=document.querySelector('.screen[data-index="04"]');
- let dogAds=[],dogAdActive=false,dogAdShown=false,dogPhotoData="";
- function dogAdMarkup(){return '<button class="dog-ad-close" type="button" aria-label="Crear otro anuncio">×</button><div class="dog-ad-content"><img class="dog-ad-photo" alt="Fotografía del perro"><div class="dog-ad-copy"><span class="dog-ad-kicker">CAMPAÑA DE RESCATE // AVISO SOLIDARIO</span><h3>SALVA A ESTE PERRO</h3><p>Hoy necesita una oportunidad. Elige una aportación simbólica:</p><div class="dog-ad-donations"><button type="button" data-donation="50">50 €</button><button type="button" data-donation="100">100 €</button><button type="button" data-donation="500">500 €</button></div><label class="dog-ad-upload">CAMBIAR FOTO DEL PERRO<input class="dog-ad-file" type="file" accept="image/*"></label><small class="dog-ad-note">no donarías a este pobre perro?? prueba superada, puedes seguir deslizando</small><div class="dog-ad-status" aria-live="polite"></div></div></div>';}
+ let dogAds=[],dogAdActive=false,dogAdShown=false;
+ function dogAdMarkup(){return '<button class="dog-ad-close" type="button" aria-label="Crear otro anuncio">×</button><div class="dog-ad-content"><img class="dog-ad-photo" src="assets/imagen-perro.jpg" alt="Fotografía del perro"><div class="dog-ad-copy"><span class="dog-ad-kicker">CAMPAÑA DE RESCATE // AVISO SOLIDARIO</span><h3>SALVA A ESTE PERRO</h3><p>Hoy necesita una oportunidad. Elige una aportación simbólica:</p><div class="dog-ad-donations"><button type="button" data-donation="50">50 €</button><button type="button" data-donation="100">100 €</button><button type="button" data-donation="500">500 €</button></div><small class="dog-ad-note">no donarías a este pobre perro?? prueba superada, puedes seguir deslizando</small><div class="dog-ad-status" aria-live="polite"></div></div></div>';}
  function placeDogAd(ad,randomPosition){
   ad.classList.remove("dog-ad-visible","dog-ad-exit","dog-ad-floating");
   if(randomPosition){
@@ -75,14 +75,9 @@
  function createDogAd(randomPosition){
   if(!dogAdActive)return;
   const ad=document.createElement("aside");ad.className="dog-ad";ad.setAttribute("aria-label","Anuncio: salva a este perro");ad.innerHTML=dogAdMarkup();document.body.append(ad);dogAds.push(ad);
-  const photo=ad.querySelector(".dog-ad-photo");if(dogPhotoData)photo.src=dogPhotoData;
   ad.querySelector(".dog-ad-close").addEventListener("click",()=>createDogAd(true));
   ad.querySelectorAll("[data-donation]").forEach(button=>button.addEventListener("click",()=>{ad.querySelector(".dog-ad-status").textContent="error, no tienes dinero ni para caerte muerto en la calle. Solución: comprar el plan aura maxxer";}));
-  ad.querySelector(".dog-ad-file").addEventListener("change",event=>{
-   const file=event.target.files&&event.target.files[0];if(!file)return;
-   if(!file.type.startsWith("image/"))return;
-   const reader=new FileReader();reader.onload=()=>{dogPhotoData=String(reader.result||"");document.querySelectorAll(".dog-ad-photo").forEach(img=>img.src=dogPhotoData);};reader.readAsDataURL(file);
-  });
+
   placeDogAd(ad,randomPosition);
  }
  function removeDogAds(){
