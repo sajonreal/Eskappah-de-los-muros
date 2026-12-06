@@ -15,6 +15,142 @@ window.ESKAPPAH_TEXTOS = {
   pieEstado: "CONEXIÓN CERRADA // 0x4D4F41",
   pieCopyright: "© ARCHIVO CENTRAL",
   marquee: "ESKAPPAH DE LOS MUROS",
+  ui: {
+  "cabecera": {
+    "aria": "Eskappah de los Muros",
+    "marquesina": "ESKAPPAH DE LOS MUROS ✦"
+  },
+  "imagenes": {
+    "placeholder": "ESPACIO RESERVADO PARA IMAGEN",
+    "pendiente": "ASSET PENDIENTE",
+    "leyenda": "ARCHIVO VISUAL Nº",
+    "variante": "VARIANTE DE SEÑAL ACTIVA",
+    "retrato": "RETRATO DEL FUNDADOR // EL PRIMERO EN SALIR",
+    "leyendo": "IMAGEN DEL FUNDADOR LEYENDO",
+    "interferencia": "INTERFERENCIA VISUAL // SUSTITUIR POR TU IMAGEN",
+    "mar": "EL MAR // DESTINO FINAL DEL QUE CONSIGUE SALIR",
+    "pringao": "RETRATO OFICIAL DEL PRINGAO PROMEDIO",
+    "contador": "EL CONTADOR NO MIENTE",
+    "jupiter": "DOCUMENTO FUNDACIONAL // JÚPITER",
+    "grupo": "LOS CUATRO COFUNDADORES // FOTO DE GRUPO",
+    "ascension": "REGISTRO DE ASCENSIÓN",
+    "organigrama": "EL ORGANIGRAMA QUE NO APARECE EN LINKEDIN",
+    "equipamiento": "EQUIPAMIENTO OFICIAL DEL ASTRONAUTA",
+    "fitness": "ARCHIVO FITNESS PARK",
+    "camiseta": "LOS CUATRO COFUNDADORES // CAMPAÑA DE LA CAMISETA"
+  },
+  "sueldo": {
+    "titulo": "ADIVINA QUÉ ESTOY LEYENDO",
+    "spoiler": "SPOILER: MI SALARIO NO"
+  },
+  "pastillas": {
+    "gooner": {
+      "codigo": "RUTINA DIARIA // DOSIS MATUTINA",
+      "titulo": "LA PASTILLA QUE TE TOMAS TODAS LAS MAÑANAS.",
+      "descripcion": "Una dosis de costumbre. El expediente todavía está recopilando sus efectos secundarios.",
+      "numero": "00 // DOSIS MATUTINA",
+      "nombre": "GOONER",
+      "desventajas": [
+        "DESVENTAJA 01 // PENDIENTE DE DEFINIR.",
+        "DESVENTAJA 02 // PENDIENTE DE DEFINIR.",
+        "DESVENTAJA 03 // PENDIENTE DE DEFINIR.",
+        "DESVENTAJA 04 // PENDIENTE DE DEFINIR."
+      ],
+      "precio": "EFECTOS ADVERSOS",
+      "nota": "LISTA DE DESVENTAJAS EN FASE DE REDACCIÓN"
+    },
+    "planes": {
+      "codigo": "PROTOCOLO COMERCIAL // CÁPSULAS DE ASCENSIÓN",
+      "titulo": "ELIGE TU MÉTODO DE ESCAPE.",
+      "descripcion": "Tres cápsulas de la Matrix. Una para cada nivel de despertar. Selecciona tu dosis de nuevo paradigma.",
+      "boss": {
+        "numero": "01 // DOSIS INICIAL",
+        "nombre": "BOSSMAN",
+        "ventajas": [
+          "Acceso al protocolo básico de reprogramación de mindset.",
+          "Introducción al lenguaje oficial de la nueva élite.",
+          "Certificación conceptual de potencial en fase de activación."
+        ],
+        "anterior": "2.000.000 €",
+        "precio": "399 €",
+        "nota": "OFERTA DE DESPERTAR // DESCUENTO HISTÓRICO"
+      },
+      "aura": {
+        "numero": "02 // DOSIS AVANZADA",
+        "nombre": "AURA",
+        "ventajas": [
+          "Acceso a una experiencia de categoría superior.",
+          "Tu expediente adquiere una presencia difícil de ignorar.",
+          "Un nuevo estándar de interpretación del horizonte.",
+          "Protocolos reservados para quienes ya han cruzado el umbral."
+        ],
+        "anterior": "67 €",
+        "precio": "999 €",
+        "nota": "NO ES UNA MEJORA. ES OTRA FRECUENCIA."
+      },
+      "maxxer": {
+        "numero": "03 // DOSIS DEFINITIVA",
+        "nombre": "AURA MAXXER",
+        "ventajas": [
+          "Acceso conceptual a la élite de la sociedad.",
+          "Una manera de ver el mundo completamente revolucionaria.",
+          "Acceso al certificado PDF acreditativo para imprimir en casa.",
+          "Reconocimiento honorífico por parte del Departamento de Ascensión."
+        ],
+        "clasificado": "PRECIO CLASIFICADO",
+        "simbolo": "€",
+        "nota": "LA CIFRA PERMANECE BAJO PROTOCOLO DE SEGURIDAD"
+      }
+    }
+  },
+  "fundadores": {
+    "etiqueta": "COFUNDADOR",
+    "presentacion": "PRESENTACIÓN OFICIAL",
+    "partida": "PUNTO DE PARTIDA",
+    "recorrido": "EL RECORRIDO",
+    "llegada": "PUNTO DE LLEGADA",
+    "quien": "(Quién si no)",
+    "iluminado": "(Iluminado)"
+  },
+  "perro": {
+    "aria": "Anuncio: salva a este perro",
+    "cerrar": "Crear otro anuncio",
+    "alt": "Fotografía del perro",
+    "codigo": "CAMPAÑA DE RESCATE // AVISO SOLIDARIO",
+    "titulo": "SALVA A ESTE PERRO",
+    "texto": "Hoy necesita una oportunidad. Elige una aportación simbólica:",
+    "cantidades": [
+      "50 €",
+      "100 €",
+      "500 €"
+    ],
+    "nota": "no donarías a este pobre perro?? prueba superada, puedes seguir deslizando",
+    "error": "error, no tienes dinero ni para caerte muerto en la calle. Solución: comprar el plan aura maxxer"
+  },
+  "alertas": {
+    "extras": [
+      "ESCAPA YA",
+      "ESTÁS DENTRO DE LOS MUROS",
+      "¿QUÉ HAY DETRÁS DEL MAR?",
+      "NO ERES UN NPC",
+      "EL HORIZONTE TE ESTÁ LLAMANDO",
+      "SAL DEL PASILLO",
+      "ANOMALÍA DETECTADA",
+      "TU EXPEDIENTE HA DESPERTADO"
+    ]
+  },
+  "aviso": {
+    "codigo": "⚠ // ERROR 0x001 // ⚠",
+    "titulo": "MINDSET INCOMPATIBLE",
+    "texto": "EL INDIVIDUO AÚN ES MUY",
+    "solucion": "SOLUCIÓN: SIGUE DESLIZANDO",
+    "palabras": [
+      "PRINGAO",
+      "MINION",
+      "JETA"
+    ]
+  }
+},
   gif: {src: "", titulo: "INTERFERENCIA EN EL SISTEMA", pie: "ESPACIO RESERVADO PARA TU GIF DE HACKEO · SUSTITUYE ESTE BLOQUE CUANDO TENGAS EL ARCHIVO"},
   foto: {src: "", titulo: "¿QUÉ CREES QUE ESTOY MIRANDO?", pie: "SPOILER: MI SALARIO NO.", archivo: "AÑADE TU FOTO AQUÍ", ayuda: "Sube tu foto a assets y escribe la ruta en textos.js"},
   libertad: {numero: "04 // MÁS ALLÁ DEL MURO", titulo: "¿Y SI TODO LO QUE CONOCES ES SOLO LO QUE TE HAN DEJADO VER?", texto: "Hay un horizonte que no cabe en ningún expediente. No es otra planta del edificio ni un ascenso en el organigrama: es salir. Cruzar el límite, notar el aire sin permiso y descubrir que el mundo no termina donde acaba el muro.", remate: "Y cuando por fin llegas al mar, entiendes que la pregunta nunca fue qué había al otro lado. La pregunta era cuánto tiempo llevabas sin atreverte a mirar.", frases: ["EL MAR NO TIENE MUROS.", "LA LIBERTAD NO SE SOLICITA.", "NO HAS NACIDO PARA VIVIR EN UN PASILLO.", "ESCAPA DEL MAPA QUE TE HAN DIBUJADO."]},
