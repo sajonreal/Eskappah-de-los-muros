@@ -51,16 +51,17 @@ window.ESKAPPAH_TEXTOS = {
       "numero": "00 // DOSIS MATUTINA",
       "nombre": "GOONER",
       "desventajas": [
-        "DESVENTAJA 01 // PENDIENTE DE DEFINIR.",
-        "DESVENTAJA 02 // PENDIENTE DE DEFINIR.",
-        "DESVENTAJA 03 // PENDIENTE DE DEFINIR.",
-        "DESVENTAJA 04 // PENDIENTE DE DEFINIR."
+        "Desde que te levantas por la tarde hasta que te acuetas por la noche solo piensas en una cosa.",
+        "Limita a tu cerebro para no dar nunca el siguiente paso.",
+        "Solo piensas en la misma cosa en todo momento.",
+        "Te hace creer que eres libre mientras estás rodeado por muros.",
+        "Solo piensas en la misma cosa en todo momento."
       ],
       "precio": "EFECTOS ADVERSOS",
-      "nota": "LISTA DE DESVENTAJAS EN FASE DE REDACCIÓN"
+      "nota": "PODRÍAS DEJAR DE TOMARLA MAÑANA MISMO"
     },
     "planes": {
-      "codigo": "PROTOCOLO COMERCIAL // CÁPSULAS DE ASCENSIÓN",
+      "codigo": "PROTOCOLO EFECTIVO Y EFICAZ // CÁPSULAS DE ASCENSIÓN",
       "titulo": "ELIGE TU MÉTODO DE ESCAPE.",
       "descripcion": "Tres cápsulas de la Matrix. Una para cada nivel de despertar. Selecciona tu dosis de nuevo paradigma.",
       "boss": {
