@@ -54,7 +54,7 @@
  // Only images with an explicitly existing green variant participate in the glitch effect.
  document.querySelectorAll(".image-slot").forEach(fig=>{const normal=fig.querySelector(".image-normal"),green=fig.querySelector(".image-green"),placeholder=fig.querySelector(".image-placeholder");
   if(normal){const fitImage=()=>{normal.classList.add("asset-ready");if(placeholder)placeholder.hidden=true;if(normal.naturalWidth&&normal.naturalHeight){const visual=fig.querySelector(".image-visual");visual.style.aspectRatio=normal.naturalWidth+"/"+normal.naturalHeight;visual.style.minHeight="0";visual.style.height="auto";}};normal.addEventListener("load",fitImage);normal.addEventListener("error",()=>normal.classList.remove("asset-ready"));if(normal.complete&&normal.naturalWidth)fitImage();}
-  if(green){green.addEventListener("error",()=>green.classList.remove("asset-ready"));green.addEventListener("load",()=>green.classList.add("asset-ready"));const pulse=()=>setTimeout(()=>{fig.classList.add("image-hacking");setTimeout(()=>fig.classList.remove("image-hacking"),n===8?4000:2000);pulse();},10000+Math.random()*6000);setTimeout(pulse,Math.random()*5000);}
+  if(green){green.addEventListener("error",()=>green.classList.remove("asset-ready"));green.addEventListener("load",()=>green.classList.add("asset-ready"));const pulse=()=>setTimeout(()=>{fig.classList.add("image-hacking");setTimeout(()=>fig.classList.remove("image-hacking"),n===8?3000:2000);pulse();},10000+Math.random()*6000);setTimeout(pulse,Math.random()*5000);}
  });
  const rizzlerReveal=document.querySelector("#imagen-11 .rizzler-reveal-button");
  if(rizzlerReveal){rizzlerReveal.addEventListener("click",()=>{const figure=document.querySelector("#imagen-11");figure.classList.add("rizzler-revealed");rizzlerReveal.disabled=true;});}
@@ -68,7 +68,7 @@
   function makeFragment(){
    if(!challengeActive||!sourceImage||!sourceImage.naturalWidth)return;
    const fragment=document.createElement("div");fragment.className="rizzler-q-fragment";
-   const width=Math.max(90,Math.min(window.innerWidth*.25,320));
+   const width=Math.max(58.5,Math.min(window.innerWidth*.25,320)*.65);
    const height=width*((2/3)*sourceImage.naturalHeight)/((1/4)*sourceImage.naturalWidth);
    fragment.style.width=width+"px";fragment.style.height=height+"px";
    fragment.style.left=Math.random()*Math.max(0,window.innerWidth-width)+"px";
