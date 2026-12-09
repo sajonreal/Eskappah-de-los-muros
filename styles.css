@@ -345,3 +345,22 @@ main{max-width:1180px;margin:auto;padding:0 5vw}
 /* Founder chapters expand beyond the standard reading column without widening the rest of the site. */
 .founder-screen{width:100vw;margin-left:calc(50% - 50vw);padding-left:clamp(22px,4vw,72px);padding-right:clamp(22px,4vw,72px)}
 .founder-content{max-width:1680px}
+
+
+/* Ajustes finales de cofundadores y del reto de Rizzler. */
+.founder-photo .image-visual{max-height:78svh;min-height:0!important;height:auto;aspect-ratio:auto!important;background:#020502}
+.founder-photo .image-normal,.founder-photo .image-green{object-fit:contain!important}
+.founder-screen{padding-top:2.5svh;padding-bottom:2.5svh}
+.founder-speech{justify-content:center;min-height:0}
+.founder-custom-speech{min-height:5.5em;margin:12px 0 0;color:#e5f4e7;font-size:clamp(14px,1.15vw,17px);line-height:1.55;white-space:pre-wrap}
+.founder-aside{font-style:italic}
+.floating-alert{left:calc((100vw - min(1180px,90vw))/4)!important;right:auto!important}
+.founder-screen .floating-alert{display:none}
+.rizzler-challenge-button{display:block;width:100%;margin:16px 0 8px;padding:13px 16px;border:1px solid #39ff14;background:#06140a;color:#39ff14;font:clamp(12px,1.2vw,15px) var(--mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;box-shadow:0 0 16px #39ff0033}
+.rizzler-challenge-button:disabled{opacity:.6}
+.rizzler-q-fragment{position:fixed;z-index:60;background-repeat:no-repeat;background-size:400% 150%;background-position:66.6667% 66.6667%;border:1px solid #39ff14;box-shadow:0 0 22px #39ff0088;pointer-events:none;animation:q-fragment-in .45s ease-out both}
+.rizzler-q-fragment.fragment-fade{animation:q-fragment-out .7s ease forwards}
+@keyframes q-fragment-in{from{opacity:0;transform:scale(.35) rotate(-8deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes q-fragment-out{to{opacity:0;transform:scale(.65) rotate(8deg)}}
+.rizzler-challenge-active{scroll-behavior:auto}
+@media(max-width:760px){.founder-photo .image-visual{max-height:68svh}.founder-screen{padding-top:22px;padding-bottom:22px}.founder-grid{gap:18px}}
