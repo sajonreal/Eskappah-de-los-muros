@@ -348,7 +348,7 @@ main{max-width:1180px;margin:auto;padding:0 5vw}
 
 
 /* Ajustes finales de cofundadores y del reto de Rizzler. */
-.founder-photo .image-visual{max-height:78svh;min-height:0!important;height:auto;aspect-ratio:auto!important;background:#020502}
+.founder-photo .image-visual{max-height:78svh;min-height:0!important;height:auto;background:#020502}
 .founder-photo .image-normal,.founder-photo .image-green{object-fit:contain!important}
 .founder-screen{padding-top:2.5svh;padding-bottom:2.5svh}
 .founder-speech{justify-content:center;min-height:0}
