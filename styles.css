@@ -354,8 +354,6 @@ main{max-width:1180px;margin:auto;padding:0 5vw}
 .founder-speech{justify-content:center;min-height:0}
 .founder-custom-speech{min-height:5.5em;margin:12px 0 0;color:#e5f4e7;font-size:clamp(14px,1.15vw,17px);line-height:1.55;white-space:pre-wrap}
 .founder-aside{font-style:italic}
-.floating-alert{left:calc((100vw - min(1180px,90vw))/4)!important;right:auto!important}
-.founder-screen .floating-alert{display:none}
 .rizzler-challenge-button{display:block;width:100%;margin:16px 0 8px;padding:13px 16px;border:1px solid #39ff14;background:#06140a;color:#39ff14;font:clamp(12px,1.2vw,15px) var(--mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;box-shadow:0 0 16px #39ff0033}
 .rizzler-challenge-button:disabled{opacity:.6}
 .rizzler-q-fragment{position:fixed;z-index:60;background-repeat:no-repeat;background-size:400% 150%;background-position:66.6667% 66.6667%;border:1px solid #39ff14;box-shadow:0 0 22px #39ff0088;pointer-events:none;animation:q-fragment-in .45s ease-out both}
