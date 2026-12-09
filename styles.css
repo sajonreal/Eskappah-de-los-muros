@@ -280,3 +280,27 @@ body{background:radial-gradient(ellipse at 50% 0%,#155b27 0%,#0b3519 34%,#052111
 .dog-ad-file{max-width:165px;font:10px var(--mono);color:#c9e8cc}
 .dog-ad-note{max-width:100%;font-size:10px;line-height:1.5;color:#b8ffbd}
 .dog-ad-status{max-width:100%;font-size:10px;line-height:1.5}
+
+/* Wider reading layout and founder portraits */
+main{max-width:1600px;padding-left:2vw;padding-right:2vw}
+.manifesto{margin-left:-2vw;margin-right:-2vw;padding-left:2vw;padding-right:2vw}
+.founder-screen{min-height:76vh}
+.founder-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,3vw,52px);align-items:center}
+.founder-grid .image-slot{width:100%;min-width:0}
+.founder-speech{min-height:48vh;display:flex;align-items:flex-start;padding-top:clamp(12px,3vh,34px)}
+.founder-says{margin:0;color:#fff;font:clamp(30px,4.2vw,64px)/1.05 var(--mono);letter-spacing:-.05em;text-shadow:0 0 14px #39ff0088}
+.founder-kicker{margin-bottom:26px}
+.site-footer{display:none}
+#imagen-11 .image-visual{background:transparent}
+.rizzler-cutout{display:none;position:absolute;z-index:5;left:50%;top:33.3333%;width:25%;height:66.6667%;background:radial-gradient(ellipse at 50% 0%,#06220a 0,#020502 65%);background-attachment:fixed;pointer-events:none}
+#imagen-11.rizzler-revealed .rizzler-cutout{display:block}
+.rizzler-reveal-button{display:block;width:100%;margin:14px 0 0;padding:13px 16px;border:1px solid var(--green);background:#041008;color:var(--green);font:clamp(12px,1.2vw,15px) var(--mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;box-shadow:0 0 16px #39ff0033}
+.rizzler-reveal-button:hover{background:#0b2410;box-shadow:0 0 24px #39ff0088}
+.rizzler-reveal-button:disabled{opacity:.55;cursor:default}
+@media(max-width:760px){
+ main{padding-left:4vw;padding-right:4vw}
+ .manifesto{margin-left:-4vw;margin-right:-4vw;padding-left:4vw;padding-right:4vw}
+ .founder-grid{grid-template-columns:1fr;gap:26px}
+ .founder-speech{min-height:24vh;padding-top:4px}
+ .founder-says{font-size:clamp(28px,8vw,42px)}
+}
