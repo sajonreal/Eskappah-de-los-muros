@@ -304,3 +304,6 @@ main{max-width:1600px;padding-left:2vw;padding-right:2vw}
  .founder-speech{min-height:24vh;padding-top:4px}
  .founder-says{font-size:clamp(28px,8vw,42px)}
 }
+
+/* Keep the revealed Rizzler rectangle aligned with the page background. */
+body{background-attachment:fixed}
