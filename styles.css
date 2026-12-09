@@ -307,3 +307,37 @@ main{max-width:1600px;padding-left:2vw;padding-right:2vw}
 
 /* Keep the revealed Rizzler rectangle aligned with the page background. */
 body{background-attachment:fixed}
+
+/* Restore the original page width everywhere; give the founders their own wider stage. */
+main{max-width:1180px;margin:auto;padding:0 5vw}
+@media(max-width:760px){main{padding:0 5vw}}
+.founder-screen{height:100svh;min-height:100svh;padding:clamp(34px,5vh,64px) 0;box-sizing:border-box;display:flex;align-items:center;overflow:hidden}
+.founder-content{width:100%;max-width:1680px;margin:0 auto}
+.founder-grid{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(34px,4vw,76px);align-items:center}
+.founder-grid .founder-photo{width:100%;max-width:none;margin:0}
+.founder-photo .image-visual{min-height:0;height:auto;aspect-ratio:4/5}
+.founder-photo .image-placeholder{min-height:0}
+.founder-photo figcaption{display:none}
+.founder-speech{min-height:0;max-height:88svh;overflow:auto;padding:0 12px 0 0;display:block}
+.founder-name-line{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.founder-name-line .section-title{font-size:clamp(42px,6vw,88px);line-height:.95;margin:0}
+.founder-name-line .founder-aside{font-size:clamp(15px,1.7vw,22px);font-weight:bold;white-space:nowrap}
+.founder-role{margin:12px 0 22px;font-size:clamp(12px,1.15vw,16px);line-height:1.45;letter-spacing:.1em}
+.founder-presentation p{font-size:clamp(13px,1.08vw,16px);line-height:1.48;margin:0 0 13px;color:#d4e5d6}
+.founder-presentation p b{font:10px var(--mono);letter-spacing:.14em;color:var(--green)}
+.founder-method{font:11px/1.5 var(--mono)!important;color:var(--lime)!important;letter-spacing:.04em}
+.founder-says{margin:18px 0 0;padding-top:16px;border-top:1px solid #39ff0055;color:#fff;font:clamp(22px,2.4vw,34px)/1.1 var(--mono);letter-spacing:.03em;text-shadow:0 0 14px #39ff0088}
+.founder-photo .rizzler-mask-defs{position:absolute;width:0;height:0;overflow:hidden}
+#imagen-11.rizzler-revealed .image-visual{background:transparent}
+#imagen-11.rizzler-revealed .image-normal,
+#imagen-11.rizzler-revealed .image-green{-webkit-mask:url(#rizzler-image-mask);mask:url(#rizzler-image-mask)}
+.rizzler-reveal-button{text-transform:uppercase}
+@media(max-width:760px){
+ .founder-screen{height:auto;min-height:100svh;padding:36px 0;overflow:visible}
+ .founder-grid{grid-template-columns:minmax(0,1fr);gap:20px}
+ .founder-grid .founder-photo{max-width:min(100%,520px);margin:0 auto}
+ .founder-photo .image-visual{aspect-ratio:4/5}
+ .founder-speech{max-height:none;overflow:visible;padding:0}
+ .founder-name-line .section-title{font-size:clamp(38px,10vw,62px)}
+ .founder-presentation p{font-size:14px}
+}
