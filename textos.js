@@ -1,3 +1,23 @@
+/*
+  ÍNDICE DE EDICIÓN EN ORDEN DE APARICIÓN
+  00 · CABECERA Y PORTADA: marca, aviso, estado, sistema, hero, retrato.
+  01 · DESPERTAR: despertar.
+  02 · MANIFIESTO Y PASTILLAS: manifiesto, ui.sueldo, ui.pastillas.gooner,
+       ui.pastillas.planes, botones.
+  03 · INTRODUCCIÓN: intro.
+  04 · LIBERTAD Y MAR: libertad.
+  05 · SÍNTOMAS: sintomas.
+  06 · CONTADOR: contador.
+  07 · ILUSTRACIÓN DE JÚPITER: ilustracion, jupiter.
+  08 · PRESENTACIÓN DE COFUNDADORES: cofundadores, ui.fundadores.
+  09–12 · EXPEDIENTES: cofundadores.personas[0..3].
+       En cada persona, modifica origen, perspectiva, metodo y dice.
+       El campo dice es el espacio personal que aparece bajo «ACHO ESCUCHA» /
+       «NOMBRE DICE». Se deja vacío para que puedas rellenarlo.
+  TEXTOS PEQUEÑOS Y DE INTERFAZ: ui.cabecera, ui.imagenes, ui.perro,
+       ui.alertas, ui.aviso y los campos codigo/pie/nota de cada apartado.
+  Mantén este índice actualizado cuando añadas nuevas secciones o etiquetas.
+*/
 /* EDITA AQUÍ TODOS LOS TEXTOS DE LA PÁGINA.
    No necesitas tocar index.html, styles.css ni script.js.
    Puedes cambiar frases, títulos, etiquetas y añadir/quitar tarjetas.
