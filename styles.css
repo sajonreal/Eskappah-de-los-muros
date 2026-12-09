@@ -341,3 +341,7 @@ main{max-width:1180px;margin:auto;padding:0 5vw}
  .founder-name-line .section-title{font-size:clamp(38px,10vw,62px)}
  .founder-presentation p{font-size:14px}
 }
+
+/* Founder chapters expand beyond the standard reading column without widening the rest of the site. */
+.founder-screen{width:100vw;margin-left:calc(50% - 50vw);padding-left:clamp(22px,4vw,72px);padding-right:clamp(22px,4vw,72px)}
+.founder-content{max-width:1680px}
