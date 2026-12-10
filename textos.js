@@ -131,6 +131,7 @@ window.ESKAPPAH_TEXTOS = {
     "partida": "PUNTO DE PARTIDA",
     "recorrido": "EL RECORRIDO",
     "acho": "ACHO ESCUCHA:",
+    "mateoDijo": "MATEO O ALGO DIJO:",
     "dice": "DICE:",
     "botonArte": "NO SE APRECIAR UNA OBRA DE ARTE",
     "retar": "RETAR A DON RIZZLER",
