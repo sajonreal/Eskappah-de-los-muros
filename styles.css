@@ -393,3 +393,21 @@ main{max-width:1180px;margin:auto;padding:0 5vw}
 @media(max-width:760px){
   .founder-grid .founder-photo{width:100%;max-width:min(100%,520px)}
 }
+
+
+/* Evita que el borde del marco sobresalga del ancho del retrato. */
+.founder-photo,
+.founder-photo .image-visual,
+.founder-photo .image-placeholder{
+  box-sizing:border-box;
+  min-width:0;
+  max-width:100%;
+}
+.founder-photo .image-visual{
+  width:100%;
+  overflow:hidden;
+}
+.founder-photo .image-placeholder{
+  width:100%;
+  inset:0;
+}
