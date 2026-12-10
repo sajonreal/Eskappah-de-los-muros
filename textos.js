@@ -14,6 +14,7 @@
        En cada persona, modifica origen, perspectiva, metodo y dice.
        El campo dice es el espacio personal que aparece bajo «ACHO ESCUCHA» /
        «NOMBRE DICE». Se deja vacío para que puedas rellenarlo.
+  POP-UPS DE LOS MÁRGENES: ui.alertas.margenes (lista completa, en orden editable).
   TEXTOS PEQUEÑOS Y DE INTERFAZ: ui.cabecera, ui.imagenes, ui.perro,
        ui.alertas, ui.aviso y los campos codigo/pie/nota de cada apartado.
   Mantén este índice actualizado cuando añadas nuevas secciones o etiquetas.
@@ -153,8 +154,15 @@ window.ESKAPPAH_TEXTOS = {
     "error": "error, no tienes dinero ni para caerte muerto en la calle. Solución: comprar el plan aura maxxer"
   },
   "alertas": {
-    "extras": [
-      "ESCAPA YA",
+    "margenes": [
+      "ESCAPA YA.",
+      "SIGUES DENTRO DE LOS MUROS.",
+      "¿QUÉ HAY DETRÁS DEL MAR?",
+      "EL SISTEMA TE QUIERE EN TU SITIO.",
+      "NO MIRES EL CONTADOR.",
+      "MINION DETECTADO.",
+      "TU LIBERTAD ESTÁ FUERA DE COBERTURA.",
+      "SE HA ABIERTO UNA GRIETA EN EL MURO.",
       "ESTÁS DENTRO DE LOS MUROS",
       "¿QUÉ HAY MÁS ALLÁ DEL MAR?",
       "LEER ESTO ES MUY DE NPC",
@@ -185,7 +193,7 @@ window.ESKAPPAH_TEXTOS = {
   gif: {src: "", titulo: "INTERFERENCIA EN EL SISTEMA", pie: "ESPACIO RESERVADO PARA TU GIF DE HACKEO · SUSTITUYE ESTE BLOQUE CUANDO TENGAS EL ARCHIVO"},
   foto: {src: "", titulo: "¿QUÉ CREES QUE ESTOY MIRANDO?", pie: "SPOILER: MI SALARIO NO.", archivo: "AÑADE TU FOTO AQUÍ", ayuda: "Sube tu foto a assets y escribe la ruta en textos.js"},
   libertad: {numero: "04 // MÁS ALLÁ DEL MURO", titulo: "¿Y SI TODO LO QUE CONOCES ES SOLO LO QUE TE HAN DEJADO VER?", texto: "Hay un horizonte que no cabe en ningún expediente. No es otra planta del edificio ni un ascenso en el organigrama: es salir. Cruzar el límite, notar el aire sin permiso y descubrir que el mundo no termina donde acaba el muro.", remate: "Y cuando por fin llegas al mar, entiendes que la pregunta nunca fue qué había al otro lado. La pregunta era cuánto tiempo llevabas sin atreverte a mirar.", frases: ["EL MAR NO TIENE MUROS.", "LA LIBERTAD NO SE SOLICITA.", "NO HAS NACIDO PARA VIVIR EN UN PASILLO.", "ESCAPA DEL MAPA QUE TE HAN DIBUJADO."]},
-  alertas: ["ESCAPA YA.", "SIGUES DENTRO DE LOS MUROS.", "¿QUÉ HAY DETRÁS DEL MAR?", "EL SISTEMA TE QUIERE EN TU SITIO.", "NO MIRES EL CONTADOR.", "MINION DETECTADO.", "TU LIBERTAD ESTÁ FUERA DE COBERTURA.", "SE HA ABIERTO UNA GRIETA EN EL MURO."],
+
   contador: {titulo: "CONTADOR DE MINIONS", inicial: 8329090047, velocidad: 2, pie: "POBLACIÓN MUNDIAL ESTIMADA // MINIONS POR DESPROGRAMAR"},
   botones: ["Me identifico, quiero comprar el plan bossman", "Ni fu ni fa, quiero comprar el plan aura", "Tengo una visión millonaria, exitosa y estoy hecho de otra pasta, quiero comprar el plan aura maxxer"],
   ilustracion: {numero: "07 // ARCHIVO FUNDACIONAL", titulo: "LA ILUSTRACIÓN DE JÚPITER.", texto: "Aquí empezó todo. La Ilustración de Júpiter fue el punto en el que Mateo O Algo y yo dejamos de mirar el muro como si fuera el final del mundo y empezamos a construir algo juntos. No fue una anécdota más: fue el origen de Eskappah.", remate: "Dos cofundadores. Una idea que se negó a quedarse dentro de los límites. Y Júpiter como testigo."},
