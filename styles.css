@@ -366,5 +366,8 @@ main{max-width:1180px;margin:auto;padding:0 5vw}
 
 /* Ajustes puntuales solicitados. */
 #imagen-11 .rizzler-reveal-button{box-sizing:border-box;width:100%;max-width:100%}
-#imagen-9.founder-photo{transform:translateX(2%)}
-#imagen-11.founder-photo,#imagen-12.founder-photo{transform:translateX(1%)}
+#imagen-9.founder-photo{transform:translateX(-3%)}
+#imagen-11.founder-photo,#imagen-12.founder-photo{transform:translateX(-1.5%)}
+#imagen-11.rizzler-revealed .image-placeholder{display:none!important}
+#imagen-11 .image-visual{box-sizing:border-box}
+#imagen-11 .rizzler-reveal-button{display:block;box-sizing:border-box;width:100%;max-width:100%;margin-left:0;margin-right:0}
