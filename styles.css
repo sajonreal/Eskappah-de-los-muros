@@ -371,3 +371,25 @@ main{max-width:1180px;margin:auto;padding:0 5vw}
 #imagen-11.rizzler-revealed .image-placeholder{display:none!important}
 #imagen-11 .image-visual{box-sizing:border-box}
 #imagen-11 .rizzler-reveal-button{display:block;box-sizing:border-box;width:100%;max-width:100%;margin-left:0;margin-right:0}
+
+
+/* Centra cada retrato en la mitad izquierda de su expediente. */
+.founder-grid .founder-photo{
+  width:92%;
+  max-width:none;
+  justify-self:center;
+  margin:0 auto;
+  transform:none!important;
+}
+.founder-grid .founder-photo .image-visual{width:100%}
+.founder-grid .founder-photo .rizzler-reveal-button{
+  box-sizing:border-box;
+  display:block;
+  width:100%;
+  max-width:100%;
+  margin-left:0;
+  margin-right:0;
+}
+@media(max-width:760px){
+  .founder-grid .founder-photo{width:100%;max-width:min(100%,520px)}
+}
