@@ -28,7 +28,7 @@
  html+=section("07",kicker(T.ilustracion.numero)+'<h2 class="section-title">'+T.ilustracion.titulo+'</h2><p class="section-copy">'+T.ilustracion.texto+'</p><p class="section-remate">'+T.ilustracion.remate+'</p><div class="phase-list">'+T.jupiter.fases.map(x=>'<article class="phase"><span class="card-code">'+x[0]+'</span><b>'+x[1]+'</b><p>'+x[2]+'</p></article>').join("")+'</div>'+imageSlot(7,T.ui.imagenes.jupiter));
  html+=section("08",kicker(T.cofundadores.numero)+'<h2 class="section-title">'+T.cofundadores.titulo+'</h2><p class="section-copy">'+T.cofundadores.intro+'</p>'+imageSlot(8,T.ui.imagenes.grupo));
  T.cofundadores.personas.forEach((p,i)=>{
-   const says=i===0?T.ui.fundadores.acho:p.nombre+" "+T.ui.fundadores.dice;
+   const says=i===0?T.ui.fundadores.acho:i===1?T.ui.fundadores.mateoDijo:p.nombre+" "+T.ui.fundadores.dice;
    const rizzlerButton=i===2?'<button class="rizzler-reveal-button" type="button">'+T.ui.fundadores.botonArte+'</button>':"";
    const challengeButton=i===2?'<button class="rizzler-challenge-button" type="button">'+T.ui.fundadores.retar+'</button>':"";
    const presentation='<div class="founder-presentation"><p><b>'+T.ui.fundadores.partida+'</b><br>'+p.origen+'</p><p><b>'+T.ui.fundadores.recorrido+'</b><br>'+p.perspectiva+'</p><p class="founder-method">'+p.metodo+'</p></div>';
