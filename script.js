@@ -54,7 +54,26 @@
  // Only images with an explicitly existing green variant participate in the glitch effect.
  document.querySelectorAll(".image-slot").forEach(fig=>{const normal=fig.querySelector(".image-normal"),green=fig.querySelector(".image-green"),placeholder=fig.querySelector(".image-placeholder");
   if(normal){const fitImage=()=>{normal.classList.add("asset-ready");if(placeholder)placeholder.hidden=true;if(normal.naturalWidth&&normal.naturalHeight){const visual=fig.querySelector(".image-visual");visual.style.aspectRatio=normal.naturalWidth+"/"+normal.naturalHeight;visual.style.minHeight="0";visual.style.height="auto";}};normal.addEventListener("load",fitImage);normal.addEventListener("error",()=>normal.classList.remove("asset-ready"));if(normal.complete&&normal.naturalWidth)fitImage();}
-  if(green){green.addEventListener("error",()=>green.classList.remove("asset-ready"));green.addEventListener("load",()=>green.classList.add("asset-ready"));const pulse=()=>setTimeout(()=>{fig.classList.add("image-hacking");setTimeout(()=>fig.classList.remove("image-hacking"),n===8?3000:2000);pulse();},10000+Math.random()*6000);setTimeout(pulse,Math.random()*5000);}
+  if(green){
+   const imageNumber=Number(fig.id.replace("imagen-",""));
+   const greenDuration=imageNumber===8?3000:2000;
+   const markGreenReady=()=>green.classList.add("asset-ready");
+   green.addEventListener("error",()=>{green.classList.remove("asset-ready");fig.classList.remove("image-hacking");});
+   green.addEventListener("load",markGreenReady);
+   if(green.complete&&green.naturalWidth)markGreenReady();
+   const pulse=()=>{
+    const wait=10000+Math.random()*6000;
+    setTimeout(()=>{
+     if(!green.classList.contains("asset-ready")){fig.classList.remove("image-hacking");pulse();return;}
+     fig.classList.add("image-hacking");
+     setTimeout(()=>{
+      fig.classList.remove("image-hacking");
+      pulse();
+     },greenDuration);
+    },wait);
+   };
+   setTimeout(pulse,Math.random()*5000);
+  }
  });
  const rizzlerReveal=document.querySelector("#imagen-11 .rizzler-reveal-button");
  if(rizzlerReveal){rizzlerReveal.addEventListener("click",()=>{const figure=document.querySelector("#imagen-11");figure.classList.add("rizzler-revealed");rizzlerReveal.disabled=true;});}
@@ -139,7 +158,7 @@
 // Population estimate counter: an illustrative rise of about two people per second.
  let count=Number(T.contador.inicial);const counter=$("#minion-counter");counter.textContent=count.toLocaleString("es-ES");setInterval(()=>{count+=Number(T.contador.velocidad||2);counter.textContent=count.toLocaleString("es-ES");},1000);
  // Occasional pop-ups restricted to the outer page margins.
- const phrases=T.alertas.concat(T.ui.alertas.extras);
+ const phrases=T.ui.alertas.margenes;
  function spawnAlert(){if([...document.querySelectorAll(".founder-screen")].some(section=>{const r=section.getBoundingClientRect();return r.bottom>0&&r.top<window.innerHeight;}))return;const el=document.createElement("div");el.className="floating-alert";el.textContent=phrases[Math.floor(Math.random()*phrases.length)];const marginWidth=Math.max(0,(window.innerWidth-Math.min(1180,window.innerWidth*.9))/2);const left=Math.random()<.5;el.style.left=left?Math.max(8,marginWidth/2)+"px":"auto";el.style.right=left?"auto":Math.max(8,marginWidth/2)+"px";el.style.top=(12+Math.random()*72)+"vh";el.style.setProperty("--tilt",(Math.random()*10-5)+"deg");document.body.append(el);setTimeout(()=>el.remove(),4200);}
  const alertTimer=setInterval(spawnAlert,10500+Math.random()*4500);setTimeout(spawnAlert,12000);
  // Founder ceremony: outer ceiling lights ignite symmetrically toward the center, then flicker before the silhouette reveal.
