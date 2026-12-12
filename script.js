@@ -160,7 +160,7 @@
    document.body.classList.add("rizzler-challenge-active");
    makeFragment();spawnTimer=setInterval(makeFragment,370);
    window.addEventListener("scroll",onScroll,{passive:true});
-   const blockDown=e=>{if(challengeActive&&!passedMateo&&e.deltaY>0){e.preventDefault();}};
+   const blockDown=e=>{if(challengeActive&&e.deltaY>0){e.preventDefault();}};
    window.addEventListener("wheel",blockDown,{passive:false});
    const cleanup=()=>{if(!challengeActive){window.removeEventListener("wheel",blockDown);}};
    const watch=setInterval(()=>{if(!challengeActive){cleanup();clearInterval(watch);}},100);
