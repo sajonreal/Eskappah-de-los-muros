@@ -411,3 +411,8 @@ main{max-width:1180px;margin:auto;padding:0 5vw}
   width:100%;
   inset:0;
 }
+
+
+/* Los retratos de cofundadores no muestran el placeholder de reserva. */
+.founder-photo .image-visual{background:transparent!important}
+.founder-photo .image-placeholder{display:none!important}
