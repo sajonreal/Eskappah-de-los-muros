@@ -36,6 +36,53 @@
    html+=section("0"+(9+i),'<div class="founder-entry" data-founder="'+i+'"><div class="founder-light" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="founder-shadow" aria-hidden="true"><img src="assets/sombra-cofundador-'+(i+1)+'.png" alt=""></div><div class="founder-content"><div class="founder-grid">'+imageSlot(9+i,p.nombre+" // RETRATO OFICIAL",rizzlerButton,true)+'<div class="founder-speech"><div class="founder-name-line"><h2 class="section-title">'+p.nombre+'</h2>'+aside+'</div><div class="founder-role">'+p.rango+'</div>'+presentation+challengeButton+'<h3 class="founder-says">'+says+'</h3><p class="founder-custom-speech">'+(p.dice||"")+'</p></div></div></div></div>','founder-screen" data-founder="'+i);
  });
  page.innerHTML=html;
+ // Login gate: no real password is required yet.
+ const loginGate=document.getElementById("login-gate");
+ const loginInput=document.getElementById("login-password");
+ document.getElementById("login-golden").addEventListener("click",()=>{loginInput.value="GoldenApple";loginInput.focus();});
+ document.getElementById("login-enter").addEventListener("click",()=>{
+  loginGate.classList.add("login-gate-hidden");
+  setTimeout(()=>loginGate.remove(),650);
+  startBackgroundMusic();
+ });
+ // Three replaceable tracks. Add these files to /assets when ready.
+ const musicTracks=[
+  {id:"general",src:"assets/fondo-general.mp3"},
+  {id:"jupiter",src:"assets/fondo-jupiter.mp3"},
+  {id:"founders",src:"assets/fondo-cofundadores.mp3"}
+ ];
+ const musicPlayers=musicTracks.map(track=>{const audio=new Audio(track.src);audio.loop=true;audio.preload="auto";audio.volume=0;return audio;});
+ let activeMusic=-1,musicStarted=false,musicFadeTimer=null;
+ function startBackgroundMusic(){
+  if(musicStarted)return;musicStarted=true;activeMusic=0;
+  const first=musicPlayers[0];first.volume=.22;
+  first.play().catch(()=>{musicStarted=false;activeMusic=-1;});
+  const target=trackForScroll();if(target!==0)fadeMusicTo(target);
+ }
+ function trackForScroll(){
+  const center=window.innerHeight*.5;
+  const current=[...document.querySelectorAll("#page .screen")].find(el=>{const r=el.getBoundingClientRect();return r.top<=center&&r.bottom>center;});
+  if(!current)return 0;
+  const index=Number(current.dataset.index);
+  if(index===7)return 1;
+  if(index>=8)return 2;
+  return 0;
+ }
+ function fadeMusicTo(target){
+  if(!musicStarted||target===activeMusic)return;
+  clearInterval(musicFadeTimer);
+  const old=activeMusic>=0?musicPlayers[activeMusic]:null,next=musicPlayers[target];
+  next.volume=0;next.play().catch(()=>{});
+  const steps=40,duration=2600,interval=duration/steps;let step=0;
+  musicFadeTimer=setInterval(()=>{
+   step++;const progress=Math.min(1,step/steps);
+   if(old)old.volume=Math.max(0,.22*(1-progress));
+   next.volume=.22*progress;
+   if(step>=steps){clearInterval(musicFadeTimer);if(old){old.pause();old.currentTime=0;}activeMusic=target;}
+  },interval);
+ }
+ window.addEventListener("scroll",()=>{if(musicStarted)fadeMusicTo(trackForScroll());},{passive:true});
+
  // Numbered image placeholders can be replaced simply by adding the corresponding assets later.
  // Main background rain: brighter phosphor green and deliberately slow falling columns.
  function rain(canvas){
