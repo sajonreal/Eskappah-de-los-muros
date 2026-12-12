@@ -460,3 +460,43 @@ main{max-width:1180px;margin:auto;padding:0 5vw}
 @media(max-width:760px){
   .founder-screen .founder-shadow{width:78vw;height:58vh}
 }
+
+
+/* Cofounder frames: restore the neon border using each portrait's real aspect ratio. */
+.founder-photo .image-visual{
+  box-sizing:border-box;
+  border:2px solid var(--green)!important;
+  box-shadow:0 0 25px #39ff0066,inset 0 0 24px #39ff0022!important;
+  background:#020502!important;
+  overflow:hidden!important;
+}
+.founder-photo .image-normal{
+  position:relative!important;
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  max-height:78svh;
+  object-fit:contain!important;
+  opacity:1!important;
+}
+.founder-photo .image-green{
+  display:block!important;
+  position:absolute!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  opacity:0!important;
+}
+/* Keep glitch effects inside the portrait bounds, never on the outer frame. */
+.founder-photo.image-hacking{
+  animation:none!important;
+  filter:none!important;
+  transform:none!important;
+}
+.founder-photo.image-hacking .image-green.asset-ready{
+  opacity:1!important;
+  animation:signal-glitch .16s steps(2,end) infinite;
+  filter:contrast(1.25) saturate(1.25);
+}
+.founder-photo.image-hacking .image-normal{opacity:0!important}
