@@ -126,9 +126,8 @@
  if(rizzlerReveal){rizzlerReveal.addEventListener("click",()=>{const figure=document.querySelector("#imagen-11");figure.classList.add("rizzler-revealed");rizzlerReveal.disabled=true;});}
  const rizzlerChallenge=document.querySelector(".rizzler-challenge-button");
  if(rizzlerChallenge){
-  let challengeActive=false,passedMateo=false,spawnTimer=null,fragmentCount=0;
-  const mateoScreen=document.querySelector('.screen[data-index="010"]');
-  const rizzlerScreen=document.querySelector('.screen[data-index="011"]');
+  let challengeActive=false,challengeGateLocked=false,spawnTimer=null,fragmentCount=0;
+  const jandroScreen=document.querySelector('.screen[data-index="012"]');
   const sourceImage=document.querySelector("#imagen-11 .image-normal");
   const fragments=[];
   function makeFragment(){
@@ -144,26 +143,30 @@
    document.body.append(fragment);fragments.push(fragment);
   }
   function stopChallenge(){
-   challengeActive=false;clearInterval(spawnTimer);document.body.classList.remove("rizzler-challenge-active");
+   if(!challengeActive)return;
+   challengeActive=false;challengeGateLocked=true;clearInterval(spawnTimer);
+   document.body.classList.remove("rizzler-challenge-active");
    fragments.forEach((fragment,index)=>setTimeout(()=>fragment.classList.add("fragment-fade"),index*12));
-   setTimeout(()=>fragments.forEach(fragment=>fragment.remove()),900);
-   rizzlerChallenge.disabled=false;
+   setTimeout(()=>{
+    fragments.forEach(fragment=>fragment.remove());
+    challengeGateLocked=false;
+    rizzlerChallenge.disabled=false;
+   },900);
   }
   function onScroll(){
-   if(!challengeActive||!mateoScreen)return;
-   if(window.scrollY<=mateoScreen.offsetTop+mateoScreen.offsetHeight*.35)passedMateo=true;
-   if(passedMateo&&window.scrollY>mateoScreen.offsetTop+mateoScreen.offsetHeight*.8){stopChallenge();window.removeEventListener("scroll",onScroll);}
+   if((!challengeActive&&!challengeGateLocked)||!jandroScreen)return;
+   const maxScroll=Math.max(0,jandroScreen.offsetTop-window.innerHeight+2);
+   if(window.scrollY>maxScroll){
+    window.scrollTo(0,maxScroll);
+    if(challengeActive)stopChallenge();
+   }
   }
   rizzlerChallenge.addEventListener("click",()=>{
-   if(challengeActive)return;
-   challengeActive=true;passedMateo=false;rizzlerChallenge.disabled=true;
+   if(challengeActive||challengeGateLocked)return;
+   challengeActive=true;rizzlerChallenge.disabled=true;
    document.body.classList.add("rizzler-challenge-active");
-   makeFragment();spawnTimer=setInterval(makeFragment,370);
+   makeFragment();spawnTimer=setInterval(makeFragment,300);
    window.addEventListener("scroll",onScroll,{passive:true});
-   const blockDown=e=>{if(challengeActive&&e.deltaY>0){e.preventDefault();}};
-   window.addEventListener("wheel",blockDown,{passive:false});
-   const cleanup=()=>{if(!challengeActive){window.removeEventListener("wheel",blockDown);}};
-   const watch=setInterval(()=>{if(!challengeActive){cleanup();clearInterval(watch);}},100);
   });
  }
  
