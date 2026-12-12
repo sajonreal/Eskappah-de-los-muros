@@ -440,3 +440,23 @@ main{max-width:1180px;margin:auto;padding:0 5vw}
 .founder-screen.founder-arrival[data-founder="0"] .founder-shadow{transform:translate(-50%,-50%) scale(1.45)}
 .founder-screen.founder-silhouette[data-founder="1"] .founder-shadow{transform:translate(-50%,-50%) scale(1.2)}
 .founder-screen.founder-arrival[data-founder="1"] .founder-shadow{transform:translate(-50%,-50%) scale(1.35)}
+
+
+/* Cofounder portraits: remove the horizontal frame without moving or resizing the photos. */
+.founder-photo .image-visual{
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+}
+
+/* Make YO and Mateo's reveal silhouettes substantially larger. */
+.founder-shadow[data-founder="0"],
+.founder-shadow[data-founder="1"]{width:min(48vw,440px);height:min(76vh,560px)}
+.founder-screen.founder-silhouette[data-founder="0"] .founder-shadow{transform:translate(-50%,-50%) scale(1.7)}
+.founder-screen.founder-silhouette[data-founder="1"] .founder-shadow{transform:translate(-50%,-50%) scale(1.65)}
+.founder-screen.founder-arrival[data-founder="0"] .founder-shadow{transform:translate(-50%,-50%) scale(1.85)}
+.founder-screen.founder-arrival[data-founder="1"] .founder-shadow{transform:translate(-50%,-50%) scale(1.8)}
+@media(max-width:760px){
+  .founder-screen .founder-shadow{width:78vw;height:58vh}
+}
