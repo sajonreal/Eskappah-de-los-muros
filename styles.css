@@ -500,3 +500,43 @@ main{max-width:1180px;margin:auto;padding:0 5vw}
   filter:contrast(1.25) saturate(1.25);
 }
 .founder-photo.image-hacking .image-normal{opacity:0!important}
+
+
+/* Portraits and uploaded image 7 use each source image's intrinsic aspect ratio. */
+#imagen-7 .image-visual{min-height:0;height:auto;max-height:none;aspect-ratio:var(--founder-ratio,auto)}
+.founder-photo .image-visual{
+  aspect-ratio:var(--founder-ratio,auto)!important;
+  min-height:0!important;height:auto!important;max-height:none!important;
+  overflow:hidden!important;display:block!important;
+}
+.founder-photo .image-normal{
+  position:relative!important;display:block!important;width:100%!important;
+  height:auto!important;max-height:78svh;object-fit:contain!important;
+}
+.founder-photo .image-green{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  object-fit:contain!important;
+}
+
+/* Login puzzle: stacked clue buttons and the Matrix escape sequence. */
+.login-actions{display:flex;flex-direction:column;gap:9px}
+.login-actions button{width:100%;min-height:46px;font-weight:bold;letter-spacing:.06em}
+.login-actions button[hidden]{display:none!important}
+#matrix-escape-area{min-height:8px}
+.matrix-login-toast{
+ position:fixed;z-index:250;top:14px;left:50%;transform:translate(-50%,-140%);
+ width:min(520px,calc(100vw - 28px));padding:16px 20px;border-radius:20px;
+ background:rgba(245,245,248,.97);color:#171717;font:600 14px/1.45 var(--sans);
+ box-shadow:0 10px 35px #0008;animation:matrix-toast-slide .65s cubic-bezier(.2,.8,.2,1) forwards;
+}
+@keyframes matrix-toast-slide{to{transform:translate(-50%,0)}}
+.matrix-escape-button{
+ position:fixed;z-index:240;min-width:210px;min-height:52px;padding:13px 18px;
+ border:1px solid #fff;background:#39ff00;color:#001500;font:700 13px var(--mono);
+ letter-spacing:.08em;cursor:pointer;box-shadow:0 0 18px #39ff00aa,0 0 40px #39ff0055;
+ animation:escape-button-appear .35s ease-out both;
+}
+@keyframes escape-button-appear{from{opacity:0;transform:scale(.6) rotate(-8deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+.matrix-video-overlay{position:fixed;inset:0;z-index:260;background:#000;display:grid;place-items:center}
+.matrix-exit-video{width:100%;height:100%;object-fit:contain;background:#000}
+@media(max-width:520px){.matrix-escape-button{min-width:0;width:min(230px,calc(100vw - 32px));font-size:11px}}
