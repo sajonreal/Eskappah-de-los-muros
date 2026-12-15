@@ -658,8 +658,8 @@ main{max-width:1180px;margin:auto;padding:0 5vw}
  color:#071900!important;
 }
 @keyframes matrix-toast-slide-left{
- from{transform:translateY(-150%)!important}
- to{transform:translateY(0)!important}
+ from{transform:translateY(-150%)}
+ to{transform:translateY(0)}
 }
 
 /* Small image card that slides up from the lower-right corner of section 01. */
