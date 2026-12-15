@@ -43,7 +43,7 @@
  const login1234Real=document.getElementById("login-1234-real");
  const loginGolden1234=document.getElementById("login-golden1234");
  const escapeArea=document.getElementById("matrix-escape-area");
- document.getElementById("login-golden").addEventListener("click",()=>{loginInput.value="GoldenApple";loginInput.focus();});
+ document.getElementById("login-golden").addEventListener("click",()=>{loginInput.value="GoldenApple";login1234.hidden=false;loginInput.focus();});
  login1234.addEventListener("click",()=>{loginInput.value="1-º#5+";login1234Real.hidden=false;loginInput.focus();});
  login1234Real.addEventListener("click",()=>{loginInput.value+="1234";loginGolden1234.hidden=false;loginInput.focus();});
  loginGolden1234.addEventListener("click",()=>{loginInput.value="GoldenApple1234";loginInput.focus();});
