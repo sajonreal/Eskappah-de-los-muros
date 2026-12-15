@@ -591,3 +591,97 @@ main{max-width:1180px;margin:auto;padding:0 5vw}
 @media(max-width:760px){
  .founder-grid .founder-photo{width:fit-content!important;max-width:100%!important}
 }
+
+
+/* Login actions: fixed ENTRAR column on the left; progressive hints on the right. */
+.login-actions{
+ display:grid!important;
+ grid-template-columns: minmax(170px, 220px) minmax(0,1fr)!important;
+ align-items:start!important;
+ gap:16px!important;
+}
+.login-left-actions,.login-right-actions{
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:stretch!important;
+ min-width:0!important;
+ gap:9px!important;
+}
+.login-left-actions{width:100%!important}
+.login-right-actions{width:100%!important}
+.login-left-actions #login-enter{
+ width:100%!important;
+ min-width:0!important;
+ max-width:220px!important;
+ min-height:48px!important;
+ height:48px!important;
+ flex:0 0 48px!important;
+ align-self:stretch!important;
+}
+.login-right-actions button{width:100%!important}
+.login-right-actions button[hidden]{display:none!important}
+@media(max-width:620px){
+ .login-actions{grid-template-columns:minmax(105px,.72fr) minmax(0,1fr)!important;gap:9px!important}
+ .login-left-actions #login-enter{height:48px!important;min-height:48px!important;max-width:none!important}
+}
+
+/* iPhone-like Matrix notification, neon green and left aligned. */
+.matrix-login-toast{
+ left:16px!important;
+ right:auto!important;
+ top:14px!important;
+ transform:translateY(-150%)!important;
+ width:min(350px,calc(100vw - 32px))!important;
+ min-height:104px!important;
+ box-sizing:border-box!important;
+ padding:15px 18px 17px!important;
+ border:1px solid #b5ff91!important;
+ border-radius:17px!important;
+ background:#39ff00!important;
+ color:#071900!important;
+ text-align:left!important;
+ display:flex!important;
+ flex-direction:column!important;
+ justify-content:center!important;
+ gap:8px!important;
+ box-shadow:0 8px 30px #0008,0 0 20px #39ff0088!important;
+ animation:matrix-toast-slide-left .65s cubic-bezier(.2,.8,.2,1) forwards!important;
+}
+.matrix-toast-sender{
+ font:800 13px/1.1 var(--sans)!important;
+ letter-spacing:.015em!important;
+ color:#071900!important;
+}
+.matrix-toast-message{
+ font:600 14px/1.35 var(--sans)!important;
+ text-align:left!important;
+ color:#071900!important;
+}
+@keyframes matrix-toast-slide-left{
+ from{transform:translateY(-150%)!important}
+ to{transform:translateY(0)!important}
+}
+
+/* Small image card that slides up from the lower-right corner of section 01. */
+.wall-corner-image{
+ position:fixed;
+ z-index:180;
+ right:22px;
+ bottom:18px;
+ display:block;
+ width:auto;
+ height:auto;
+ max-width:min(260px,42vw);
+ max-height:34vh;
+ object-fit:contain;
+ opacity:0;
+ transform:translateY(calc(100% + 28px));
+ pointer-events:none;
+ filter:drop-shadow(0 0 12px #39ff0099);
+ transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .45s ease;
+}
+.wall-corner-image-visible{opacity:1;transform:translateY(0)}
+.wall-corner-image-exit{opacity:0;transform:translateY(calc(100% + 28px))}
+@media(max-width:620px){
+ .wall-corner-image{right:12px;bottom:12px;max-width:48vw;max-height:28vh}
+}
