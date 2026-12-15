@@ -36,6 +36,29 @@
    html+=section("0"+(9+i),'<div class="founder-entry" data-founder="'+i+'"><div class="founder-light" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="founder-shadow" aria-hidden="true"><img src="assets/sombra-cofundador-'+(i+1)+'.png" alt=""></div><div class="founder-content"><div class="founder-grid">'+imageSlot(9+i,p.nombre+" // RETRATO OFICIAL",rizzlerButton,true)+'<div class="founder-speech"><div class="founder-name-line"><h2 class="section-title">'+p.nombre+'</h2>'+aside+'</div><div class="founder-role">'+p.rango+'</div>'+presentation+challengeButton+'<h3 class="founder-says">'+says+'</h3><p class="founder-custom-speech">'+(p.dice||"")+'</p></div></div></div></div>','founder-screen" data-founder="'+i);
  });
  page.innerHTML=html;
+ // One-time corner image when the visitor reaches the opening wall section.
+ const wallSection=document.querySelector('.screen[data-index="01"]');
+ if(wallSection){
+  const wallImageObserver=new IntersectionObserver(entries=>{
+   if(!entries.some(entry=>entry.isIntersecting))return;
+   wallImageObserver.disconnect();
+   const wallImage=document.createElement("img");
+   wallImage.className="wall-corner-image";
+   wallImage.src="assets/imagen-muros.png";
+   wallImage.alt="";
+   wallImage.setAttribute("aria-hidden","true");
+   wallImage.addEventListener("error",()=>wallImage.remove(),{once:true});
+   document.body.append(wallImage);
+   requestAnimationFrame(()=>wallImage.classList.add("wall-corner-image-visible"));
+   setTimeout(()=>{
+    wallImage.classList.remove("wall-corner-image-visible");
+    wallImage.classList.add("wall-corner-image-exit");
+    setTimeout(()=>wallImage.remove(),600);
+   },5000);
+  },{threshold:.22});
+  wallImageObserver.observe(wallSection);
+ }
+
  // Login gate: the password hints form a playful multi-step Matrix escape sequence.
  const loginGate=document.getElementById("login-gate");
  const loginInput=document.getElementById("login-password");
@@ -73,7 +96,7 @@
   const playPromise=video.play();if(playPromise&&playPromise.catch)playPromise.catch(()=>setTimeout(finish,1600));
  }
  document.getElementById("login-enter").addEventListener("click",()=>{
-  const toast=document.createElement("div");toast.className="matrix-login-toast";toast.textContent="¿Pero no se supone que quieres salir de la matrix?";document.body.append(toast);
+  const toast=document.createElement("div");toast.className="matrix-login-toast";toast.innerHTML='<div class="matrix-toast-sender">Tom Pearl</div><div class="matrix-toast-message">¿Pero no se supone que quieres salir de la matrix?</div>';document.body.append(toast);
   setTimeout(()=>toast.remove(),4800);
   makeEscapeButton(1);
  });
