@@ -67,7 +67,7 @@
   const video=document.createElement("video");video.className="matrix-exit-video";video.src="assets/salida-matrix.mp4";video.autoplay=true;video.playsInline=true;video.controls=false;
   overlay.append(video);document.body.append(overlay);
   let finished=false;
-  const finish=()=>{if(finished)return;finished=true;overlay.remove();loginGate.classList.add("login-gate-hidden");setTimeout(()=>loginGate.remove(),650);startBackgroundMusic();window.scrollTo({top:0,behavior:"instant"});};
+  const finish=()=>{if(finished)return;finished=true;overlay.remove();loginGate.classList.add("login-gate-hidden");setTimeout(()=>loginGate.remove(),650);startBackgroundMusic();window.scrollTo({top:0,behavior:"auto"});};
   video.addEventListener("ended",finish,{once:true});
   video.addEventListener("error",()=>setTimeout(finish,900),{once:true});
   const playPromise=video.play();if(playPromise&&playPromise.catch)playPromise.catch(()=>setTimeout(finish,1600));
@@ -113,7 +113,7 @@
    if(step>=steps){clearInterval(musicFadeTimer);if(old){old.pause();old.currentTime=0;}activeMusic=target;}
   },interval);
  }
- window.addEventListener("scroll",()=>{if(musicStarted)fadeMusicTo(trackForScroll());},{passive:true});
+ window.addEventListener("scroll",()=>{if(musicStarted&&!founderCeremonyAudioActive)fadeMusicTo(trackForScroll());},{passive:true});
 
  // Numbered image placeholders can be replaced simply by adding the corresponding assets later.
  // Main background rain: brighter phosphor green and deliberately slow falling columns.
@@ -244,9 +244,9 @@
  function spawnAlert(){if([...document.querySelectorAll(".founder-screen")].some(section=>{const r=section.getBoundingClientRect();return r.bottom>0&&r.top<window.innerHeight;}))return;const el=document.createElement("div");el.className="floating-alert";el.textContent=phrases[Math.floor(Math.random()*phrases.length)];const marginWidth=Math.max(0,(window.innerWidth-Math.min(1180,window.innerWidth*.9))/2);const left=Math.random()<.5;el.style.left=left?Math.max(8,marginWidth/2)+"px":"auto";el.style.right=left?"auto":Math.max(8,marginWidth/2)+"px";el.style.top=(12+Math.random()*72)+"vh";el.style.setProperty("--tilt",(Math.random()*10-5)+"deg");document.body.append(el);setTimeout(()=>el.remove(),4200);}
  const alertTimer=setInterval(spawnAlert,10500+Math.random()*4500);setTimeout(spawnAlert,12000);
  // Founder ceremony audio: duck the page soundtrack and play the optional uploaded ceremony track.
- const ceremonyAudio=new Audio("assets/animacion-cofundadores.mp3");ceremonyAudio.loop=false;ceremonyAudio.preload="auto";ceremonyAudio.volume=0;
+ const ceremonyAudio=new Audio("assets/animacion-cofundadores.mp3");ceremonyAudio.loop=false;ceremonyAudio.preload="auto";ceremonyAudio.volume=0;let founderCeremonyAudioActive=false;
  function beginFounderCeremonyAudio(){
-  clearInterval(musicFadeTimer);
+  founderCeremonyAudioActive=true;clearInterval(musicFadeTimer);
   const current=musicStarted&&activeMusic>=0?musicPlayers[activeMusic]:null;
   const startVolume=current?current.volume:0;
   ceremonyAudio.pause();ceremonyAudio.currentTime=0;ceremonyAudio.volume=0;
@@ -261,7 +261,7 @@
   let step=0;const steps=35;const oldVolume=ceremonyAudio.volume;
   if(musicStarted){musicPlayers[target].play().catch(()=>{});activeMusic=target;}
   const next=musicStarted?musicPlayers[target]:null;
-  const timer=setInterval(()=>{step++;const p=Math.min(1,step/steps);ceremonyAudio.volume=oldVolume*(1-p);if(next)next.volume=.22*p;if(step>=steps){clearInterval(timer);ceremonyAudio.pause();ceremonyAudio.currentTime=0;if(current&&current!==next){current.pause();current.currentTime=0;}}},35);
+  const timer=setInterval(()=>{step++;const p=Math.min(1,step/steps);ceremonyAudio.volume=oldVolume*(1-p);if(next)next.volume=.22*p;if(step>=steps){clearInterval(timer);ceremonyAudio.pause();ceremonyAudio.currentTime=0;founderCeremonyAudioActive=false;if(current&&current!==next){current.pause();current.currentTime=0;}}},35);
  }
  // Founder ceremony: lights, silhouette and audio sequence.
  const founderObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting&&!e.target.dataset.revealed){e.target.dataset.revealed="1";const section=e.target;section.scrollIntoView({behavior:"smooth",block:"center"});const founderIndex=Number(section.dataset.founder);const stage=document.createElement("div");stage.className="founder-ceremony";stage.innerHTML='<div class="ceiling-beams">'+Array(8).fill("<i></i>").join("")+'</div><div class="ceremony-silhouette"><img src="assets/sombra-cofundador-'+(founderIndex+1)+'.png" alt=""></div>';document.body.append(stage);beginFounderCeremonyAudio();document.body.classList.add("founder-blackout");section.classList.add("founder-charging");setTimeout(()=>stage.classList.add("lights-sequence"),250);setTimeout(()=>stage.classList.add("beams-bright"),1750);setTimeout(()=>stage.classList.add("silhouette-on"),2850);setTimeout(()=>{stage.classList.add("ceremony-out");document.body.classList.remove("founder-blackout");section.classList.remove("founder-charging");section.classList.add("founder-arrival");},4550);setTimeout(()=>{section.classList.add("founder-settled");stage.remove();endFounderCeremonyAudio();},6000);}}),{threshold:.01,rootMargin:"0px 0px -10% 0px"});
