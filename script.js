@@ -36,14 +36,46 @@
    html+=section("0"+(9+i),'<div class="founder-entry" data-founder="'+i+'"><div class="founder-light" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="founder-shadow" aria-hidden="true"><img src="assets/sombra-cofundador-'+(i+1)+'.png" alt=""></div><div class="founder-content"><div class="founder-grid">'+imageSlot(9+i,p.nombre+" // RETRATO OFICIAL",rizzlerButton,true)+'<div class="founder-speech"><div class="founder-name-line"><h2 class="section-title">'+p.nombre+'</h2>'+aside+'</div><div class="founder-role">'+p.rango+'</div>'+presentation+challengeButton+'<h3 class="founder-says">'+says+'</h3><p class="founder-custom-speech">'+(p.dice||"")+'</p></div></div></div></div>','founder-screen" data-founder="'+i);
  });
  page.innerHTML=html;
- // Login gate: no real password is required yet.
+ // Login gate: the password hints form a playful multi-step Matrix escape sequence.
  const loginGate=document.getElementById("login-gate");
  const loginInput=document.getElementById("login-password");
+ const login1234=document.getElementById("login-1234");
+ const login1234Real=document.getElementById("login-1234-real");
+ const loginGolden1234=document.getElementById("login-golden1234");
+ const escapeArea=document.getElementById("matrix-escape-area");
  document.getElementById("login-golden").addEventListener("click",()=>{loginInput.value="GoldenApple";loginInput.focus();});
+ login1234.addEventListener("click",()=>{loginInput.value="1-º#5+";login1234Real.hidden=false;loginInput.focus();});
+ login1234Real.addEventListener("click",()=>{loginInput.value+="1234";loginGolden1234.hidden=false;loginInput.focus();});
+ loginGolden1234.addEventListener("click",()=>{loginInput.value="GoldenApple1234";loginInput.focus();});
+ function randomEscapePosition(){
+  const pad=18,w=Math.min(245,window.innerWidth-2*pad),h=54;
+  return {left:pad+Math.random()*Math.max(0,window.innerWidth-w-2*pad),top:pad+Math.random()*Math.max(0,window.innerHeight-h-2*pad)};
+ }
+ function makeEscapeButton(number){
+  const button=document.createElement("button");button.type="button";button.className="matrix-escape-button";button.textContent="SALIR DE LA MATRIX";
+  const pos=randomEscapePosition();button.style.left=pos.left+"px";button.style.top=pos.top+"px";button.dataset.escapeStep=String(number);
+  document.body.append(button);
+  button.addEventListener("click",()=>{
+   const step=Number(button.dataset.escapeStep);
+   if(step>=3){startMatrixVideo();return;}
+   makeEscapeButton(step+1);
+  });
+ }
+ function startMatrixVideo(){
+  document.querySelectorAll(".matrix-escape-button").forEach(button=>button.remove());
+  const overlay=document.createElement("div");overlay.className="matrix-video-overlay";
+  const video=document.createElement("video");video.className="matrix-exit-video";video.src="assets/salida-matrix.mp4";video.autoplay=true;video.playsInline=true;video.controls=false;
+  overlay.append(video);document.body.append(overlay);
+  let finished=false;
+  const finish=()=>{if(finished)return;finished=true;overlay.remove();loginGate.classList.add("login-gate-hidden");setTimeout(()=>loginGate.remove(),650);startBackgroundMusic();window.scrollTo({top:0,behavior:"instant"});};
+  video.addEventListener("ended",finish,{once:true});
+  video.addEventListener("error",()=>setTimeout(finish,900),{once:true});
+  const playPromise=video.play();if(playPromise&&playPromise.catch)playPromise.catch(()=>setTimeout(finish,1600));
+ }
  document.getElementById("login-enter").addEventListener("click",()=>{
-  loginGate.classList.add("login-gate-hidden");
-  setTimeout(()=>loginGate.remove(),650);
-  startBackgroundMusic();
+  const toast=document.createElement("div");toast.className="matrix-login-toast";toast.textContent="¿Pero no se supone que quieres salir de la matrix?";document.body.append(toast);
+  setTimeout(()=>toast.remove(),4800);
+  makeEscapeButton(1);
  });
  // Three replaceable tracks. Add these files to /assets when ready.
  const musicTracks=[
@@ -100,7 +132,7 @@
  rain($("#matrix-bg"));
  // Only images with an explicitly existing green variant participate in the glitch effect.
  document.querySelectorAll(".image-slot").forEach(fig=>{const normal=fig.querySelector(".image-normal"),green=fig.querySelector(".image-green"),placeholder=fig.querySelector(".image-placeholder");
-  if(normal){const fitImage=()=>{normal.classList.add("asset-ready");if(placeholder)placeholder.hidden=true;if(normal.naturalWidth&&normal.naturalHeight){const visual=fig.querySelector(".image-visual");visual.style.aspectRatio=normal.naturalWidth+"/"+normal.naturalHeight;visual.style.minHeight="0";visual.style.height="auto";}};normal.addEventListener("load",fitImage);normal.addEventListener("error",()=>normal.classList.remove("asset-ready"));if(normal.complete&&normal.naturalWidth)fitImage();}
+  if(normal){const fitImage=()=>{normal.classList.add("asset-ready");if(placeholder)placeholder.hidden=true;if(normal.naturalWidth&&normal.naturalHeight){const visual=fig.querySelector(".image-visual");const ratio=normal.naturalWidth+"/"+normal.naturalHeight;visual.style.aspectRatio=ratio;visual.style.setProperty("--founder-ratio",ratio);visual.style.minHeight="0";visual.style.height="auto";fig.style.setProperty("--portrait-ratio",ratio);}};normal.addEventListener("load",fitImage);normal.addEventListener("error",()=>normal.classList.remove("asset-ready"));if(normal.complete&&normal.naturalWidth)fitImage();}
   if(green){
    const imageNumber=Number(fig.id.replace("imagen-",""));
    const greenDuration=imageNumber===8?3000:2000;
@@ -211,8 +243,28 @@
  const phrases=T.ui.alertas.margenes;
  function spawnAlert(){if([...document.querySelectorAll(".founder-screen")].some(section=>{const r=section.getBoundingClientRect();return r.bottom>0&&r.top<window.innerHeight;}))return;const el=document.createElement("div");el.className="floating-alert";el.textContent=phrases[Math.floor(Math.random()*phrases.length)];const marginWidth=Math.max(0,(window.innerWidth-Math.min(1180,window.innerWidth*.9))/2);const left=Math.random()<.5;el.style.left=left?Math.max(8,marginWidth/2)+"px":"auto";el.style.right=left?"auto":Math.max(8,marginWidth/2)+"px";el.style.top=(12+Math.random()*72)+"vh";el.style.setProperty("--tilt",(Math.random()*10-5)+"deg");document.body.append(el);setTimeout(()=>el.remove(),4200);}
  const alertTimer=setInterval(spawnAlert,10500+Math.random()*4500);setTimeout(spawnAlert,12000);
- // Founder ceremony: outer ceiling lights ignite symmetrically toward the center, then flicker before the silhouette reveal.
- const founderObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting&&!e.target.dataset.revealed){e.target.dataset.revealed="1";const section=e.target;section.scrollIntoView({behavior:"smooth",block:"center"});const founderIndex=Number(section.dataset.founder);const stage=document.createElement("div");stage.className="founder-ceremony";stage.innerHTML='<div class="ceiling-beams">'+Array(8).fill("<i></i>").join("")+'</div><div class="ceremony-silhouette"><img src="assets/sombra-cofundador-'+(founderIndex+1)+'.png" alt=""></div>';document.body.append(stage);document.body.classList.add("founder-blackout");section.classList.add("founder-charging");setTimeout(()=>stage.classList.add("lights-sequence"),250);setTimeout(()=>stage.classList.add("beams-bright"),1750);setTimeout(()=>stage.classList.add("silhouette-on"),2850);setTimeout(()=>{stage.classList.add("ceremony-out");document.body.classList.remove("founder-blackout");section.classList.remove("founder-charging");section.classList.add("founder-arrival");},4550);setTimeout(()=>{section.classList.add("founder-settled");stage.remove();},6000);}}),{threshold:.01,rootMargin:"0px 0px -10% 0px"});
+ // Founder ceremony audio: duck the page soundtrack and play the optional uploaded ceremony track.
+ const ceremonyAudio=new Audio("assets/animacion-cofundadores.mp3");ceremonyAudio.loop=false;ceremonyAudio.preload="auto";ceremonyAudio.volume=0;
+ function beginFounderCeremonyAudio(){
+  clearInterval(musicFadeTimer);
+  const current=musicStarted&&activeMusic>=0?musicPlayers[activeMusic]:null;
+  const startVolume=current?current.volume:0;
+  ceremonyAudio.pause();ceremonyAudio.currentTime=0;ceremonyAudio.volume=0;
+  ceremonyAudio.play().catch(()=>{});
+  let step=0;const steps=30;
+  const timer=setInterval(()=>{step++;const p=Math.min(1,step/steps);if(current)current.volume=startVolume*(1-p);ceremonyAudio.volume=.72*p;if(step>=steps)clearInterval(timer);},35);
+ }
+ function endFounderCeremonyAudio(){
+  clearInterval(musicFadeTimer);
+  const target=trackForScroll();
+  const current=musicStarted&&activeMusic>=0?musicPlayers[activeMusic]:null;
+  let step=0;const steps=35;const oldVolume=ceremonyAudio.volume;
+  if(musicStarted){musicPlayers[target].play().catch(()=>{});activeMusic=target;}
+  const next=musicStarted?musicPlayers[target]:null;
+  const timer=setInterval(()=>{step++;const p=Math.min(1,step/steps);ceremonyAudio.volume=oldVolume*(1-p);if(next)next.volume=.22*p;if(step>=steps){clearInterval(timer);ceremonyAudio.pause();ceremonyAudio.currentTime=0;if(current&&current!==next){current.pause();current.currentTime=0;}}},35);
+ }
+ // Founder ceremony: lights, silhouette and audio sequence.
+ const founderObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting&&!e.target.dataset.revealed){e.target.dataset.revealed="1";const section=e.target;section.scrollIntoView({behavior:"smooth",block:"center"});const founderIndex=Number(section.dataset.founder);const stage=document.createElement("div");stage.className="founder-ceremony";stage.innerHTML='<div class="ceiling-beams">'+Array(8).fill("<i></i>").join("")+'</div><div class="ceremony-silhouette"><img src="assets/sombra-cofundador-'+(founderIndex+1)+'.png" alt=""></div>';document.body.append(stage);beginFounderCeremonyAudio();document.body.classList.add("founder-blackout");section.classList.add("founder-charging");setTimeout(()=>stage.classList.add("lights-sequence"),250);setTimeout(()=>stage.classList.add("beams-bright"),1750);setTimeout(()=>stage.classList.add("silhouette-on"),2850);setTimeout(()=>{stage.classList.add("ceremony-out");document.body.classList.remove("founder-blackout");section.classList.remove("founder-charging");section.classList.add("founder-arrival");},4550);setTimeout(()=>{section.classList.add("founder-settled");stage.remove();endFounderCeremonyAudio();},6000);}}),{threshold:.01,rootMargin:"0px 0px -10% 0px"});
  document.querySelectorAll(".founder-screen").forEach(el=>founderObserver.observe(el));
  // Compact centered red message for the three buttons and the classified price sticker.
  let warningWordIndex=0;const warningWords=T.ui.aviso.palabras;document.querySelectorAll(".chaos-button,.price-sticker").forEach(btn=>btn.addEventListener("click",()=>{document.body.classList.remove("screen-burst");void document.body.offsetWidth;document.body.classList.add("screen-burst");if(btn.classList.contains("chaos-button")){btn.classList.add("button-hit");setTimeout(()=>btn.classList.remove("button-hit"),850);}const word=warningWords[warningWordIndex%warningWords.length];warningWordIndex++;const warning=document.createElement("div");warning.className="mindset-warning";warning.innerHTML='<div>'+T.ui.aviso.codigo+'</div><strong>'+T.ui.aviso.titulo+'</strong><p>'+T.ui.aviso.texto+' '+word+'.</p><b>'+T.ui.aviso.solucion+'</b>';document.body.append(warning);setTimeout(()=>warning.remove(),2600);setTimeout(()=>document.body.classList.remove("screen-burst"),650);}));
