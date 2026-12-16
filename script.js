@@ -54,7 +54,7 @@
     wallImage.classList.remove("wall-corner-image-visible");
     wallImage.classList.add("wall-corner-image-exit");
     setTimeout(()=>wallImage.remove(),600);
-   },5000);
+   },4000);
   },{threshold:.22});
   wallImageObserver.observe(wallSection);
  }
@@ -102,9 +102,10 @@
    const toast=document.createElement("div");
    toast.className="matrix-login-toast";
    toast.innerHTML='<div class="matrix-toast-sender">Tom Pearl</div><div class="matrix-toast-message">¿Pero no se supone que quieres salir de la matrix?</div>';
-   toast.style.zIndex="10050";
+   toast.style.cssText="position:fixed;top:12px;left:16px;z-index:2147483647;display:flex;visibility:visible;opacity:0;transform:translateY(-120%);width:min(350px,calc(100vw - 32px));min-height:104px;box-sizing:border-box;padding:15px 18px 17px;border:1px solid #b5ff91;border-radius:17px;background:#39ff00;color:#071900;text-align:left;flex-direction:column;justify-content:center;gap:8px;box-shadow:0 8px 30px #0008,0 0 20px #39ff0088;transition:transform .5s ease,opacity .5s ease";
    document.body.append(toast);
-   setTimeout(()=>toast.remove(),4800);
+   requestAnimationFrame(()=>{toast.style.opacity="1";toast.style.transform="translateY(0)";});
+   setTimeout(()=>{toast.style.opacity="0";toast.style.transform="translateY(-120%)";setTimeout(()=>toast.remove(),550);},4300);
   }
   makeEscapeButton(1);
  });
