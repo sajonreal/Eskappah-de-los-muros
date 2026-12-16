@@ -168,6 +168,7 @@
   const index=Number(current.dataset.index);
   if(index===7)return 1;
   if(index===8)return 2;
+  if(index<=6&&!musicPlayers[0].ended)return 0;
   return -1;
  }
  function fadeMusicTo(target){
