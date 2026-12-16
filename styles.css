@@ -725,3 +725,25 @@ main{max-width:1180px;margin:auto;padding:0 5vw}
 /* Keep Tom Pearl's first notification above the login overlay. */
 .matrix-login-toast{z-index:10050!important}
 .matrix-escape-button{z-index:10040!important}
+
+
+/* Corner illustration: 1.5x larger, flush to the viewport corner, 0.5s in/out. */
+.wall-corner-image{
+ right:0!important;
+ bottom:0!important;
+ max-width:min(390px,63vw)!important;
+ max-height:51vh!important;
+ transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .5s ease!important;
+}
+.wall-corner-image-exit{transform:translateY(calc(100% + 28px))!important;opacity:0!important}
+@media(max-width:620px){
+ .wall-corner-image{right:0!important;bottom:0!important;max-width:72vw!important;max-height:42vh!important}
+}
+
+/* GOONER: make the adverse-effects label smaller and orange. */
+.pill-gooner .pill-price strong{
+ color:#ff9b32!important;
+ font-size:clamp(11px,1.15vw,14px)!important;
+ letter-spacing:.08em!important;
+ text-shadow:0 0 7px #ff8a1c88!important;
+}
