@@ -685,3 +685,43 @@ main{max-width:1180px;margin:auto;padding:0 5vw}
 @media(max-width:620px){
  .wall-corner-image{right:12px;bottom:12px;max-width:48vw;max-height:28vh}
 }
+
+
+/* Login panel reserves the full two-column layout from the start. */
+.login-actions{
+ grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+ align-items:start!important;
+ gap:14px!important;
+}
+.login-left-actions,.login-right-actions{width:100%!important;min-width:0!important}
+.login-actions .login-left-actions button,
+.login-actions .login-right-actions button{
+ display:block!important;
+ box-sizing:border-box!important;
+ width:100%!important;
+ height:48px!important;
+ min-height:48px!important;
+ max-height:48px!important;
+ flex:0 0 48px!important;
+}
+.login-right-actions button[hidden]{
+ visibility:hidden!important;
+ display:block!important;
+ pointer-events:none!important;
+}
+.login-left-actions #login-enter{
+ background:transparent!important;
+ color:var(--green,#39ff00)!important;
+ border:1px solid #39ff00!important;
+ box-shadow:inset 0 0 0 1px #39ff0040,0 0 12px #39ff0040!important;
+}
+.login-left-actions #login-enter:hover{
+ background:#39ff0018!important;
+}
+@media(max-width:620px){
+ .login-actions{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:9px!important}
+}
+
+/* Keep Tom Pearl's first notification above the login overlay. */
+.matrix-login-toast{z-index:10050!important}
+.matrix-escape-button{z-index:10040!important}
