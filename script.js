@@ -67,7 +67,7 @@
  const loginGolden1234=document.getElementById("login-golden1234");
  const escapeArea=document.getElementById("matrix-escape-area");
  document.getElementById("login-golden").addEventListener("click",()=>{loginInput.value="GoldenApple";login1234.hidden=false;loginInput.focus();});
- login1234.addEventListener("click",()=>{loginInput.value="1-º#5+";login1234Real.hidden=false;loginInput.focus();});
+ login1234.addEventListener("click",()=>{loginInput.value+="1-º#5+";login1234Real.hidden=false;loginInput.focus();});
  login1234Real.addEventListener("click",()=>{loginInput.value+="1234";loginGolden1234.hidden=false;loginInput.focus();});
  loginGolden1234.addEventListener("click",()=>{loginInput.value="GoldenApple1234";loginInput.focus();});
  function randomEscapePosition(){
@@ -95,49 +95,98 @@
   video.addEventListener("error",()=>setTimeout(finish,900),{once:true});
   const playPromise=video.play();if(playPromise&&playPromise.catch)playPromise.catch(()=>setTimeout(finish,1600));
  }
+ let matrixToastShown=false;
  document.getElementById("login-enter").addEventListener("click",()=>{
-  const toast=document.createElement("div");toast.className="matrix-login-toast";toast.innerHTML='<div class="matrix-toast-sender">Tom Pearl</div><div class="matrix-toast-message">¿Pero no se supone que quieres salir de la matrix?</div>';document.body.append(toast);
-  setTimeout(()=>toast.remove(),4800);
+  if(!matrixToastShown){
+   matrixToastShown=true;
+   const toast=document.createElement("div");
+   toast.className="matrix-login-toast";
+   toast.innerHTML='<div class="matrix-toast-sender">Tom Pearl</div><div class="matrix-toast-message">¿Pero no se supone que quieres salir de la matrix?</div>';
+   toast.style.zIndex="10050";
+   document.body.append(toast);
+   setTimeout(()=>toast.remove(),4800);
+  }
   makeEscapeButton(1);
  });
- // Three replaceable tracks. Add these files to /assets when ready.
+ // Three page tracks: one-shot opening theme, Jupiter loop and four-routes loop.
  const musicTracks=[
   {id:"general",src:"assets/fondo-general.mp3"},
   {id:"jupiter",src:"assets/fondo-jupiter.mp3"},
-  {id:"founders",src:"assets/fondo-cofundadores.mp3"}
+  {id:"rutas",src:"assets/fondo-4-rutas.mp3"}
  ];
- const musicPlayers=musicTracks.map(track=>{const audio=new Audio(track.src);audio.loop=true;audio.preload="auto";audio.volume=0;return audio;});
+ const musicPlayers=musicTracks.map((track,index)=>{
+  const audio=new Audio(track.src);audio.preload="auto";audio.volume=0;audio.loop=false;
+  if(index===0){
+   audio.addEventListener("timeupdate",()=>{
+    if(!Number.isFinite(audio.duration)||audio.duration<=0)return;
+    const remaining=audio.duration-audio.currentTime;
+    if(remaining<=3&&!audio.dataset.fadingOut){
+     audio.dataset.fadingOut="1";
+     fadeAudioVolume(audio,0,Math.max(100,remaining*1000));
+    }
+   });
+   audio.addEventListener("ended",()=>{audio.pause();audio.currentTime=0;if(activeMusic===0)activeMusic=-1;},{once:false});
+  }else{
+   audio.addEventListener("timeupdate",()=>{
+    if(!Number.isFinite(audio.duration)||audio.duration<=0)return;
+    const remaining=audio.duration-audio.currentTime;
+    if(remaining<=3&&!audio.dataset.fadingOut){
+     audio.dataset.fadingOut="1";
+     fadeAudioVolume(audio,0,Math.max(250,remaining*1000));
+    }
+   });
+   audio.addEventListener("ended",()=>{
+    audio.dataset.fadingOut="";
+    audio.currentTime=0;audio.volume=0;
+    audio.play().then(()=>fadeAudioVolume(audio,.22,3000)).catch(()=>{});
+   });
+  }
+  return audio;
+ });
  let activeMusic=-1,musicStarted=false,musicFadeTimer=null;
+ const audioFadeTimers=new WeakMap();
+ function fadeAudioVolume(audio,target,duration){
+  const previous=audioFadeTimers.get(audio);if(previous)clearInterval(previous);
+  const from=audio.volume,steps=Math.max(1,Math.ceil(duration/50));let step=0;
+  const timer=setInterval(()=>{
+   step++;const p=Math.min(1,step/steps);
+   audio.volume=Math.max(0,Math.min(1,from+(target-from)*p));
+   if(step>=steps){clearInterval(timer);audioFadeTimers.delete(audio);}
+  },Math.max(16,duration/steps));
+  audioFadeTimers.set(audio,timer);
+ }
  function startBackgroundMusic(){
-  if(musicStarted)return;musicStarted=true;activeMusic=0;
-  const first=musicPlayers[0];first.volume=.22;
-  first.play().catch(()=>{musicStarted=false;activeMusic=-1;});
-  const target=trackForScroll();if(target!==0)fadeMusicTo(target);
+  if(musicStarted)return;musicStarted=true;
+  const first=musicPlayers[0];activeMusic=0;first.volume=.22;
+  first.play().catch(()=>{if(activeMusic===0)activeMusic=-1;});
+  const target=trackForScroll();if(target>0)fadeMusicTo(target);
  }
  function trackForScroll(){
   const center=window.innerHeight*.5;
   const current=[...document.querySelectorAll("#page .screen")].find(el=>{const r=el.getBoundingClientRect();return r.top<=center&&r.bottom>center;});
-  if(!current)return 0;
+  if(!current)return -1;
   const index=Number(current.dataset.index);
   if(index===7)return 1;
-  if(index>=8)return 2;
-  return 0;
+  if(index===8)return 2;
+  return -1;
  }
  function fadeMusicTo(target){
   if(!musicStarted||target===activeMusic)return;
-  clearInterval(musicFadeTimer);
-  const old=activeMusic>=0?musicPlayers[activeMusic]:null,next=musicPlayers[target];
-  next.volume=0;next.play().catch(()=>{});
-  const steps=40,duration=2600,interval=duration/steps;let step=0;
-  musicFadeTimer=setInterval(()=>{
-   step++;const progress=Math.min(1,step/steps);
-   if(old)old.volume=Math.max(0,.22*(1-progress));
-   next.volume=.22*progress;
-   if(step>=steps){clearInterval(musicFadeTimer);if(old){old.pause();old.currentTime=0;}activeMusic=target;}
-  },interval);
+  const old=activeMusic>=0?musicPlayers[activeMusic]:null;
+  const next=target>=0?musicPlayers[target]:null;
+  if(old)fadeAudioVolume(old,0,2600);
+  if(next){
+   if(target!==0){
+    next.pause();next.currentTime=0;next.volume=0;next.dataset.fadingOut="";
+    next.play().then(()=>fadeAudioVolume(next,.22,3000)).catch(()=>{});
+   }
+  }
+  activeMusic=target;
+  if(old&&old!==next){
+   setTimeout(()=>{if(old.volume<=.01){old.pause();if(old!==musicPlayers[0])old.currentTime=0;}},2700);
+  }
  }
  window.addEventListener("scroll",()=>{if(musicStarted&&!founderCeremonyAudioActive)fadeMusicTo(trackForScroll());},{passive:true});
-
  // Numbered image placeholders can be replaced simply by adding the corresponding assets later.
  // Main background rain: brighter phosphor green and deliberately slow falling columns.
  function rain(canvas){
