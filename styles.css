@@ -821,3 +821,7 @@ main{max-width:1180px;margin:auto;padding:0 5vw}
  .route-video-left{left:2px}
  .route-video-right{right:2px}
 }
+
+
+/* Preserve each uploaded clip's native proportions inside the compact side slots. */
+.route-video-slot video{object-fit:contain!important;background:#020502!important}
