@@ -792,3 +792,32 @@ main{max-width:1180px;margin:auto;padding:0 5vw}
 @media(max-width:700px){
  .route-video-slot{width:clamp(48px,12vw,76px);height:clamp(82px,14vh,130px)}
 }
+
+
+/* Four-routes chapter: clear text from the side margins and use compact video rails. */
+.screen[data-index="08"] .founder-aside,
+.screen[data-index^="09"] .founder-aside,
+.screen[data-index^="010"] .founder-aside,
+.screen[data-index^="011"] .founder-aside,
+.screen[data-index^="012"] .founder-aside{display:none!important}
+.route-video-layer{position:fixed;inset:0;z-index:90;pointer-events:none;overflow:hidden}
+.route-video-slot{
+ position:absolute;
+ top:calc(50% + (var(--route-slot-index,0) - 1.5)*clamp(112px,17vh,190px));
+ width:clamp(64px,7vw,112px);
+ height:clamp(96px,15vh,168px);
+ overflow:hidden;
+ border:1px solid #39ff00;
+ border-radius:5px;
+ background:#020502;
+ box-shadow:0 0 10px #39ff0088;
+ transform:translateY(-50%);
+}
+.route-video-left{left:4px}
+.route-video-right{right:4px}
+.route-video-slot video{width:100%;height:100%;display:block;object-fit:cover}
+@media(max-width:700px){
+ .route-video-slot{width:clamp(42px,11vw,70px);height:clamp(72px,13vh,112px)}
+ .route-video-left{left:2px}
+ .route-video-right{right:2px}
+}
