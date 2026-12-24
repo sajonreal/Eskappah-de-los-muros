@@ -189,6 +189,53 @@
   }
  }
  window.addEventListener("scroll",()=>{if(musicStarted&&!founderCeremonyAudioActive)fadeMusicTo(trackForScroll());},{passive:true});
+ // Four-routes side videos are triggered by the background track's playback position.
+ const routeVideoCues=[
+  {file:"video1.mp4",at:4,side:"left"},
+  {file:"video8.mp4",at:5,side:"right"},
+  {file:"video3.mp4",remaining:73,side:"left"},
+  {file:"video5.mp4",remaining:73,side:"right"},
+  {file:"video7.mp4",at:57,side:"left"},
+  {file:"video2.mp4",remaining:29,side:"left"},
+  {file:"video6.mp4",remaining:29,side:"right"},
+  {file:"video4.mp4",remaining:19,side:"right"}
+ ];
+ const routeVideoLayer=document.createElement("div");
+ routeVideoLayer.className="route-video-layer";
+ routeVideoLayer.setAttribute("aria-hidden","true");
+ document.body.append(routeVideoLayer);
+ let routeVideoPreviousTime=-1;
+ const routeVideoFired=new Set();
+ function repositionRouteVideos(side){
+  [...routeVideoLayer.querySelectorAll(".route-video-"+side)].forEach((slot,index)=>slot.style.setProperty("--route-slot-index",index));
+ }
+ function spawnRouteVideo(cue){
+  const slot=document.createElement("div");
+  slot.className="route-video-slot route-video-"+cue.side;
+  const video=document.createElement("video");
+  video.src="assets/"+cue.file;
+  video.muted=true;video.defaultMuted=true;video.autoplay=true;video.playsInline=true;video.preload="auto";
+  const cleanup=()=>{slot.remove();repositionRouteVideos(cue.side);};
+  video.addEventListener("ended",cleanup,{once:true});
+  video.addEventListener("error",cleanup,{once:true});
+  slot.append(video);routeVideoLayer.append(slot);repositionRouteVideos(cue.side);
+  video.play().catch(()=>{});
+ }
+ function checkRouteVideoCues(){
+  const audio=musicPlayers[2];
+  if(!audio||!Number.isFinite(audio.duration)||audio.duration<=0)return;
+  const now=audio.currentTime;
+  if(routeVideoPreviousTime>now+.5)routeVideoFired.clear();
+  routeVideoPreviousTime=now;
+  const remaining=audio.duration-now;
+  routeVideoCues.forEach((cue,index)=>{
+   const reached=cue.at!==undefined?now>=cue.at:remaining<=cue.remaining;
+   if(reached&&!routeVideoFired.has(index)){routeVideoFired.add(index);spawnRouteVideo(cue);}
+  });
+ }
+ musicPlayers[2].addEventListener("timeupdate",checkRouteVideoCues);
+ musicPlayers[2].addEventListener("seeked",checkRouteVideoCues);
+
  // Numbered image placeholders can be replaced simply by adding the corresponding assets later.
  // Main background rain: brighter phosphor green and deliberately slow falling columns.
  function rain(canvas){
