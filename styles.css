@@ -825,3 +825,19 @@ main{max-width:1180px;margin:auto;padding:0 5vw}
 
 /* Preserve each uploaded clip's native proportions inside the compact side slots. */
 .route-video-slot video{object-fit:contain!important;background:#020502!important}
+
+
+/* Big P login toast: isolated from the older animated toast rules. */
+.matrix-login-toast-live .matrix-toast-sender{font:800 13px/1.1 var(--sans);letter-spacing:.015em;color:#071900}
+.matrix-login-toast-live .matrix-toast-message{font:600 14px/1.35 var(--sans);color:#071900;text-align:left}
+
+/* Route videos stay centered in each real page margin and retain native aspect ratios. */
+.route-video-layer{position:fixed;inset:0;z-index:90;pointer-events:none;overflow:hidden}
+.route-video-rail{position:absolute;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;max-height:82vh;overflow:hidden}
+.route-video-rail-left{left:calc((100vw - min(1180px,90vw))/4)}
+.route-video-rail-right{right:calc((100vw - min(1180px,90vw))/4)}
+.route-video-slot{position:relative;flex:0 0 auto;overflow:hidden;border:1px solid #39ff00;border-radius:5px;background:#020502;box-shadow:0 0 12px #39ff0088}
+.route-video-slot video{display:block;width:100%;height:100%;object-fit:contain;background:#020502}
+@media(max-width:760px){
+ .route-video-rail{display:none!important}
+}
