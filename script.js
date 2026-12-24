@@ -96,19 +96,29 @@
   const playPromise=video.play();if(playPromise&&playPromise.catch)playPromise.catch(()=>setTimeout(finish,1600));
  }
  let matrixToastShown=false;
- document.getElementById("login-enter").addEventListener("click",()=>{
-  if(!matrixToastShown){
-   matrixToastShown=true;
-   const toast=document.createElement("div");
-   toast.className="matrix-login-toast";
-   toast.innerHTML='<div class="matrix-toast-sender">Big T</div><div class="matrix-toast-message">Pero no se supone q quieres salir de la matrix??</div>';
-   toast.style.cssText="position:fixed;top:12px;left:16px;z-index:2147483647;display:flex;visibility:visible;opacity:0;transform:translateY(-120%);width:min(350px,calc(100vw - 32px));min-height:104px;box-sizing:border-box;padding:15px 18px 17px;border:1px solid #b5ff91;border-radius:17px;background:#39ff00;color:#071900;text-align:left;flex-direction:column;justify-content:center;gap:8px;box-shadow:0 8px 30px #0008,0 0 20px #39ff0088;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s ease";
-   document.body.append(toast);
-   requestAnimationFrame(()=>{toast.style.opacity="1";toast.style.transform="translateY(0)";});
-   setTimeout(()=>{toast.style.opacity="0";toast.style.transform="translateY(-120%)";setTimeout(()=>toast.remove(),220);},2000);
-  }
-  makeEscapeButton(1);
- });
+ function showBigPToast(){
+  if(matrixToastShown)return;
+  matrixToastShown=true;
+  const toast=document.createElement("div");
+  toast.className="matrix-login-toast-live";
+  toast.innerHTML='<div class="matrix-toast-sender">Big P</div><div class="matrix-toast-message">Pero no se supone q quieres salir de la matrix??</div>';
+  Object.assign(toast.style,{
+   position:"fixed",top:"12px",left:"16px",zIndex:"2147483647",
+   display:"flex",visibility:"visible",opacity:"0",transform:"translateY(-140%)",
+   width:"min(350px,calc(100vw - 32px))",minHeight:"104px",boxSizing:"border-box",
+   padding:"15px 18px 17px",border:"1px solid #b5ff91",borderRadius:"17px",
+   background:"#39ff00",color:"#071900",textAlign:"left",flexDirection:"column",
+   justifyContent:"center",gap:"8px",boxShadow:"0 8px 30px #0008,0 0 20px #39ff0088",
+   transition:"transform .32s cubic-bezier(.2,.8,.2,1),opacity .32s ease",
+   pointerEvents:"none"
+  });
+  document.body.append(toast);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{toast.style.opacity="1";toast.style.transform="translateY(0)";}));
+  setTimeout(()=>{toast.style.opacity="0";toast.style.transform="translateY(-140%)";setTimeout(()=>toast.remove(),360);},2000);
+ }
+ const loginEnterButton=document.getElementById("login-enter");
+ loginEnterButton.addEventListener("click",showBigPToast,{capture:true});
+ loginEnterButton.addEventListener("click",()=>makeEscapeButton(1));
  // Three page tracks: one-shot opening theme, Jupiter loop and four-routes loop.
  const musicTracks=[
   {id:"general",src:"assets/fondo-general.mp3"},
@@ -189,7 +199,7 @@
   }
  }
  window.addEventListener("scroll",()=>{if(musicStarted&&!founderCeremonyAudioActive)fadeMusicTo(trackForScroll());},{passive:true});
- // Four-routes side videos are triggered by the background track's playback position.
+ // Four-routes videos: native aspect ratio, centered in the outer page margins.
  const routeVideoCues=[
   {file:"video1.mp4",at:4,side:"left"},
   {file:"video8.mp4",at:5,side:"right"},
@@ -203,22 +213,41 @@
  const routeVideoLayer=document.createElement("div");
  routeVideoLayer.className="route-video-layer";
  routeVideoLayer.setAttribute("aria-hidden","true");
+ const routeRails={left:document.createElement("div"),right:document.createElement("div")};
+ Object.entries(routeRails).forEach(([side,rail])=>{rail.className="route-video-rail route-video-rail-"+side;routeVideoLayer.append(rail);});
  document.body.append(routeVideoLayer);
  let routeVideoPreviousTime=-1;
  const routeVideoFired=new Set();
+ function routeVideoMarginWidth(){
+  const contentWidth=Math.min(1180,window.innerWidth*.9);
+  return Math.max(0,(window.innerWidth-contentWidth)/2);
+ }
  function repositionRouteVideos(side){
-  [...routeVideoLayer.querySelectorAll(".route-video-"+side)].forEach((slot,index)=>slot.style.setProperty("--route-slot-index",index));
+  const rail=routeRails[side];
+  const slots=[...rail.querySelectorAll(".route-video-slot")];
+  const margin=routeVideoMarginWidth();
+  const maxW=Math.max(0,margin-14);
+  const maxH=Math.min(window.innerHeight*.23,Math.max(70,(window.innerHeight*.82-10*(slots.length-1))/Math.max(1,slots.length)));
+  slots.forEach(slot=>{
+   const video=slot.querySelector("video");
+   if(!video||!video.videoWidth||!video.videoHeight)return;
+   const ratio=video.videoWidth/video.videoHeight;
+   const width=Math.max(1,Math.min(maxW,maxH*ratio));
+   slot.style.width=width+"px";
+   slot.style.height=(width/ratio)+"px";
+  });
  }
  function spawnRouteVideo(cue){
   const slot=document.createElement("div");
-  slot.className="route-video-slot route-video-"+cue.side;
+  slot.className="route-video-slot";
   const video=document.createElement("video");
   video.src="assets/"+cue.file;
   video.muted=true;video.defaultMuted=true;video.autoplay=true;video.playsInline=true;video.preload="auto";
   const cleanup=()=>{slot.remove();repositionRouteVideos(cue.side);};
+  video.addEventListener("loadedmetadata",()=>repositionRouteVideos(cue.side),{once:true});
   video.addEventListener("ended",cleanup,{once:true});
   video.addEventListener("error",cleanup,{once:true});
-  slot.append(video);routeVideoLayer.append(slot);repositionRouteVideos(cue.side);
+  slot.append(video);routeRails[cue.side].append(slot);repositionRouteVideos(cue.side);
   video.play().catch(()=>{});
  }
  function checkRouteVideoCues(){
@@ -235,6 +264,7 @@
  }
  musicPlayers[2].addEventListener("timeupdate",checkRouteVideoCues);
  musicPlayers[2].addEventListener("seeked",checkRouteVideoCues);
+ window.addEventListener("resize",()=>{repositionRouteVideos("left");repositionRouteVideos("right");},{passive:true});
 
  // Numbered image placeholders can be replaced simply by adding the corresponding assets later.
  // Main background rain: brighter phosphor green and deliberately slow falling columns.
