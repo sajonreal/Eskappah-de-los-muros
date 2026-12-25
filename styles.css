@@ -883,3 +883,5 @@ main{max-width:1180px;margin:auto;padding:0 5vw}
 @keyframes green-monitor-flash{0%{opacity:0}18%{opacity:1}38%{opacity:.9}56%{opacity:1}78%{opacity:.15}100%{opacity:0}}
 .self-destruct-overlay.monitor-dead{background:#000}
 .self-destruct-overlay.monitor-dead:after{display:none}
+
+.product-placeholder-note[hidden]{display:none!important}
