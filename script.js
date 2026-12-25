@@ -35,7 +35,43 @@
    const aside=i===0?'<span class="founder-aside">'+T.ui.fundadores.quien+'</span>':i===2?'<span class="founder-aside">'+T.ui.fundadores.picaro+'</span>':i===3?'<span class="founder-aside">'+T.ui.fundadores.iluminado+'</span>':"";
    html+=section("0"+(9+i),'<div class="founder-entry" data-founder="'+i+'"><div class="founder-light" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="founder-shadow" aria-hidden="true"><img src="assets/sombra-cofundador-'+(i+1)+'.png" alt=""></div><div class="founder-content"><div class="founder-grid">'+imageSlot(9+i,p.nombre+" // RETRATO OFICIAL",rizzlerButton,true)+'<div class="founder-speech"><div class="founder-name-line"><h2 class="section-title">'+p.nombre+'</h2>'+aside+'</div><div class="founder-role">'+p.rango+'</div>'+presentation+challengeButton+'<h3 class="founder-says">'+says+'</h3><p class="founder-custom-speech">'+(p.dice||"")+'</p></div></div></div></div>','founder-screen" data-founder="'+i);
  });
+ html+=section("13",'<div class="section-no">13 // REGISTRO FINAL</div><h2 class="section-title">El producto definitivo</h2><p class="section-copy">se te ha concedido permiso para abrir tu método de escape (el regalo vaya)</p><div class="definitive-product-frame"><img id="definitive-product-image" src="assets/producto-definitivo.jpg" alt="El producto definitivo" loading="lazy"><video id="exclusive-content-video" playsinline preload="metadata" hidden><source src="assets/contenido-exclusivo.mp4" type="video/mp4"></video><div class="product-placeholder-note">IMAGEN PENDIENTE // assets/producto-definitivo.jpg</div></div><button class="exclusive-content-button" id="exclusive-content-button" type="button">visionar contenido exclusivo</button>',"definitive-product-screen");
+ html+=section("14",'<div class="section-no">14 // ÚLTIMA TRANSMISIÓN</div><h2 class="section-title">PROTOCOLO DE AUTODESTRUCCIÓN</h2><p class="section-copy">La señal se cerrará cuando termine el último registro.</p><button class="self-destruct-button" id="self-destruct-button" type="button">autodestruir página web</button>',"self-destruct-screen");
  page.innerHTML=html;
+ // Exclusive gift video: after the first playback, keep its final frame as the still image; the button replays it.
+ const exclusiveButton=$("#exclusive-content-button"),exclusiveVideo=$("#exclusive-content-video"),productImage=$("#definitive-product-image");
+ exclusiveButton.addEventListener("click",()=>{
+  productImage.hidden=true;exclusiveVideo.hidden=false;
+  if(exclusiveVideo.ended)exclusiveVideo.currentTime=0;
+  exclusiveVideo.play().catch(()=>{});
+ });
+ // Editable end credits. Replace these placeholder lines with the complete credits later.
+ const finalCredits=[
+  "CRÉDITOS FINALES",
+  "ESCRIBE AQUÍ TUS CRÉDITOS",
+  "ESKAPPAH // FIN DE TRANSMISIÓN"
+ ];
+ const selfDestructButton=$("#self-destruct-button");
+ selfDestructButton.addEventListener("click",()=>{
+  if(document.querySelector(".self-destruct-overlay"))return;
+  const overlay=document.createElement("div");overlay.className="self-destruct-overlay";
+  const crawl=document.createElement("div");crawl.className="self-destruct-credits";
+  crawl.innerHTML=finalCredits.map(line=>'<p>'+line+'</p>').join("");
+  overlay.append(crawl);document.body.append(overlay);
+  const duration=Math.max(9000,finalCredits.join(" ").length*95);
+  crawl.style.animationDuration=duration+"ms";
+  setTimeout(()=>{
+   crawl.remove();
+   const video=document.createElement("video");video.className="self-destruct-video";
+   video.src="assets/autodestruccion-final.mp4";video.autoplay=true;video.playsInline=true;video.preload="auto";
+   overlay.append(video);
+   const finish=()=>{if(overlay.classList.contains("monitor-failure"))return;overlay.classList.add("monitor-failure");setTimeout(()=>{overlay.classList.add("monitor-dead");video.remove();},1250);};
+   video.addEventListener("ended",finish,{once:true});
+   video.addEventListener("error",finish,{once:true});
+   video.play().catch(()=>setTimeout(finish,900));
+  },duration);
+ });
+
  // One-time corner image when the visitor reaches the opening wall section.
  const wallSection=document.querySelector('.screen[data-index="01"]');
  if(wallSection){
@@ -103,9 +139,9 @@
   toast.className="matrix-login-toast-live";
   toast.innerHTML='<div class="matrix-toast-sender">Big P</div><div class="matrix-toast-message">Pero no se supone q quieres salir de la matrix??</div>';
   Object.assign(toast.style,{
-   position:"fixed",top:"12px",left:"16px",zIndex:"2147483647",
-   display:"flex",visibility:"visible",opacity:"0",transform:"translateY(-140%)",
-   width:"min(350px,calc(100vw - 32px))",minHeight:"104px",boxSizing:"border-box",
+   position:"fixed",top:"16px",left:"50%",zIndex:"2147483647",
+   display:"flex",visibility:"visible",opacity:"0",transform:"translate(-50%,-140%)",
+   width:"min(680px,calc(100vw - 28px))",minHeight:"76px",boxSizing:"border-box",
    padding:"15px 18px 17px",border:"1px solid #b5ff91",borderRadius:"17px",
    background:"#39ff00",color:"#071900",textAlign:"left",flexDirection:"column",
    justifyContent:"center",gap:"8px",boxShadow:"0 8px 30px #0008,0 0 20px #39ff0088",
@@ -113,8 +149,8 @@
    pointerEvents:"none"
   });
   document.body.append(toast);
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{toast.style.opacity="1";toast.style.transform="translateY(0)";}));
-  setTimeout(()=>{toast.style.opacity="0";toast.style.transform="translateY(-140%)";setTimeout(()=>toast.remove(),360);},2000);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{toast.style.opacity="1";toast.style.transform="translate(-50%,0)";}));
+  setTimeout(()=>{toast.style.opacity="0";toast.style.transform="translate(-50%,-140%)";setTimeout(()=>toast.remove(),360);},4000);
  }
  const loginEnterButton=document.getElementById("login-enter");
  loginEnterButton.addEventListener("click",showBigPToast,{capture:true});
@@ -199,7 +235,7 @@
   }
  }
  window.addEventListener("scroll",()=>{if(musicStarted&&!founderCeremonyAudioActive)fadeMusicTo(trackForScroll());},{passive:true});
- // Four-routes videos: native aspect ratio, centered in the outer page margins.
+ // Four-routes videos: distribute clips through both outer gutters without covering the text.
  const routeVideoCues=[
   {file:"video1.mp4",at:4,side:"left"},
   {file:"video8.mp4",at:5,side:"right"},
@@ -218,36 +254,60 @@
  document.body.append(routeVideoLayer);
  let routeVideoPreviousTime=-1;
  const routeVideoFired=new Set();
- function routeVideoMarginWidth(){
-  const contentWidth=Math.min(1180,window.innerWidth*.9);
-  return Math.max(0,(window.innerWidth-contentWidth)/2);
+ function routeVideoMaxWidth(){
+  const outer=(window.innerWidth-Math.min(1180,window.innerWidth*.9))/2;
+  return Math.max(72,Math.min(280,outer+window.innerWidth*.05-26));
+ }
+ function routeVideoChooseSide(preferred){
+  const left=routeRails.left.children.length,right=routeRails.right.children.length;
+  if(left<right)return "left";
+  if(right<left)return "right";
+  return preferred;
+ }
+ function routeVideoPlace(slot,side,width,height){
+  const rail=routeRails[side];
+  const padding=12,gap=15;
+  const maxLeft=Math.max(padding,routeVideoMaxWidth()-width-padding);
+  const maxTop=Math.max(padding,window.innerHeight-height-padding);
+  let chosen=null;
+  for(let attempt=0;attempt<42;attempt++){
+   const left=padding+Math.random()*maxLeft;
+   const top=padding+Math.random()*maxTop;
+   const candidate={left,top,right:left+width,bottom:top+height};
+   const overlaps=[...rail.children].filter(other=>other!==slot).some(other=>{
+    const r={left:parseFloat(other.style.left)||0,top:parseFloat(other.style.top)||0,width:parseFloat(other.style.width)||0,height:parseFloat(other.style.height)||0};
+    return candidate.left<r.left+r.width+gap&&candidate.right>r.left-gap&&candidate.top<r.top+r.height+gap&&candidate.bottom>r.top-gap;
+   });
+   if(!overlaps){chosen=candidate;break;}
+  }
+  if(!chosen)chosen={left:padding+Math.random()*maxLeft,top:padding+Math.random()*maxTop};
+  slot.style.left=chosen.left+"px";slot.style.top=chosen.top+"px";
+  slot.style.width=width+"px";slot.style.height=height+"px";
  }
  function repositionRouteVideos(side){
-  const rail=routeRails[side];
-  const slots=[...rail.querySelectorAll(".route-video-slot")];
-  const margin=routeVideoMarginWidth();
-  const maxW=Math.max(0,margin-14);
-  const maxH=Math.min(window.innerHeight*.23,Math.max(70,(window.innerHeight*.82-10*(slots.length-1))/Math.max(1,slots.length)));
+  const rail=routeRails[side],slots=[...rail.querySelectorAll(".route-video-slot")];
+  const maxW=routeVideoMaxWidth();
+  const maxH=Math.min(window.innerHeight*.29,Math.max(90,(window.innerHeight*.86-12*Math.max(0,slots.length-1))/Math.max(1,slots.length)));
   slots.forEach(slot=>{
    const video=slot.querySelector("video");
    if(!video||!video.videoWidth||!video.videoHeight)return;
    const ratio=video.videoWidth/video.videoHeight;
    const width=Math.max(1,Math.min(maxW,maxH*ratio));
-   slot.style.width=width+"px";
-   slot.style.height=(width/ratio)+"px";
+   const height=width/ratio;
+   routeVideoPlace(slot,side,width,height);
   });
  }
  function spawnRouteVideo(cue){
-  const slot=document.createElement("div");
-  slot.className="route-video-slot";
+  const side=routeVideoChooseSide(cue.side);
+  const slot=document.createElement("div");slot.className="route-video-slot";
   const video=document.createElement("video");
   video.src="assets/"+cue.file;
   video.muted=true;video.defaultMuted=true;video.autoplay=true;video.playsInline=true;video.preload="auto";
-  const cleanup=()=>{slot.remove();repositionRouteVideos(cue.side);};
-  video.addEventListener("loadedmetadata",()=>repositionRouteVideos(cue.side),{once:true});
+  const cleanup=()=>{slot.remove();repositionRouteVideos(side);};
+  video.addEventListener("loadedmetadata",()=>repositionRouteVideos(side),{once:true});
   video.addEventListener("ended",cleanup,{once:true});
   video.addEventListener("error",cleanup,{once:true});
-  slot.append(video);routeRails[cue.side].append(slot);repositionRouteVideos(cue.side);
+  slot.append(video);routeRails[side].append(slot);
   video.play().catch(()=>{});
  }
  function checkRouteVideoCues(){
@@ -395,8 +455,8 @@
  let count=Number(T.contador.inicial);const counter=$("#minion-counter");counter.textContent=count.toLocaleString("es-ES");setInterval(()=>{count+=Number(T.contador.velocidad||2);counter.textContent=count.toLocaleString("es-ES");},1000);
  // Occasional pop-ups restricted to the outer page margins.
  const phrases=T.ui.alertas.margenes;
- function spawnAlert(){if([...document.querySelectorAll(".founder-screen")].some(section=>{const r=section.getBoundingClientRect();return r.bottom>0&&r.top<window.innerHeight;}))return;const el=document.createElement("div");el.className="floating-alert";el.textContent=phrases[Math.floor(Math.random()*phrases.length)];const marginWidth=Math.max(0,(window.innerWidth-Math.min(1180,window.innerWidth*.9))/2);const left=Math.random()<.5;el.style.left=left?Math.max(8,marginWidth/2)+"px":"auto";el.style.right=left?"auto":Math.max(8,marginWidth/2)+"px";el.style.top=(12+Math.random()*72)+"vh";el.style.setProperty("--tilt",(Math.random()*10-5)+"deg");document.body.append(el);setTimeout(()=>el.remove(),4200);}
- const alertTimer=setInterval(spawnAlert,10500+Math.random()*4500);setTimeout(spawnAlert,12000);
+ function spawnAlert(){if([...document.querySelectorAll(".founder-screen")].some(section=>{const r=section.getBoundingClientRect();return r.bottom>0&&r.top<window.innerHeight;}))return;const el=document.createElement("div");el.className="floating-alert";el.textContent=phrases[Math.floor(Math.random()*phrases.length)];const marginWidth=Math.max(0,(window.innerWidth-Math.min(1180,window.innerWidth*.9))/2);const left=Math.random()<.5;el.style.left=left?Math.max(8,marginWidth/2)+"px":"auto";el.style.right=left?"auto":Math.max(8,marginWidth/2)+"px";el.style.top=(12+Math.random()*72)+"vh";el.style.setProperty("--tilt",(Math.random()*10-5)+"deg");const words=el.textContent.trim().split(/\\s+/).length;const duration=words>4?7600:4300;el.style.animationDuration=duration+"ms";document.body.append(el);setTimeout(()=>el.remove(),duration);}
+ const alertTimer=setInterval(spawnAlert,4200+Math.random()*2600);setTimeout(spawnAlert,4500);
  // Founder ceremony audio: duck the page soundtrack and play the optional uploaded ceremony track.
  const ceremonyAudio=new Audio("assets/animacion-cofundadores.mp3");ceremonyAudio.loop=false;ceremonyAudio.preload="auto";ceremonyAudio.volume=0;let founderCeremonyAudioActive=false;
  function beginFounderCeremonyAudio(){
