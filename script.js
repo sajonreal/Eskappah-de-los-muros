@@ -142,7 +142,7 @@
   toast.className="matrix-login-toast-live";
   toast.innerHTML='<div class="matrix-toast-sender">Big P</div><div class="matrix-toast-message">Pero no se supone q quieres salir de la matrix??</div>';
   Object.assign(toast.style,{
-   position:"fixed",top:"16px",left:"50%",zIndex:"2147483647",
+   position:"fixed",top:"50%",left:"50%",zIndex:"2147483647",
    display:"flex",visibility:"visible",opacity:"0",transform:"translate(-50%,-140%)",
    width:"min(680px,calc(100vw - 28px))",minHeight:"76px",boxSizing:"border-box",
    padding:"15px 18px 17px",border:"1px solid #b5ff91",borderRadius:"17px",
@@ -152,7 +152,7 @@
    pointerEvents:"none"
   });
   document.body.append(toast);
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{toast.style.opacity="1";toast.style.transform="translate(-50%,0)";}));
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{toast.style.opacity="1";toast.style.transform="translate(-50%,-50%)";}));
   setTimeout(()=>{toast.style.opacity="0";toast.style.transform="translate(-50%,-140%)";setTimeout(()=>toast.remove(),360);},4000);
  }
  const loginEnterButton=document.getElementById("login-enter");
