@@ -14,7 +14,7 @@
       let lastRequested = 0;
       Object.defineProperty(audio, "volume", {
         configurable: true,
-        get() { return volumeDescriptor.get.call(audio); },
+        get() { const current = volumeDescriptor.get.call(audio); return isGeneral ? current / 1.5 : current; },
         set(value) {
           let next = Number(value);
           if (isGeneral) next = Math.min(1, next * 1.5);
