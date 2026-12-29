@@ -135,9 +135,9 @@ window.ESKAPPAH_TEXTOS = {
     "dice": "DICE:",
     "botonArte": "NO SE APRECIAR UNA OBRA DE ARTE",
     "retar": "RETAR A DON RIZZLER",
-    "quien": "(Quién si no)",
+    "quien": "(QUIÉN SI NO)",
     "picaro": "(PÍCARO)",
-    "iluminado": "(Iluminado)"
+    "iluminado": "(ILUMINADO)"
   },
   "perro": {
     "aria": "Anuncio: salva a este perro",
