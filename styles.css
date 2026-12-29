@@ -911,3 +911,5 @@ main{max-width:1180px;margin:auto;padding:0 5vw}
 .uncle-notice-actions button{flex:1 1 220px;min-height:42px;padding:8px 12px;border:1px solid #39ff14;background:#08200d;color:#fff;font:12px var(--mono);cursor:pointer}
 .uncle-notice-actions button:hover{background:#123d1c;box-shadow:0 0 12px #39ff14}
 @media(max-width:600px){.uncle-notice{padding:15px 12px}.uncle-notice-actions{flex-direction:column}.uncle-notice-actions button{flex-basis:auto}}
+
+/* test */
