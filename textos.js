@@ -139,7 +139,7 @@ window.ESKAPPAH_TEXTOS = {
     "picaro": "(PÍCARO)",
     "iluminado": "(ILUMINADO)"
   },
-  "tio": {"codigo":"AVISO FAMILIAR // ARCHIVO 006","titulo":"UNA HISTORIA QUE MERECE SER ESCUCHADA","texto":"Mi tío está un poco tocado últimamente, pero tiene una historia que merece ser escuchada.","botonHistoria":"quiero escuchar su historia","botonSonido":"damn son, where you find this?"},
+  "tio": {"codigo":"AVISO DE VOLUNTARIADO // ARCHIVO 006","titulo":"UNA HISTORIA QUE MERECE SER ESCUCHADA","texto":"Mi tío está un poco tocado últimamente, escucale hoy porque a lo mejor mañana no podrás.","botonHistoria":"quiero escuchar su historia","botonSonido":"damn son, where you find this?"},
   "perro": {
     "aria": "Anuncio: salva a este perro",
     "cerrar": "Crear otro anuncio",
@@ -188,6 +188,7 @@ window.ESKAPPAH_TEXTOS = {
       "MINION",
       "JETA",
       "RASTAFARI",
+      "SILBÓN",
       "CRIOLLO"
     ]
   }
