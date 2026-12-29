@@ -139,6 +139,7 @@ window.ESKAPPAH_TEXTOS = {
     "picaro": "(PÍCARO)",
     "iluminado": "(ILUMINADO)"
   },
+  "tio": {"codigo":"AVISO FAMILIAR // ARCHIVO 006","titulo":"UNA HISTORIA QUE MERECE SER ESCUCHADA","texto":"Mi tío está un poco tocado últimamente, pero tiene una historia que merece ser escuchada.","botonHistoria":"quiero escuchar su historia","botonSonido":"damn son, where you find this?"},
   "perro": {
     "aria": "Anuncio: salva a este perro",
     "cerrar": "Crear otro anuncio",
