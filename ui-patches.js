@@ -107,6 +107,15 @@
     const giftButton = page.querySelector("#exclusive-content-button");
     const frame = page.querySelector("#exclusive-content-video");
     const protocol = page.querySelector('.screen[data-index="14"]');
+    if (giftButton && frame && !giftButton.dataset.restoreExclusiveBound) {
+      giftButton.dataset.restoreExclusiveBound = "1";
+      giftButton.addEventListener("click", () => {
+        frame.pause();frame.src = "assets/contenido-exclusivo.mp4";frame.load();
+        frame.hidden = false;
+        page.querySelector("#definitive-product-image").hidden = true;
+        frame.play().catch(() => {});
+      });
+    }
     if (giftButton && frame && !page.querySelector("#restricted-content-button")) {
       const button = document.createElement("button");
       button.id = "restricted-content-button";
