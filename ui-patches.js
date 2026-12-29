@@ -85,8 +85,10 @@
   observer.observe(document.documentElement, { childList: true, subtree: true });
 
   // Independent Big P notification: the original listener's CSS conflict cannot hide this one.
+  let patchedBigPShown = false;
   document.addEventListener("click", event => {
-    if (!event.target.closest("#login-enter")) return;
+    if (!event.target.closest("#login-enter") || patchedBigPShown) return;
+    patchedBigPShown = true;
     if (document.querySelector(".bigp-patched-toast")) return;
     const toast = document.createElement("div");
     toast.className = "bigp-patched-toast";
