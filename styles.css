@@ -795,11 +795,6 @@ main{max-width:1180px;margin:auto;padding:0 5vw}
 
 
 /* Four-routes chapter: clear text from the side margins and use compact video rails. */
-.screen[data-index="08"] .founder-aside,
-.screen[data-index^="09"] .founder-aside,
-.screen[data-index^="010"] .founder-aside,
-.screen[data-index^="011"] .founder-aside,
-.screen[data-index^="012"] .founder-aside{display:none!important}
 .route-video-layer{position:fixed;inset:0;z-index:90;pointer-events:none;overflow:hidden}
 .route-video-slot{
  position:absolute;
@@ -884,3 +879,35 @@ main{max-width:1180px;margin:auto;padding:0 5vw}
 .self-destruct-overlay.monitor-dead:after{display:none}
 
 .product-placeholder-note[hidden]{display:none!important}
+
+
+/* Only the requested route-video system uses the two page gutters. */
+.route-video-layer{position:fixed;inset:0;z-index:90;pointer-events:none;overflow:hidden}
+.route-video-rail{position:absolute;top:0;bottom:0;width:calc((100vw - min(1180px,100vw))/2 + 5vw);overflow:visible}
+.route-video-rail-left{left:0}
+.route-video-rail-right{right:0}
+.route-video-slot{position:absolute;box-sizing:border-box;overflow:hidden;border:1px solid #39ff00;border-radius:5px;background:#020502;box-shadow:0 0 12px #39ff0088}
+.route-video-slot video{display:block;width:100%;height:100%;object-fit:contain;background:#020502}
+@media(max-width:760px){.route-video-rail{display:none!important}}
+
+/* Big P returns to the top edge, sliding down and back up. */
+.matrix-login-toast-live{top:12px!important}
+
+/* Founder labels: small, italic and to the right of each name. */
+.founder-name-line .founder-aside{display:inline-block!important;margin:0 0 0 5px!important;font-size:clamp(11px,1.35vw,15px)!important;font-style:italic!important;font-weight:400!important;text-transform:uppercase!important;white-space:nowrap;vertical-align:baseline}
+
+/* Align only the three headings/copy blocks requested. */
+.definitive-product-screen>.section-title,.self-destruct-screen>.section-title{width:100%;max-width:none;margin:25px auto;text-align:center}
+.self-destruct-screen>.section-copy{width:100%;max-width:none;margin:0 auto;text-align:center}
+
+/* Uncle notification, visually related to the dog card but entering from above. */
+.uncle-notice{position:fixed;z-index:10060;top:12px;left:50%;width:min(900px,calc(100vw - 24px));box-sizing:border-box;padding:18px 22px 16px;border:2px solid #39ff14;background:rgba(1,8,3,.98);color:#fff;box-shadow:0 0 28px #39ff1488,0 0 0 100vmax rgba(0,0,0,.22);font-family:var(--mono);opacity:0;transform:translate(-50%,-130%) scale(.97);pointer-events:none;transition:opacity .35s ease,transform .4s cubic-bezier(.2,.8,.2,1)}
+.uncle-notice-visible{opacity:1;transform:translate(-50%,0) scale(1);pointer-events:auto}
+.uncle-notice-exit{opacity:0;transform:translate(-50%,-130%) scale(.97);pointer-events:none}
+.uncle-notice-kicker{font-size:10px;letter-spacing:.12em;color:#39ff14}
+.uncle-notice h3{margin:5px 0;color:#fff;font-size:clamp(18px,2.7vw,27px);letter-spacing:.05em}
+.uncle-notice p{margin:5px 0 14px;font:13px/1.5 var(--sans);color:#d8f6dd}
+.uncle-notice-actions{display:flex;gap:10px;flex-wrap:wrap}
+.uncle-notice-actions button{flex:1 1 220px;min-height:42px;padding:8px 12px;border:1px solid #39ff14;background:#08200d;color:#fff;font:12px var(--mono);cursor:pointer}
+.uncle-notice-actions button:hover{background:#123d1c;box-shadow:0 0 12px #39ff14}
+@media(max-width:600px){.uncle-notice{padding:15px 12px}.uncle-notice-actions{flex-direction:column}.uncle-notice-actions button{flex-basis:auto}}
