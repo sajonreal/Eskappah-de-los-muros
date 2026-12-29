@@ -69,7 +69,7 @@
           arrivalSound.play().catch(() => {});
           node.querySelector('[data-uncle-action="story"]').addEventListener("click", () => {
             storyClicked = true;
-            if (/^https:\/\//i.test(window.ESKAPPAH_UNCLE_INSTAGRAM_URL || "")) window.open(window.ESKAPPAH_UNCLE_INSTAGRAM_URL, "_blank", "noopener");
+            if (/^https:\/\//i.test(window.ESKAPPAH_UNCLE_INSTAGRAM_URL || "https://www.instagram.com/reel/Dhb57uXxMbl/?evlk=MTBhZjBybmwxMG81bw==")) window.open(window.ESKAPPAH_UNCLE_INSTAGRAM_URL, "_blank", "noopener");
             finish();
           });
           node.querySelector('[data-uncle-action="sound"]').addEventListener("click", () => {
@@ -171,7 +171,7 @@
               if (seconds <= 0) { clearInterval(countdown); offer.remove(); }
             }, 1000);
             offer.querySelector("button").addEventListener("click", () => {
-              if (/^https:\/\//i.test(window.ESKAPPAH_FOUNDER_OFFER_URL || "")) window.open(window.ESKAPPAH_FOUNDER_OFFER_URL, "_blank", "noopener");
+              if (/^https:\/\//i.test(window.ESKAPPAH_FOUNDER_OFFER_URL || "https://www.hentai.com")) window.open(window.ESKAPPAH_FOUNDER_OFFER_URL, "_blank", "noopener");
               clearInterval(countdown);
               offer.remove();
             });
