@@ -524,3 +524,5 @@
  // Compact centered red message for the three buttons and the classified price sticker.
  let warningWordIndex=0;const warningWords=T.ui.aviso.palabras;document.querySelectorAll(".chaos-button,.price-sticker").forEach(btn=>btn.addEventListener("click",()=>{document.body.classList.remove("screen-burst");void document.body.offsetWidth;document.body.classList.add("screen-burst");if(btn.classList.contains("chaos-button")){btn.classList.add("button-hit");setTimeout(()=>btn.classList.remove("button-hit"),850);}const word=warningWords[warningWordIndex%warningWords.length];warningWordIndex++;const warning=document.createElement("div");warning.className="mindset-warning";warning.innerHTML='<div>'+T.ui.aviso.codigo+'</div><strong>'+T.ui.aviso.titulo+'</strong><p>'+T.ui.aviso.texto+' '+word+'.</p><b>'+T.ui.aviso.solucion+'</b>';document.body.append(warning);setTimeout(()=>warning.remove(),2600);setTimeout(()=>document.body.classList.remove("screen-burst"),650);}));
 })();
+
+// Requested interface refinements.
