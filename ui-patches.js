@@ -1,4 +1,6 @@
 (() => {
+  window.ESKAPPAH_UNCLE_INSTAGRAM_URL = window.ESKAPPAH_UNCLE_INSTAGRAM_URL || "";
+  window.ESKAPPAH_FOUNDER_OFFER_URL = window.ESKAPPAH_FOUNDER_OFFER_URL || "";
   // Audio level and chapter-track behavior, applied before script.js constructs players.
   const NativeAudio = window.Audio;
   const volumeDescriptor = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, "volume");
@@ -17,7 +19,8 @@
           let next = Number(value);
           if (isGeneral) next = Math.min(1, next * 1.5);
           if (isFreedom) next = Math.min(1, next * 2);
-          if (isChapter && next < lastRequested) {
+          if (Number(value) === 0) next = 0;
+          if (isChapter && next < lastRequested && Number(value) !== 0) {
             const current = volumeDescriptor.get.call(audio);
             next = current <= .015 ? 0 : current * .32;
           }
@@ -62,6 +65,8 @@
               setTimeout(() => node.remove(), 400);
             }
           };
+          const arrivalSound = new NativeAudio("assets/sonido-tio.mp3");
+          arrivalSound.play().catch(() => {});
           node.querySelector('[data-uncle-action="story"]').addEventListener("click", () => {
             storyClicked = true;
             if (/^https:\/\//i.test(window.ESKAPPAH_UNCLE_INSTAGRAM_URL || "")) window.open(window.ESKAPPAH_UNCLE_INSTAGRAM_URL, "_blank", "noopener");
