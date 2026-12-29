@@ -933,3 +933,33 @@ main{max-width:1180px;margin:auto;padding:0 5vw}
 .uncle-notice-copy h3{margin:0 0 6px}
 .uncle-notice-copy p{margin:0}
 @media(max-width:520px){.founder-discount-offer{top:10px;right:10px;gap:5px}.founder-discount-copy{padding:10px 12px}.founder-discount-timer{font-size:12px;padding:7px}.uncle-notice-image{width:68px;height:68px;flex-basis:68px}}
+
+
+/* Isolated requested notification, offer, and intro controls. */
+.bigp-patched-toast{position:fixed;top:12px;left:50%;z-index:2147483647;width:min(680px,calc(100vw - 28px));min-height:76px;box-sizing:border-box;padding:15px 20px;border:1px solid #b5ff91;border-radius:17px;background:#39ff00;color:#071900;display:flex;flex-direction:column;justify-content:center;gap:8px;box-shadow:0 8px 30px #0008,0 0 20px #39ff0088;opacity:0;transform:translate(-50%,-140%);transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s ease;pointer-events:none}
+.bigp-patched-toast strong{font:800 13px/1.1 var(--sans);letter-spacing:.015em}
+.bigp-patched-toast span{font:600 14px/1.35 var(--sans);white-space:nowrap}
+.bigp-patched-toast-visible{opacity:1;transform:translate(-50%,0)}
+.bigp-patched-toast-exit{opacity:0;transform:translate(-50%,-140%)}
+@media(max-width:520px){.bigp-patched-toast span{white-space:normal}}
+.matrix-intro-skip{position:absolute;right:22px;bottom:22px;z-index:5;padding:12px 18px;border:1px solid #39ff00;background:#020502dd;color:#39ff00;font:700 13px var(--mono);letter-spacing:.08em;cursor:pointer;box-shadow:0 0 16px #39ff0088}
+.matrix-intro-skip:hover{background:#39ff00;color:#020502}
+.restricted-content-button{display:block;margin:12px auto 0;padding:16px 24px;border:1px solid #ff2638;background:#25050a;color:#ff4350;font:700 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;box-shadow:0 0 18px #ff263844}
+.restricted-content-button:hover{background:#ff2638;color:#080102}
+.restricted-content-button[hidden]{display:none!important}
+.restricted-content-explosion{animation:restricted-green-burst .85s cubic-bezier(.15,.8,.2,1) both}
+@keyframes restricted-green-burst{0%{opacity:0;transform:scale(.15);filter:brightness(4);box-shadow:0 0 0 0 #39ff00}45%{opacity:1;transform:scale(1.13);filter:brightness(2);box-shadow:0 0 0 26px #39ff0044,0 0 45px #39ff00}100%{opacity:1;transform:scale(1);filter:none;box-shadow:0 0 18px #ff263844}}
+.uncle-notice-main{display:flex;align-items:center;gap:16px;margin:8px 0 14px}
+.uncle-notice-image{width:92px;height:92px;flex:0 0 92px;aspect-ratio:1/1;object-fit:cover;border:1px solid #39ff14;background:#020502}
+.uncle-notice-copy{min-width:0}
+.uncle-notice-copy h3{margin:0 0 6px}
+.uncle-notice-copy p{margin:0}
+.founder-discount-offer{position:fixed;z-index:2147482000;top:18px;right:18px;display:flex;align-items:stretch;gap:8px;opacity:0;transform:scale(.2);transform-origin:top right;pointer-events:none}
+.founder-discount-visible{opacity:1;transform:scale(1);pointer-events:auto;animation:discount-purple-burst .7s cubic-bezier(.15,.8,.2,1) both}
+.founder-discount-copy{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:13px 17px;border:2px solid #d59aff;border-radius:22px;background:linear-gradient(135deg,#3b1269,#17052f);color:#fff;box-shadow:0 0 24px #a855f788,inset 0 0 20px #c084fc33;font-family:var(--mono)}
+.founder-discount-copy strong{font-size:17px;letter-spacing:.12em;color:#f0caff;text-shadow:0 0 12px #d946ef}
+.founder-discount-copy span{font-size:13px;color:#fff}
+.founder-discount-copy button{margin-top:5px;padding:7px 12px;border:1px solid #e9c5ff;border-radius:14px;background:#6b21a8;color:#fff;font:700 11px var(--mono);cursor:pointer}
+.founder-discount-timer{align-self:flex-start;padding:8px 10px;border:2px solid #ff4350;border-radius:12px;background:#35040a;color:#ff5964;font:800 15px var(--mono);box-shadow:0 0 15px #ff263866}
+@keyframes discount-purple-burst{0%{opacity:0;transform:scale(.12);filter:brightness(3)}45%{opacity:1;transform:scale(1.12);filter:brightness(1.8)}100%{opacity:1;transform:scale(1);filter:none}}
+@media(max-width:520px){.founder-discount-offer{top:10px;right:10px;gap:5px}.founder-discount-copy{padding:10px 12px}.founder-discount-timer{font-size:12px;padding:7px}.uncle-notice-image{width:68px;height:68px;flex-basis:68px}}
