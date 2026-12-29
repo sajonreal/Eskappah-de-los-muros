@@ -142,7 +142,7 @@
   toast.className="matrix-login-toast-live";
   toast.innerHTML='<div class="matrix-toast-sender">Big P</div><div class="matrix-toast-message">Pero no se supone q quieres salir de la matrix??</div>';
   Object.assign(toast.style,{
-   position:"fixed",top:"50%",left:"50%",zIndex:"2147483647",
+   position:"fixed",top:"12px",left:"50%",zIndex:"2147483647",
    display:"flex",visibility:"visible",opacity:"0",transform:"translate(-50%,-140%)",
    width:"min(680px,calc(100vw - 28px))",minHeight:"76px",boxSizing:"border-box",
    padding:"15px 18px 17px",border:"1px solid #b5ff91",borderRadius:"17px",
@@ -152,7 +152,7 @@
    pointerEvents:"none"
   });
   document.body.append(toast);
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{toast.style.opacity="1";toast.style.transform="translate(-50%,-50%)";}));
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{toast.style.opacity="1";toast.style.transform="translate(-50%,0)";}));
   setTimeout(()=>{toast.style.opacity="0";toast.style.transform="translate(-50%,-140%)";setTimeout(()=>toast.remove(),360);},4000);
  }
  const loginEnterButton=document.getElementById("login-enter");
@@ -216,6 +216,7 @@
   const current=[...document.querySelectorAll("#page .screen")].find(el=>{const r=el.getBoundingClientRect();return r.top<=center&&r.bottom>center;});
   if(!current)return -1;
   const index=Number(current.dataset.index);
+  if(index===4)return -1;
   if(index===7)return 1;
   if(index===8)return 2;
   if(index<=6&&!musicPlayers[0].ended)return 0;
@@ -227,7 +228,9 @@
   const next=target>=0?musicPlayers[target]:null;
   if(old)fadeAudioVolume(old,0,2600);
   if(next){
-   if(target!==0){
+   if(target===0){
+    if(next.paused&&!next.ended){next.volume=0;next.play().then(()=>fadeAudioVolume(next,.22,900)).catch(()=>{});}
+   }else{
     next.pause();next.currentTime=0;next.volume=0;next.dataset.fadingOut="";
     next.play().then(()=>fadeAudioVolume(next,.22,3000)).catch(()=>{});
    }
@@ -238,97 +241,102 @@
   }
  }
  window.addEventListener("scroll",()=>{if(musicStarted&&!founderCeremonyAudioActive)fadeMusicTo(trackForScroll());},{passive:true});
- // Four-routes videos: distribute clips through both outer gutters without covering the text.
- const routeVideoCues=[
-  {file:"video1.mp4",at:4,side:"left"},
-  {file:"video8.mp4",at:5,side:"right"},
-  {file:"video3.mp4",remaining:73,side:"left"},
-  {file:"video5.mp4",remaining:73,side:"right"},
-  {file:"video7.mp4",at:57,side:"left"},
-  {file:"video2.mp4",remaining:29,side:"left"},
-  {file:"video6.mp4",remaining:29,side:"right"},
-  {file:"video4.mp4",remaining:19,side:"right"}
- ];
- const routeVideoLayer=document.createElement("div");
- routeVideoLayer.className="route-video-layer";
- routeVideoLayer.setAttribute("aria-hidden","true");
+ // One-shot music for section 04: pause on exit and resume at the same timestamp on return.
+ const freedomAudio=new Audio("assets/fondo-libertad.mp3");
+ freedomAudio.preload="auto";freedomAudio.loop=false;freedomAudio.volume=.22;
+ const freedomAudioScreen=document.querySelector('.screen[data-index="04"]');
+ let freedomAudioInside=false;
+ const freedomAudioObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(entry.isIntersecting&&!freedomAudioInside){
+    freedomAudioInside=true;
+    const general=musicPlayers[0],fade=audioFadeTimers.get(general);
+    if(fade)clearInterval(fade);
+    audioFadeTimers.delete(general);general.pause();general.volume=0;
+    if(activeMusic===0)activeMusic=-1;
+    if(!freedomAudio.ended)freedomAudio.play().catch(()=>{});
+   }else if(!entry.isIntersecting&&freedomAudioInside){
+    freedomAudioInside=false;freedomAudio.pause();
+    const current=trackForScroll();
+    if(current===0&&!musicPlayers[0].ended)fadeMusicTo(0);
+   }
+  });
+ },{threshold:.12});
+ if(freedomAudioScreen)freedomAudioObserver.observe(freedomAudioScreen);
+
+ // Four-routes edits: only the eight designated files, two at a time, shuffled with a five-video cooldown.
+ const routeScreen=document.querySelector('.screen[data-index="08"]');
+ const routeVideoFiles=["video1.mp4","video2.mp4","video3.mp4","video4.mp4","video5.mp4","video6.mp4","video7.mp4","video8.mp4"];
+ const routeVideoLayer=document.createElement("div");routeVideoLayer.className="route-video-layer";routeVideoLayer.setAttribute("aria-hidden","true");
  const routeRails={left:document.createElement("div"),right:document.createElement("div")};
  Object.entries(routeRails).forEach(([side,rail])=>{rail.className="route-video-rail route-video-rail-"+side;routeVideoLayer.append(rail);});
  document.body.append(routeVideoLayer);
- let routeVideoPreviousTime=-1;
- const routeVideoFired=new Set();
- function routeVideoMaxWidth(){
-  const outer=(window.innerWidth-Math.min(1180,window.innerWidth*.9))/2;
-  return Math.max(72,Math.min(280,outer+window.innerWidth*.05-26));
+ let routeVideosActive=false,routeStartTimer=null;
+ const routeRecentVideos=[],routeNextTimers={left:null,right:null};
+ const routeLastVertical={left:-1,right:-1};
+ function chooseRouteVideo(){
+  let candidates=routeVideoFiles.filter(file=>!routeRecentVideos.slice(-5).includes(file));
+  if(!candidates.length)candidates=routeVideoFiles.filter(file=>file!==routeRecentVideos[routeRecentVideos.length-1]);
+  const file=candidates[Math.floor(Math.random()*candidates.length)];
+  routeRecentVideos.push(file);if(routeRecentVideos.length>12)routeRecentVideos.shift();
+  return file;
  }
- function routeVideoChooseSide(preferred){
-  const left=routeRails.left.children.length,right=routeRails.right.children.length;
-  if(left<right)return "left";
-  if(right<left)return "right";
-  return preferred;
+ function routeGutterWidth(){
+  const contentStart=Math.max(0,(window.innerWidth-Math.min(1180,window.innerWidth))/2)+window.innerWidth*.05;
+  return Math.max(0,contentStart);
  }
- function routeVideoPlace(slot,side,width,height){
-  const rail=routeRails[side];
-  const padding=12,gap=15;
-  const maxLeft=Math.max(padding,routeVideoMaxWidth()-width-padding);
-  const maxTop=Math.max(padding,window.innerHeight-height-padding);
-  let chosen=null;
-  for(let attempt=0;attempt<42;attempt++){
-   const left=padding+Math.random()*maxLeft;
-   const top=padding+Math.random()*maxTop;
-   const candidate={left,top,right:left+width,bottom:top+height};
-   const overlaps=[...rail.children].filter(other=>other!==slot).some(other=>{
-    const r={left:parseFloat(other.style.left)||0,top:parseFloat(other.style.top)||0,width:parseFloat(other.style.width)||0,height:parseFloat(other.style.height)||0};
-    return candidate.left<r.left+r.width+gap&&candidate.right>r.left-gap&&candidate.top<r.top+r.height+gap&&candidate.bottom>r.top-gap;
-   });
-   if(!overlaps){chosen=candidate;break;}
+ function positionRouteVideo(slot,side,video){
+  const gutter=routeGutterWidth(),maxWidth=Math.max(1,Math.min(230,gutter-22));
+  if(!video.videoWidth||!video.videoHeight)return;
+  const ratio=video.videoWidth/video.videoHeight;
+  const maxHeight=Math.min(window.innerHeight*.32,300);
+  const width=Math.min(maxWidth,maxHeight*ratio),height=width/ratio;
+  const maxTop=Math.max(12,window.innerHeight-height-12);
+  let top=12+Math.random()*Math.max(0,maxTop-12);
+  if(Math.abs(top-routeLastVertical[side])<Math.min(height*.8,120)){
+   const alternate=routeLastVertical[side]>window.innerHeight/2?12:maxTop;
+   top=Math.max(12,Math.min(maxTop,alternate+(Math.random()-.5)*60));
   }
-  if(!chosen)chosen={left:padding+Math.random()*maxLeft,top:padding+Math.random()*maxTop};
-  slot.style.left=chosen.left+"px";slot.style.top=chosen.top+"px";
-  slot.style.width=width+"px";slot.style.height=height+"px";
+  routeLastVertical[side]=top;
+  slot.style.width=width+"px";slot.style.height=height+"px";slot.style.left=((gutter-width)/2)+"px";slot.style.top=top+"px";
  }
- function repositionRouteVideos(side){
-  const rail=routeRails[side],slots=[...rail.querySelectorAll(".route-video-slot")];
-  const maxW=routeVideoMaxWidth();
-  const maxH=Math.min(window.innerHeight*.29,Math.max(90,(window.innerHeight*.86-12*Math.max(0,slots.length-1))/Math.max(1,slots.length)));
-  slots.forEach(slot=>{
-   const video=slot.querySelector("video");
-   if(!video||!video.videoWidth||!video.videoHeight)return;
-   const ratio=video.videoWidth/video.videoHeight;
-   const width=Math.max(1,Math.min(maxW,maxH*ratio));
-   const height=width/ratio;
-   routeVideoPlace(slot,side,width,height);
-  });
+ function scheduleRouteVideo(side){
+  if(!routeVideosActive||routeNextTimers[side])return;
+  routeNextTimers[side]=setTimeout(()=>{routeNextTimers[side]=null;spawnRouteVideo(side);},5000);
  }
- function spawnRouteVideo(cue){
-  const side=routeVideoChooseSide(cue.side);
+ function spawnRouteVideo(side){
+  if(!routeVideosActive||routeRails[side].querySelector(".route-video-slot"))return;
   const slot=document.createElement("div");slot.className="route-video-slot";
-  const video=document.createElement("video");
-  video.src="assets/"+cue.file;
-  video.muted=true;video.defaultMuted=true;video.autoplay=true;video.playsInline=true;video.preload="auto";
-  const cleanup=()=>{slot.remove();repositionRouteVideos(side);};
-  video.addEventListener("loadedmetadata",()=>repositionRouteVideos(side),{once:true});
-  video.addEventListener("ended",cleanup,{once:true});
-  video.addEventListener("error",cleanup,{once:true});
+  const video=document.createElement("video");video.src="assets/"+chooseRouteVideo();video.muted=true;video.defaultMuted=true;video.autoplay=true;video.playsInline=true;video.preload="auto";
+  const cleanup=()=>{
+   if(!slot.isConnected)return;
+   video.pause();slot.remove();
+   if(routeVideosActive)scheduleRouteVideo(side);
+  };
+  video.addEventListener("loadedmetadata",()=>positionRouteVideo(slot,side,video),{once:true});
+  video.addEventListener("ended",cleanup,{once:true});video.addEventListener("error",cleanup,{once:true});
   slot.append(video);routeRails[side].append(slot);
   video.play().catch(()=>{});
  }
- function checkRouteVideoCues(){
-  const audio=musicPlayers[2];
-  if(!audio||!Number.isFinite(audio.duration)||audio.duration<=0)return;
-  const now=audio.currentTime;
-  if(routeVideoPreviousTime>now+.5)routeVideoFired.clear();
-  routeVideoPreviousTime=now;
-  const remaining=audio.duration-now;
-  routeVideoCues.forEach((cue,index)=>{
-   const reached=cue.at!==undefined?now>=cue.at:remaining<=cue.remaining;
-   if(reached&&!routeVideoFired.has(index)){routeVideoFired.add(index);spawnRouteVideo(cue);}
-  });
+ function startRouteVideos(){
+  if(!routeVideosActive)return;
+  spawnRouteVideo("left");spawnRouteVideo("right");
  }
- musicPlayers[2].addEventListener("timeupdate",checkRouteVideoCues);
- musicPlayers[2].addEventListener("seeked",checkRouteVideoCues);
- window.addEventListener("resize",()=>{repositionRouteVideos("left");repositionRouteVideos("right");},{passive:true});
-
+ function stopRouteVideos(){
+  routeVideosActive=false;clearTimeout(routeStartTimer);routeStartTimer=null;
+  Object.keys(routeNextTimers).forEach(side=>{clearTimeout(routeNextTimers[side]);routeNextTimers[side]=null;});
+  Object.values(routeRails).forEach(rail=>rail.querySelectorAll(".route-video-slot").forEach(slot=>{const video=slot.querySelector("video");if(video)video.pause();slot.remove();}));
+  const routeMusic=musicPlayers[2],fade=audioFadeTimers.get(routeMusic);
+  if(fade)clearInterval(fade);audioFadeTimers.delete(routeMusic);routeMusic.pause();routeMusic.volume=0;
+ }
+ const routeObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(entry.isIntersecting&&!routeVideosActive){
+    routeVideosActive=true;routeStartTimer=setTimeout(startRouteVideos,5000);
+   }else if(!entry.isIntersecting&&routeVideosActive)stopRouteVideos();
+  });
+ },{threshold:.12});
+ if(routeScreen)routeObserver.observe(routeScreen);
  // Numbered image placeholders can be replaced simply by adding the corresponding assets later.
  // Main background rain: brighter phosphor green and deliberately slow falling columns.
  function rain(canvas){
@@ -423,6 +431,7 @@
  const introScreen=document.querySelector('.screen[data-index="03"]');
  const freedomScreen=document.querySelector('.screen[data-index="04"]');
  let dogAds=[],dogAdActive=false,dogAdShown=false;
+ const dogNoticeSound=new Audio("assets/sonido-perro.mp3");dogNoticeSound.preload="auto";
  function dogAdMarkup(){return '<button class="dog-ad-close" type="button" aria-label="'+T.ui.perro.cerrar+'">×</button><div class="dog-ad-content"><img class="dog-ad-photo" src="assets/imagen-perro.jpg" alt="'+T.ui.perro.alt+'"><div class="dog-ad-copy"><span class="dog-ad-kicker">'+T.ui.perro.codigo+'</span><h3>'+T.ui.perro.titulo+'</h3><p>'+T.ui.perro.texto+'</p><div class="dog-ad-donations"><button type="button" data-donation="50">'+T.ui.perro.cantidades[0]+'</button><button type="button" data-donation="100">'+T.ui.perro.cantidades[1]+'</button><button type="button" data-donation="500">'+T.ui.perro.cantidades[2]+'</button></div><small class="dog-ad-note">'+T.ui.perro.nota+'</small><div class="dog-ad-status" aria-live="polite"></div></div></div>';}
  function placeDogAd(ad,randomPosition){
   ad.classList.remove("dog-ad-visible","dog-ad-exit","dog-ad-floating");
@@ -436,6 +445,7 @@
  function createDogAd(randomPosition){
   if(!dogAdActive)return;
   const ad=document.createElement("aside");ad.className="dog-ad";ad.setAttribute("aria-label",T.ui.perro.aria);ad.innerHTML=dogAdMarkup();document.body.append(ad);dogAds.push(ad);
+  dogNoticeSound.currentTime=0;dogNoticeSound.play().catch(()=>{});
   ad.querySelector(".dog-ad-close").addEventListener("click",()=>createDogAd(true));
   ad.querySelectorAll("[data-donation]").forEach(button=>button.addEventListener("click",()=>{ad.querySelector(".dog-ad-status").textContent=T.ui.perro.error;}));
 
@@ -456,10 +466,38 @@
  
 // Population estimate counter: an illustrative rise of about two people per second.
  let count=Number(T.contador.inicial);const counter=$("#minion-counter");counter.textContent=count.toLocaleString("es-ES");setInterval(()=>{count+=Number(T.contador.velocidad||2);counter.textContent=count.toLocaleString("es-ES");},1000);
+ 
+ // One-time top notification in section 06.
+ const counterNoticeScreen=document.querySelector('.screen[data-index="06"]');
+ const uncleNoticeSound=new Audio("assets/sonido-tio.mp3");uncleNoticeSound.preload="auto";
+ const uncleInstagramUrl=""; // Pega aquí el enlace del reel de Instagram.
+ let uncleNoticeShown=false;
+ function showUncleNotice(){
+  if(uncleNoticeShown)return;uncleNoticeShown=true;
+  const notice=document.createElement("aside");notice.className="uncle-notice";
+  notice.innerHTML='<div class="uncle-notice-kicker">AVISO FAMILIAR // ARCHIVO 006</div><h3>UNA HISTORIA QUE MERECE SER ESCUCHADA</h3><p>Mi tío está un poco tocado últimamente, pero tiene una historia que merece ser escuchada.</p><div class="uncle-notice-actions"><button type="button" data-uncle-action="story">quiero escuchar su historia</button><button type="button" data-uncle-action="sound">damn son, where you find this?</button></div>';
+  document.body.append(notice);
+  let storyClicked=false,soundClicked=false;
+  const finishIfReady=()=>{if(storyClicked&&soundClicked){notice.classList.remove("uncle-notice-visible");notice.classList.add("uncle-notice-exit");setTimeout(()=>notice.remove(),400);}};
+  notice.querySelector('[data-uncle-action="story"]').addEventListener("click",()=>{
+   storyClicked=true;
+   if(/^https:\/\//i.test(uncleInstagramUrl))window.open(uncleInstagramUrl,"_blank","noopener");
+   finishIfReady();
+  });
+  notice.querySelector('[data-uncle-action="sound"]').addEventListener("click",()=>{
+   soundClicked=true;uncleNoticeSound.currentTime=0;uncleNoticeSound.play().catch(()=>{});
+   finishIfReady();
+  });
+  requestAnimationFrame(()=>notice.classList.add("uncle-notice-visible"));
+ }
+ if(counterNoticeScreen){
+  const counterNoticeObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)showUncleNotice();}),{threshold:.15});
+  counterNoticeObserver.observe(counterNoticeScreen);
+ }
  // Occasional pop-ups restricted to the outer page margins.
  const phrases=T.ui.alertas.margenes;
- function spawnAlert(){if([...document.querySelectorAll(".founder-screen")].some(section=>{const r=section.getBoundingClientRect();return r.bottom>0&&r.top<window.innerHeight;}))return;const el=document.createElement("div");el.className="floating-alert";el.textContent=phrases[Math.floor(Math.random()*phrases.length)];const outerMargin=Math.max(0,(window.innerWidth-Math.min(1180,window.innerWidth*.9))/2);const gutterWidth=Math.max(100,outerMargin+window.innerWidth*.05-22);const left=Math.random()<.5;el.style.maxWidth=Math.min(270,gutterWidth-12)+"px";el.style.left=left?"10px":"auto";el.style.right=left?"auto":"10px";el.style.top=(10+Math.random()*76)+"vh";el.style.setProperty("--tilt",(Math.random()*10-5)+"deg");const words=el.textContent.trim().split(/\s+/).length;const duration=words>4?7600:4300;el.style.animationDuration=duration+"ms";document.body.append(el);setTimeout(()=>el.remove(),duration);}
- const alertTimer=setInterval(spawnAlert,4200+Math.random()*2600);setTimeout(spawnAlert,4500);
+ function spawnAlert(){if([...document.querySelectorAll(".founder-screen")].some(section=>{const r=section.getBoundingClientRect();return r.bottom>0&&r.top<window.innerHeight;})||(routeScreen&&(()=>{const r=routeScreen.getBoundingClientRect();return r.bottom>0&&r.top<window.innerHeight;})()))return;const el=document.createElement("div");el.className="floating-alert";el.textContent=phrases[Math.floor(Math.random()*phrases.length)];const contentStart=Math.max(0,(window.innerWidth-Math.min(1180,window.innerWidth))/2)+window.innerWidth*.05;const gutterWidth=Math.max(1,contentStart);const left=Math.random()<.5;el.style.maxWidth=Math.max(1,Math.min(270,gutterWidth-12))+"px";el.style.left=left?(gutterWidth/2)+"px":"auto";el.style.right=left?"auto":(gutterWidth/2)+"px";el.style.top=(10+Math.random()*76)+"vh";const tilt=(Math.random()*10-5);el.style.setProperty("--tilt",tilt+"deg");el.style.transform="translateX("+(left?"-50%":"50%")+") rotate("+tilt+"deg)";const words=el.textContent.trim().split(/\s+/).length;const duration=words>4?7600:4300;el.style.animationDuration=duration+"ms";document.body.append(el);setTimeout(()=>el.remove(),duration);}
+ const alertTimer=setInterval(spawnAlert,8500+Math.random()*4500);setTimeout(spawnAlert,9000);
  // Founder ceremony audio: duck the page soundtrack and play the optional uploaded ceremony track.
  const ceremonyAudio=new Audio("assets/animacion-cofundadores.mp3");ceremonyAudio.loop=false;ceremonyAudio.preload="auto";ceremonyAudio.volume=0;let founderCeremonyAudioActive=false;
  function beginFounderCeremonyAudio(){
