@@ -1,6 +1,6 @@
 (() => {
-  window.ESKAPPAH_UNCLE_INSTAGRAM_URL = window.ESKAPPAH_UNCLE_INSTAGRAM_URL || ""; // Pega aquí la URL completa de Instagram.
-  window.ESKAPPAH_FOUNDER_OFFER_URL = window.ESKAPPAH_FOUNDER_OFFER_URL || ""; // Pega aquí la URL completa de la oferta.
+  window.ESKAPPAH_UNCLE_INSTAGRAM_URL = "https://www.instagram.com/reel/Dhb57uXxMbl/?evlk=MTBhZjBybmwxMG81bw=="; // Pega aquí la URL completa de Instagram.
+  window.ESKAPPAH_FOUNDER_OFFER_URL = ""; // Enlace pendiente: no se configura un destino de contenido adulto para esta cuenta. // Pega aquí la URL completa de la oferta.
   // Audio level and chapter-track behavior, applied before script.js constructs players.
   const NativeAudio = window.Audio;
   const volumeDescriptor = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, "volume");
@@ -17,7 +17,7 @@
         get() { const current = volumeDescriptor.get.call(audio); return isGeneral ? current / 1.5 : current; },
         set(value) {
           let next = Number(value);
-          if (isGeneral) next = Math.min(1, next * 1.5);
+          if (isGeneral) next = Math.min(1, next * 1.7);
           if (isFreedom) next = Math.min(1, next * 3);
           if (Number(value) === 0) next = 0;
           if (isChapter && next < lastRequested && Number(value) !== 0) {
