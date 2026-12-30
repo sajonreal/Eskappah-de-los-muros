@@ -223,7 +223,7 @@
   return -1;
  }
  function fadeMusicTo(target){
-  if(!musicStarted||(target===activeMusic&&target<=0))return;
+  if(!musicStarted||target===activeMusic)return;
   const old=activeMusic>=0?musicPlayers[activeMusic]:null;
   const next=target>=0?musicPlayers[target]:null;
   if(old)fadeAudioVolume(old,0,2600);
@@ -553,7 +553,7 @@
   const token=++founderTrackTransition,audio=founderTracks[index];
   [freedomAudio,...musicPlayers].forEach(track=>{const timer=audioFadeTimers.get(track);if(timer)clearInterval(timer);audioFadeTimers.delete(track);track.pause();track.volume=0;});
   activeMusic=-1;
-  audio.pause();audio.currentTime=0;audio.volume=0;
+  audio.pause();audio.currentTime=0;audio.volume=0;audio.dataset.fadingOut="";
   activeFounderTrack=index;
   audio.play().then(()=>{if(token===founderTrackTransition&&activeFounderTrack===index)fadeAudioVolume(audio,.22,1800);}).catch(()=>{});
  }
