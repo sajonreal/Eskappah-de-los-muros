@@ -31,7 +31,7 @@
    const says=i===0?T.ui.fundadores.acho:i===1?T.ui.fundadores.mateoDijo:p.nombre+" "+T.ui.fundadores.dice;
    const rizzlerButton=i===2?'<button class="rizzler-reveal-button" type="button">'+T.ui.fundadores.botonArte+'</button>':"";
    const challengeButton=i===2?'<button class="rizzler-challenge-button" type="button">'+T.ui.fundadores.retar+'</button>':"";
-   const presentation='<div class="founder-presentation"><p><b>'+T.ui.fundadores.historia+'</b><br>'+p.perspectiva+'</p><p class="founder-method">'+p.metodo+'</p></div>';
+   const presentation='<div class="founder-presentation"><p><b>'+T.ui.fundadores.historia+'</b><br>'+(p.historia||"")+'</p><p class="founder-method">'+p.metodo+'</p></div>';
    const aside=i===0?'<span class="founder-aside">'+T.ui.fundadores.quien+'</span>':i===2?'<span class="founder-aside">'+T.ui.fundadores.picaro+'</span>':i===3?'<span class="founder-aside">'+T.ui.fundadores.iluminado+'</span>':"";
    html+=section("0"+(9+i),'<div class="founder-entry" data-founder="'+i+'"><div class="founder-light" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="founder-shadow" aria-hidden="true"><img src="assets/sombra-cofundador-'+(i+1)+'.png" alt=""></div><div class="founder-content"><div class="founder-grid">'+imageSlot(9+i,p.nombre+" // RETRATO OFICIAL",rizzlerButton,true)+'<div class="founder-speech"><div class="founder-name-line"><h2 class="section-title">'+p.nombre+'</h2>'+aside+'</div><div class="founder-role">'+p.rango+'</div>'+presentation+'<h3 class="founder-says">'+says+'</h3><p class="founder-custom-speech">'+(p.dice||"")+'</p>'+challengeButton+'</div></div></div></div>','founder-screen" data-founder="'+i);
  });
@@ -55,9 +55,11 @@
   "ESKAPPAH // FIN DE TRANSMISIÓN"
  ];
  const selfDestructButton=$("#self-destruct-button");
+ const selfDestructMusic=new Audio("assets/fondo-autodestruccion.mp3");selfDestructMusic.preload="auto";selfDestructMusic.loop=true;selfDestructMusic.volume=0;
  selfDestructButton.addEventListener("click",()=>{
   if(document.querySelector(".self-destruct-overlay"))return;
   const overlay=document.createElement("div");overlay.className="self-destruct-overlay";
+  selfDestructMusic.currentTime=0;selfDestructMusic.volume=0;selfDestructMusic.play().then(()=>fadeAudioVolume(selfDestructMusic,.24,2200)).catch(()=>{});
   const crawl=document.createElement("div");crawl.className="self-destruct-credits";
   crawl.innerHTML=finalCredits.map(line=>'<p>'+line+'</p>').join("");
   overlay.append(crawl);document.body.append(overlay);
@@ -555,7 +557,7 @@
   activeMusic=-1;
   audio.pause();audio.currentTime=0;audio.volume=0;audio.dataset.fadingOut="";
   activeFounderTrack=index;
-  audio.play().then(()=>{if(token===founderTrackTransition&&activeFounderTrack===index)fadeAudioVolume(audio,.22,1800);}).catch(()=>{});
+  setTimeout(()=>{if(token!==founderTrackTransition||activeFounderTrack!==index)return;audio.play().then(()=>{if(token===founderTrackTransition&&activeFounderTrack===index)fadeAudioVolume(audio,.22,1800);}).catch(()=>{});},3000);
  }
  const founderTrackObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
   const index=Number(entry.target.dataset.founder);
