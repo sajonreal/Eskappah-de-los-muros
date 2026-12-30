@@ -138,7 +138,7 @@ window.ESKAPPAH_TEXTOS = {
     "picaro": "(PÍCARO)",
     "iluminado": "(ILUMINADO)"
   },
-  "tio": {"codigo":"AVISO DE VOLUNTARIADO // ARCHIVO 006","titulo":"UNA HISTORIA QUE MERECE SER ESCUCHADA","texto":"Mi tío está un poco tocado últimamente, escucale hoy porque a lo mejor mañana no podrás.","botonHistoria":"quiero escuchar su historia","botonSonido":"damn son, where you find this?"},
+  "tio": {"codigo":"AVISO DE VOLUNTARIADO // ARCHIVO 006","titulo":"UNA HISTORIA QUE MERECE SER ESCUCHADA","texto":"Mi tío está un poco tocado últimamente, escúchale hoy porque a lo mejor mañana no podrás.","botonHistoria":"quiero escuchar su historia","botonSonido":"damn son, where you find this?"},
   "perro": {
     "aria": "Anuncio: salva a este perro",
     "cerrar": "Crear otro anuncio",
