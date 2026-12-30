@@ -128,8 +128,7 @@ window.ESKAPPAH_TEXTOS = {
   "fundadores": {
     "etiqueta": "COFUNDADOR",
     "presentacion": "PRESENTACIÓN OFICIAL",
-    "partida": "PUNTO DE PARTIDA",
-    "recorrido": "EL RECORRIDO",
+    "historia": "HISTORIA",
     "acho": "ACHO ESCUCHA:",
     "mateoDijo": "MATEO O ALGO DIJO:",
     "dice": "DICE:",
