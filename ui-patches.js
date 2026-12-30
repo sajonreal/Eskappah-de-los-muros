@@ -1,6 +1,6 @@
 (() => {
   window.ESKAPPAH_UNCLE_INSTAGRAM_URL = "https://www.instagram.com/reel/Dhb57uXxMbl/?evlk=MTBhZjBybmwxMG81bw=="; // Pega aquí la URL completa de Instagram.
-  window.ESKAPPAH_FOUNDER_OFFER_URL = ""; // Enlace pendiente: no se configura un destino de contenido adulto para esta cuenta. // Pega aquí la URL completa de la oferta.
+  window.ESKAPPAH_FOUNDER_OFFER_URL = "https://www.hentai.com"; // Enlace pendiente: no se configura un destino de contenido adulto para esta cuenta. // Pega aquí la URL completa de la oferta.
   // Audio level and chapter-track behavior, applied before script.js constructs players.
   const NativeAudio = window.Audio;
   const volumeDescriptor = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, "volume");
