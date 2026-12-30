@@ -31,9 +31,9 @@
    const says=i===0?T.ui.fundadores.acho:i===1?T.ui.fundadores.mateoDijo:p.nombre+" "+T.ui.fundadores.dice;
    const rizzlerButton=i===2?'<button class="rizzler-reveal-button" type="button">'+T.ui.fundadores.botonArte+'</button>':"";
    const challengeButton=i===2?'<button class="rizzler-challenge-button" type="button">'+T.ui.fundadores.retar+'</button>':"";
-   const presentation='<div class="founder-presentation"><p><b>'+T.ui.fundadores.partida+'</b><br>'+p.origen+'</p><p><b>'+T.ui.fundadores.recorrido+'</b><br>'+p.perspectiva+'</p><p class="founder-method">'+p.metodo+'</p></div>';
+   const presentation='<div class="founder-presentation"><p><b>'+T.ui.fundadores.historia+'</b><br>'+p.perspectiva+'</p><p class="founder-method">'+p.metodo+'</p></div>';
    const aside=i===0?'<span class="founder-aside">'+T.ui.fundadores.quien+'</span>':i===2?'<span class="founder-aside">'+T.ui.fundadores.picaro+'</span>':i===3?'<span class="founder-aside">'+T.ui.fundadores.iluminado+'</span>':"";
-   html+=section("0"+(9+i),'<div class="founder-entry" data-founder="'+i+'"><div class="founder-light" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="founder-shadow" aria-hidden="true"><img src="assets/sombra-cofundador-'+(i+1)+'.png" alt=""></div><div class="founder-content"><div class="founder-grid">'+imageSlot(9+i,p.nombre+" // RETRATO OFICIAL",rizzlerButton,true)+'<div class="founder-speech"><div class="founder-name-line"><h2 class="section-title">'+p.nombre+'</h2>'+aside+'</div><div class="founder-role">'+p.rango+'</div>'+presentation+challengeButton+'<h3 class="founder-says">'+says+'</h3><p class="founder-custom-speech">'+(p.dice||"")+'</p></div></div></div></div>','founder-screen" data-founder="'+i);
+   html+=section("0"+(9+i),'<div class="founder-entry" data-founder="'+i+'"><div class="founder-light" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="founder-shadow" aria-hidden="true"><img src="assets/sombra-cofundador-'+(i+1)+'.png" alt=""></div><div class="founder-content"><div class="founder-grid">'+imageSlot(9+i,p.nombre+" // RETRATO OFICIAL",rizzlerButton,true)+'<div class="founder-speech"><div class="founder-name-line"><h2 class="section-title">'+p.nombre+'</h2>'+aside+'</div><div class="founder-role">'+p.rango+'</div>'+presentation+'<h3 class="founder-says">'+says+'</h3><p class="founder-custom-speech">'+(p.dice||"")+'</p>'+challengeButton+'</div></div></div></div>','founder-screen" data-founder="'+i);
  });
  html+=section("13",'<div class="section-no">13 // REGISTRO FINAL</div><h2 class="section-title">El producto definitivo</h2><p class="section-copy">se te ha concedido permiso para abrir tu método de escape (el regalo vaya)</p><div class="definitive-product-frame"><img id="definitive-product-image" src="assets/producto-definitivo.jpg" alt="El producto definitivo" loading="lazy"><video id="exclusive-content-video" playsinline preload="metadata" hidden><source src="assets/contenido-exclusivo.mp4" type="video/mp4"></video><div class="product-placeholder-note">IMAGEN PENDIENTE // assets/producto-definitivo.jpg</div></div><button class="exclusive-content-button" id="exclusive-content-button" type="button">visionar contenido exclusivo</button>',"definitive-product-screen");
  html+=section("14",'<div class="section-no">14 // ÚLTIMA TRANSMISIÓN</div><h2 class="section-title">PROTOCOLO DE AUTODESTRUCCIÓN</h2><p class="section-copy">La señal se cerrará cuando termine el último registro.</p><button class="self-destruct-button" id="self-destruct-button" type="button">autodestruir página web</button>',"self-destruct-screen");
@@ -175,7 +175,7 @@
      fadeAudioVolume(audio,0,Math.max(100,remaining*1000));
     }
    });
-   audio.addEventListener("ended",()=>{audio.pause();audio.currentTime=0;if(activeMusic===0)activeMusic=-1;},{once:false});
+   audio.addEventListener("ended",()=>{audio.pause();audio.currentTime=0;audio.dataset.fadingOut="";if(activeMusic===0){setTimeout(()=>{if(activeMusic!==0)return;audio.volume=0;audio.play().then(()=>fadeAudioVolume(audio,.22,3000)).catch(()=>{});},1800);}},{once:false});
   }else{
    audio.addEventListener("timeupdate",()=>{
     if(!Number.isFinite(audio.duration)||audio.duration<=0)return;
@@ -223,7 +223,7 @@
   return -1;
  }
  function fadeMusicTo(target){
-  if(!musicStarted||target===activeMusic)return;
+  if(!musicStarted||(target===activeMusic&&target<=0))return;
   const old=activeMusic>=0?musicPlayers[activeMusic]:null;
   const next=target>=0?musicPlayers[target]:null;
   if(old)fadeAudioVolume(old,0,2600);
@@ -254,9 +254,9 @@
     if(fade)clearInterval(fade);
     audioFadeTimers.delete(general);general.pause();general.volume=0;
     if(activeMusic===0)activeMusic=-1;
-    if(!freedomAudio.ended)freedomAudio.play().catch(()=>{});
+    freedomAudio.pause();freedomAudio.currentTime=0;freedomAudio.volume=0;freedomAudio.play().then(()=>fadeAudioVolume(freedomAudio,.22,1800)).catch(()=>{});
    }else if(!entry.isIntersecting&&freedomAudioInside){
-    freedomAudioInside=false;freedomAudio.pause();
+    freedomAudioInside=false;fadeAudioVolume(freedomAudio,0,550);setTimeout(()=>{if(!freedomAudioInside){freedomAudio.pause();freedomAudio.currentTime=0;}},600);
     const current=trackForScroll();
     if(current===0&&!musicPlayers[0].ended)fadeMusicTo(0);
    }
@@ -521,6 +521,50 @@
  // Founder ceremony: lights, silhouette and audio sequence.
  const founderObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting&&!e.target.dataset.revealed){e.target.dataset.revealed="1";const section=e.target;section.scrollIntoView({behavior:"smooth",block:"center"});const founderIndex=Number(section.dataset.founder);const stage=document.createElement("div");stage.className="founder-ceremony";stage.innerHTML='<div class="ceiling-beams">'+Array(8).fill("<i></i>").join("")+'</div><div class="ceremony-silhouette"><img src="assets/sombra-cofundador-'+(founderIndex+1)+'.png" alt=""></div>';document.body.append(stage);beginFounderCeremonyAudio();document.body.classList.add("founder-blackout");section.classList.add("founder-charging");setTimeout(()=>stage.classList.add("lights-sequence"),250);setTimeout(()=>stage.classList.add("beams-bright"),1750);setTimeout(()=>stage.classList.add("silhouette-on"),2850);setTimeout(()=>{stage.classList.add("ceremony-out");document.body.classList.remove("founder-blackout");section.classList.remove("founder-charging");section.classList.add("founder-arrival");},4550);setTimeout(()=>{section.classList.add("founder-settled");stage.remove();endFounderCeremonyAudio();},6000);}}),{threshold:.01,rootMargin:"0px 0px -10% 0px"});
  document.querySelectorAll(".founder-screen").forEach(el=>founderObserver.observe(el));
+ // Individual founder soundtracks: each founder restarts their own looping track on entry.
+ const founderTracks=["assets/fondo-cofundador-yo.mp3","assets/fondo-cofundador-mateo.mp3","assets/fondo-cofundador-rizzler.mp3","assets/fondo-cofundador-jandro.mp3"].map(src=>{
+  const audio=new Audio(src);audio.preload="auto";audio.loop=false;audio.volume=0;return audio;
+ });
+ const founderTrackScreens=[...document.querySelectorAll(".founder-screen")];
+ let activeFounderTrack=-1,founderTrackTransition=0;
+ function stopFounderTrack(){
+  if(activeFounderTrack<0)return;
+  const old=founderTracks[activeFounderTrack],token=++founderTrackTransition;
+  fadeAudioVolume(old,0,550);
+  setTimeout(()=>{if(token!==founderTrackTransition)return;old.pause();old.currentTime=0;old.volume=0;},600);
+  activeFounderTrack=-1;
+ }
+ function startFounderTrack(index){
+  if(index===activeFounderTrack)return;
+  stopFounderTrack();
+  const token=++founderTrackTransition,audio=founderTracks[index];
+  [freedomAudio,...musicPlayers].forEach(track=>{const timer=audioFadeTimers.get(track);if(timer)clearInterval(timer);audioFadeTimers.delete(track);track.pause();track.volume=0;});
+  activeMusic=-1;
+  audio.pause();audio.currentTime=0;audio.volume=0;
+  activeFounderTrack=index;
+  audio.play().then(()=>{if(token===founderTrackTransition&&activeFounderTrack===index)fadeAudioVolume(audio,.22,1800);}).catch(()=>{});
+  audio.addEventListener("timeupdate",()=>{
+   if(activeFounderTrack!==index||!Number.isFinite(audio.duration)||audio.duration<=0)return;
+   if(audio.duration-audio.currentTime<=3&&!audio.dataset.fadingOut){
+    audio.dataset.fadingOut="1";fadeAudioVolume(audio,0,Math.max(150,(audio.duration-audio.currentTime)*1000));
+   }
+  });
+  audio.addEventListener("ended",()=>{
+   if(activeFounderTrack!==index)return;
+   audio.dataset.fadingOut="";audio.currentTime=0;audio.volume=0;
+   setTimeout(()=>{if(activeFounderTrack===index)audio.play().then(()=>fadeAudioVolume(audio,.22,1800)).catch(()=>{});},1800);
+  });
+ }
+ const founderTrackObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
+  const index=Number(entry.target.dataset.founder);
+  if(entry.isIntersecting)startFounderTrack(index);
+  else if(activeFounderTrack===index){
+   stopFounderTrack();
+   const target=trackForScroll();
+   if(musicStarted&&target>=0)fadeMusicTo(target);
+  }
+ }),{threshold:.18});
+ founderTrackScreens.forEach(screen=>founderTrackObserver.observe(screen));
  // Compact centered red message for the three buttons and the classified price sticker.
  let warningWordIndex=0;const warningWords=T.ui.aviso.palabras;document.querySelectorAll(".chaos-button,.price-sticker").forEach(btn=>btn.addEventListener("click",()=>{document.body.classList.remove("screen-burst");void document.body.offsetWidth;document.body.classList.add("screen-burst");if(btn.classList.contains("chaos-button")){btn.classList.add("button-hit");setTimeout(()=>btn.classList.remove("button-hit"),850);}const word=warningWords[warningWordIndex%warningWords.length];warningWordIndex++;const warning=document.createElement("div");warning.className="mindset-warning";warning.innerHTML='<div>'+T.ui.aviso.codigo+'</div><strong>'+T.ui.aviso.titulo+'</strong><p>'+T.ui.aviso.texto+' '+word+'.</p><b>'+T.ui.aviso.solucion+'</b>';document.body.append(warning);setTimeout(()=>warning.remove(),2600);setTimeout(()=>document.body.classList.remove("screen-burst"),650);}));
 })();
